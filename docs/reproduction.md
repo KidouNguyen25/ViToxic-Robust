@@ -1,6 +1,6 @@
-# Reproduction guide — initialization stage
+# Reproduction guide — Foundation scaffold
 
-This guide only reproduces the **scaffold** and synthetic evaluator unit tests. No official ViHSD experiment has run.
+This guide covers the existing Foundation scaffold and synthetic evaluator tests. The structured DualSense training and evaluation contracts defined in [NLP-00](research_protocol.md) require separate implementations and validated commands. No benchmark results are established by these tests.
 
 ## Windows PowerShell
 
@@ -15,7 +15,7 @@ git diff --check
 
 Dataset handling and training commands will be documented only after validated data-manifest and actual pipelines are implemented.
 
-## Evaluator input contract
+## Legacy Foundation evaluator input contract
 
 Reference CSV: `example_id,gold_label,split`, exactly one row per example.
 
