@@ -1,29 +1,32 @@
-# Implementation plan (2026-11-23)
+# Implementation plan
 
-This plan covers Toàn's tasks only. Coordination with Tùng (ViSoBERT), Trung (ViHateT5) and Quyền (robustness/temporal data) remains required.
+Updated 2026-12-03 to reflect [NLP-00 version 0.2-Draft](research_protocol.md). The previous ViHSD-centered task schedule is a historical planning record; this roadmap does not change assigned owners, deadlines or ticket statuses. Coordinate revised task boundaries with the group.
 
-| Stage | Dates | Task | Deliverable / acceptance |
-| --- | --- | --- | --- |
-| P0 | 23–24 Nov | NLP-00 | Versioned research protocol; dataset/split/label/source decisions explicitly locked or BLOCKED |
-| P1a | 23–25 Nov | NLP-05 | Audit ViHSD; train-only TF-IDF + LinearSVC; saved prediction, config and metrics |
-| P1b | 25–27 Nov | NLP-05 | PhoBERT segmentation and 4 GB GPU smoke run; fine-tuning if feasible, otherwise concrete blocker evidence |
-| P2 | 28 Nov–4 Dec | NLP-10 | Integrate four adapters, strict same-example validation, shared metrics and comparison tables |
-| P3 | 5–8 Dec | Integration | Controlled robustness and approved temporal tests, no test-set leakage |
-| P4 | 9–11 Dec | NLP-13 | Reproducible report, slides, appendix, actual code/configs, risk and limitations |
+| Phase | Deliverable | Acceptance evidence |
+| --- | --- | --- |
+| 0 | Scope, taxonomy and governance | Versioned protocol, original-source traceability, research-gap analysis, schema and sign-off evidence |
+| 1 | Pilot annotation (100 reference samples) | Independent annotations, pre-adjudication agreement, disagreement analysis and revised guidelines |
+| 2 | Alpha Core (500 reference samples) | Data passports, validated event schema, group-aware partition manifest |
+| 3 | DualSense-FS architecture B, P0/P1 | Tokenizer/embedding compatibility, forward/backward, masked loss, offset tests, checkpoint restore, resource logs; in-domain pretraining evidence |
+| 4 | Beta Core (2,000 reference samples) | Annotation reliability, coverage, leakage checks and learning curve |
+| 5 | P2/P3 supervised training | Compatible Foundation auxiliary tasks, Core event/behavior, target/span, relation/HATE and joint optimization |
+| 6 | P4 robustness | Verified transformations and separate training/evaluation partitions |
+| 7 | Controlled ablation | Comparable runs for hypothesis-driven enhancements; ACGF/EDSP only with measurable benefit |
+| 8 | Independent evaluation | Frozen Blind Test, Challenge, Robustness and Temporal results; capability-aware comparisons |
+| 9 | Reporting | Reproducible results, limitations, report and presentation |
 
-## Current initialization scaffold (not yet committed)
+Reference sample counts are planning milestones, not acceptance by themselves. Progress depends on quality, validation and resources.
 
-- Repository instructions, packaging, documentation, safe ignore rules and YAML baseline templates.
-- Minimal standard-library strict evaluator CLI + synthetic tests, **not** real benchmark scores.
-- No downloads, model weights, test-set manipulation, network scraping, or claims of model readiness.
+## Existing Foundation work
 
-## High-priority blockers
+Retain the ViHSD audit, three-class evaluator and planned SVM/PhoBERT configurations as external benchmark utilities. Verify source rights, revisions, official splits and label mappings before training. Preserve teammate model boundaries and compare supported outputs under an explicit evaluation contract. Do not map legacy labels into the Core schema without a validated task-specific mapping.
 
-1. Confirm actual ViHSD schema, label IDs, splits and licence/terms before training.
-2. Group approval for protocol and seed.
-3. PhoBERT word segmentation and available VRAM, test via a tiny smoke job.
-4. Teammate output compatibility; no assumption their models have already run.
+## Implementation dependencies
 
-## Completion definition
+- Define and test the structured annotation schema, Data Passport, RDN and split validators before structured training.
+- Confirm permitted data and group sign-off; record open decisions and blockers without claiming approval.
+- Establish the simple architecture B and boundary-prediction baseline before experimental ACGF, EDSP or adaptive mechanisms.
+- Establish structured metrics and matching rules before opening blind sets.
+- Record configuration, seeds, data versions, logs, predictions, metrics and resource usage; distinguish smoke tests from real experiments.
 
-A task is only Done when source files, tested commands, logs, metrics, evidence paths and reproduction instructions exist. Notebook screenshots or paper-reported scores alone do not qualify.
+No completion or performance is inferred from the roadmap. Existing code must be validated separately.
