@@ -1,4 +1,3 @@
-"""Synthetic tests: no real ViHSD comments, labels or scores are involved."""
 from __future__ import annotations
 
 import csv

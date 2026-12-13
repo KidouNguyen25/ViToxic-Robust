@@ -1,4 +1,3 @@
-# Planned multi-model evaluation config; currently CLI accepts CSV paths directly.
 labels: [CLEAN, OFFENSIVE, HATE]
 primary_metric: macro_f1
 secondary_metrics: [accuracy, per_class_precision, per_class_recall, per_class_f1, hate_recall, confusion_matrix]

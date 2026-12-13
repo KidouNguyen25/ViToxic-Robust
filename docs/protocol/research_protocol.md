@@ -6,7 +6,7 @@
 
 **Primary source:** `NLP-00 – KHÓA PHẠM VI VÀ PROTOCOL THỰC NGHIỆM` (40 pages, sections 1–22).
 
-**Previous repository protocol:** [legacy snapshot](research_protocol_legacy_2026-12-03.md).
+**Previous repository protocol:** [legacy snapshot](legacy_draft_2026-11-23.md).
 
 The repository protocol specifies implementation and evaluation requirements derived from the original group document. Resolve discrepancies against that source and record any proposed scope change. Implementation, experimental results and group approval require separate evidence.
 

@@ -1,7 +1,3 @@
-"""Strict, dependency-free document-classification evaluation.
-
-Rows are keyed by stable example_id; never silently drop unmatched examples.
-"""
 from __future__ import annotations
 
 import csv
@@ -52,7 +48,6 @@ def _load_csv(path: str | Path, required: tuple[str, ...]) -> list[dict[str, str
 
 
 def evaluate(predictions_path: str | Path, reference_path: str | Path) -> dict:
-    """Evaluate exactly one model/seed/split against a frozen reference CSV."""
     reference = _load_csv(reference_path, REFERENCE_COLUMNS)
     predictions = _load_csv(predictions_path, PREDICTION_COLUMNS)
     ref_by_id = {row["example_id"]: row for row in reference}
@@ -72,7 +67,6 @@ def evaluate(predictions_path: str | Path, reference_path: str | Path) -> dict:
             if pred[column] != gold[column]:
                 raise ValueError(f"{example_id}: {column} differs from reference")
 
-    # Cross-split or cross-model aggregates must use a separate experiment adapter.
     for column in ("model_name", "split", "seed"):
         if len({row[column] for row in predictions}) != 1:
             raise ValueError(f"predictions mix multiple values of {column}")
@@ -110,6 +104,6 @@ def evaluate(predictions_path: str | Path, reference_path: str | Path) -> dict:
         "macro_f1": sum(row["f1"] for row in per_class.values()) / len(LABELS),
         "hate_recall": per_class["HATE"]["recall"],
         "accuracy": sum(matrix[i][i] for i in range(len(LABELS))) / total,
-        "confusion_matrix": matrix,  # rows=gold, columns=predicted in labels order
+        "confusion_matrix": matrix,
         "per_class": per_class,
     }
