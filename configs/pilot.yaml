@@ -1,0 +1,21 @@
+seed: 42
+split: pilot
+expected_rows: 100
+behavior_labels: [NORMAL, PROFANITY, ATTACK, HARM]
+hate_labels: [TRUE, UNKNOWN, FALSE]
+primary_metric: macro_f1
+secondary_metrics: [accuracy, hate_recall, confusion_matrix, hard_normal_false_positive_rate]
+hate_binary_policy: exclude_gold_unknown_predicted_unknown_is_non_true
+vihsd:
+  source: uitnlp/vihsd
+  revision: 88e81b36ca376867640dad9df295e0f7d499ab80
+  split: validation
+  rows: 2672
+  label_id_mapping:
+    0: CLEAN
+    1: OFFENSIVE
+    2: HATE
+  dev:
+    path: data/raw/vihsd/dev.csv
+    bytes: 176826
+    sha256: 1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7
