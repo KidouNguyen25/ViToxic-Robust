@@ -12,6 +12,14 @@ license = { text = "MIT" }
 authors = [{ name = "ViToxic-Robust research team" }]
 dependencies = []
 
+[project.optional-dependencies]
+model = [
+    "torch>=2.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4",
+    "transformers>=4.40",
+]
+
 [project.scripts]
 vitoxic = "vitoxic_robust.cli:main"
 
