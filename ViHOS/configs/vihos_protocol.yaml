@@ -1,0 +1,132 @@
+# ViHOS All-Models Reproduction Protocol (PhoBERT + XLM-RoBERTa + BiLSTM-CRF)
+# Aligned with ViHOS (EACL 2023)
+
+experiment:
+  name: nlp34_vihos_all_models
+  seed: 42
+
+dataset:
+  source_repo: https://github.com/phusroyal/ViHOS.git
+  task: Vietnamese Hate and Offensive Spans Detection (Sequence Labeling / BIO)
+  text_column: content
+  span_column: index_spans
+  expected_splits:
+    train: 8844
+    dev: 1106
+    test: 1106
+  label_mapping:
+    0: O
+    1: B-T
+    2: I-T
+  selection_metric: dev_all_char_f1
+  final_eval_splits:
+    - dev
+    - test
+
+models:
+  phobert:
+    model_name: vinai/phobert-base-v2
+    level: word
+    max_len: 256
+    batch_size: 16
+    grad_accum_steps: 1
+    lr: 2.0e-5
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    epochs: 10
+    patience: 3
+    fp16: true
+  xlmr:
+    model_name: xlm-roberta-base
+    level: syllable
+    max_len: 256
+    batch_size: 8
+    grad_accum_steps: 1
+    lr: 2.0e-5
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    epochs: 10
+    patience: 3
+    fp16: true
+  bilstm_crf:
+    token_level: syllable
+    auto_download_phow2v: true
+    embedding_dim: 100
+    hidden_dim: 256
+    num_layers: 2
+    dropout: 0.3
+    min_freq: 1
+    batch_size: 64
+    lr: 1.0e-3
+    weight_decay: 1.0e-5
+    clip_grad: 5.0
+    epochs: 30
+    patience: 5
+
+paper_reference_eacl2023_table3:
+  - level: Syllable
+    model: "BiLSTM-CRF + Pho2W_syllable"
+    single_p: 0.4222
+    single_r: 0.5009
+    single_f1: 0.4329
+    multi_p: 0.5134
+    multi_r: 0.5712
+    multi_f1: 0.5068
+    all_p: 0.7452
+    all_r: 0.7769
+    all_f1: 0.7453
+  - level: Syllable
+    model: "XLM-R_Base"
+    single_p: 0.7604
+    single_r: 0.7653
+    single_f1: 0.7203
+    multi_p: 0.7927
+    multi_r: 0.7574
+    multi_f1: 0.7327
+    all_p: 0.7766
+    all_r: 0.7574
+    all_f1: 0.7467
+  - level: Syllable
+    model: "XLM-R_Large"
+    single_p: 0.7577
+    single_r: 0.7679
+    single_f1: 0.7214
+    multi_p: 0.7829
+    multi_r: 0.7569
+    multi_f1: 0.7357
+    all_p: 0.8071
+    all_r: 0.7887
+    all_f1: 0.7770
+  - level: Word
+    model: "BiLSTM-CRF + Pho2W_word"
+    single_p: 0.3196
+    single_r: 0.4468
+    single_f1: 0.3594
+    multi_p: 0.3533
+    multi_r: 0.5001
+    multi_f1: 0.4013
+    all_p: 0.6823
+    all_r: 0.7489
+    all_f1: 0.7036
+  - level: Word
+    model: "PhoBERT_Base"
+    single_p: 0.7392
+    single_r: 0.7485
+    single_f1: 0.7016
+    multi_p: 0.7761
+    multi_r: 0.7329
+    multi_f1: 0.7092
+    all_p: 0.7870
+    all_r: 0.7680
+    all_f1: 0.7569
+  - level: Word
+    model: "PhoBERT_Large"
+    single_p: 0.7435
+    single_r: 0.7567
+    single_f1: 0.7067
+    multi_p: 0.7878
+    multi_r: 0.7557
+    multi_f1: 0.7321
+    all_p: 0.8028
+    all_r: 0.7835
+    all_f1: 0.7716

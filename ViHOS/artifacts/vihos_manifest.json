@@ -1,0 +1,281 @@
+{
+  "dataset": "ViHOS (phusroyal/ViHOS)",
+  "data_root": "/content/ViHOS/data",
+  "splits": {
+    "train": {
+      "num_rows": 8844,
+      "null_or_empty_text": 0,
+      "unique_normalized_texts": 8832,
+      "intra_split_duplicates": 12,
+      "span_buckets": {
+        "clean": {
+          "count": 4552,
+          "ratio": 0.5147
+        },
+        "single": {
+          "count": 1970,
+          "ratio": 0.2227
+        },
+        "multi": {
+          "count": 2322,
+          "ratio": 0.2626
+        }
+      },
+      "syllable_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 12.75,
+          "p50": 9,
+          "p95": 38,
+          "p99": 67,
+          "max": 162,
+          "pct_le_128": 99.98,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 112754,
+          "O": {
+            "count": 91598,
+            "ratio": 0.8124
+          },
+          "B-T": {
+            "count": 10075,
+            "ratio": 0.0894
+          },
+          "I-T": {
+            "count": 11081,
+            "ratio": 0.0983
+          }
+        }
+      },
+      "word_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 12.26,
+          "p50": 8,
+          "p95": 37,
+          "p99": 63,
+          "max": 168,
+          "pct_le_128": 99.97,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 108432,
+          "O": {
+            "count": 89301,
+            "ratio": 0.8236
+          },
+          "B-T": {
+            "count": 10077,
+            "ratio": 0.0929
+          },
+          "I-T": {
+            "count": 9054,
+            "ratio": 0.0835
+          }
+        }
+      }
+    },
+    "dev": {
+      "num_rows": 1106,
+      "null_or_empty_text": 0,
+      "unique_normalized_texts": 1106,
+      "intra_split_duplicates": 0,
+      "span_buckets": {
+        "clean": {
+          "count": 569,
+          "ratio": 0.5145
+        },
+        "single": {
+          "count": 229,
+          "ratio": 0.2071
+        },
+        "multi": {
+          "count": 308,
+          "ratio": 0.2785
+        }
+      },
+      "syllable_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 13.09,
+          "p50": 9,
+          "p95": 41,
+          "p99": 65,
+          "max": 172,
+          "pct_le_128": 99.82,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 14476,
+          "O": {
+            "count": 11702,
+            "ratio": 0.8084
+          },
+          "B-T": {
+            "count": 1329,
+            "ratio": 0.0918
+          },
+          "I-T": {
+            "count": 1445,
+            "ratio": 0.0998
+          }
+        }
+      },
+      "word_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 12.61,
+          "p50": 9,
+          "p95": 39,
+          "p99": 63,
+          "max": 159,
+          "pct_le_128": 99.82,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 13948,
+          "O": {
+            "count": 11437,
+            "ratio": 0.82
+          },
+          "B-T": {
+            "count": 1328,
+            "ratio": 0.0952
+          },
+          "I-T": {
+            "count": 1183,
+            "ratio": 0.0848
+          }
+        }
+      }
+    },
+    "test": {
+      "num_rows": 1106,
+      "null_or_empty_text": 0,
+      "unique_normalized_texts": 1105,
+      "intra_split_duplicates": 1,
+      "span_buckets": {
+        "clean": {
+          "count": 575,
+          "ratio": 0.5199
+        },
+        "single": {
+          "count": 235,
+          "ratio": 0.2125
+        },
+        "multi": {
+          "count": 296,
+          "ratio": 0.2676
+        }
+      },
+      "syllable_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 12.58,
+          "p50": 9,
+          "p95": 38,
+          "p99": 59,
+          "max": 85,
+          "pct_le_128": 100.0,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 13916,
+          "O": {
+            "count": 11379,
+            "ratio": 0.8177
+          },
+          "B-T": {
+            "count": 1265,
+            "ratio": 0.0909
+          },
+          "I-T": {
+            "count": 1272,
+            "ratio": 0.0914
+          }
+        }
+      },
+      "word_level": {
+        "token_length": {
+          "min": 1,
+          "mean": 12.14,
+          "p50": 9,
+          "p95": 36,
+          "p99": 56,
+          "max": 75,
+          "pct_le_128": 100.0,
+          "pct_le_256": 100.0
+        },
+        "bio_tags": {
+          "total_tokens": 13424,
+          "O": {
+            "count": 11123,
+            "ratio": 0.8286
+          },
+          "B-T": {
+            "count": 1264,
+            "ratio": 0.0942
+          },
+          "I-T": {
+            "count": 1037,
+            "ratio": 0.0772
+          }
+        }
+      }
+    }
+  },
+  "cross_split_overlap_normalized": {
+    "train_dev_overlap": 0,
+    "train_test_overlap": 3,
+    "dev_test_overlap": 1
+  },
+  "oracle_alignment": {
+    "syllable": {
+      "train": {
+        "P": 0.986877,
+        "R": 0.999078,
+        "F1": 0.99173
+      },
+      "dev": {
+        "P": 0.989329,
+        "R": 0.998288,
+        "F1": 0.992992
+      },
+      "test": {
+        "P": 0.986647,
+        "R": 0.998413,
+        "F1": 0.991326
+      }
+    },
+    "word": {
+      "train": {
+        "P": 0.991512,
+        "R": 0.999919,
+        "F1": 0.994543
+      },
+      "dev": {
+        "P": 0.991693,
+        "R": 0.999969,
+        "F1": 0.994649
+      },
+      "test": {
+        "P": 0.990944,
+        "R": 0.999942,
+        "F1": 0.994248
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "bf16_supported": true,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14912.69,
+    "transformers": "5.24.1",
+    "pytorch_crf": "0.7.2"
+  }
+}
