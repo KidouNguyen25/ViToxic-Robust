@@ -1,0 +1,171 @@
+{
+  "started_at_utc": "2026-12-13T17:18:26Z",
+  "completed_at_utc": "2026-12-13T17:33:31Z",
+  "exit_status": 0,
+  "is_smoke_or_subset": false,
+  "matches_official_vihsd_split_counts": true,
+  "command": [
+    "/content/ViToxic-Robust/src/vitoxic_robust/adapters/visobert/__main__.py",
+    "train",
+    "--config",
+    "configs/visobert.yaml",
+    "--data-dir",
+    "data/vihsd",
+    "--output-dir",
+    "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro",
+    "--device",
+    "cuda",
+    "--precision",
+    "fp16",
+    "--batch-size",
+    "40",
+    "--grad-accum",
+    "1",
+    "--epochs",
+    "10",
+    "--lr",
+    "2e-05",
+    "--weight-decay",
+    "0.0",
+    "--warmup-ratio",
+    "0.06",
+    "--max-length",
+    "128",
+    "--empty-text-policy",
+    "keep_empty",
+    "--seed",
+    "42"
+  ],
+  "git": {
+    "commit_sha": null,
+    "is_dirty": null,
+    "branch": null
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device_used": "cuda",
+    "gpu_name": "Tesla T4",
+    "transformers": "5.24.1",
+    "sentencepiece": "0.2.3",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.4.6",
+    "yaml": "6.0.4",
+    "tqdm": "4.67.3"
+  },
+  "runtime": {
+    "total_seconds": 904.727,
+    "peak_vram_mb": 3358.78
+  },
+  "config": {
+    "model_name": "visobert",
+    "checkpoint": "uitnlp/visobert",
+    "checkpoint_revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+    "local_files_only": false,
+    "num_labels": 3,
+    "seed": 42,
+    "deterministic": false,
+    "data_dir": "data/vihsd",
+    "data_manifest_path": "data/data_manifest.json",
+    "preprocessing_policy": "raw_text_no_word_segmentation",
+    "empty_text_policy": "keep_empty",
+    "max_length": 128,
+    "per_device_train_batch_size": 40,
+    "per_device_eval_batch_size": 64,
+    "gradient_accumulation_steps": 1,
+    "num_train_epochs": 10,
+    "learning_rate": 2e-05,
+    "adam_epsilon": 1e-08,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "warmup_steps": 0,
+    "max_grad_norm": 1.0,
+    "metric_for_best_model": "macro_f1",
+    "early_stopping_patience": 0,
+    "device": "cuda",
+    "precision": "fp16",
+    "num_workers": 0,
+    "log_every_steps": 50,
+    "max_train_samples": null,
+    "max_dev_samples": null,
+    "max_test_samples": null,
+    "smoke_test": false
+  },
+  "tokenizer": {
+    "backend": "native_sentencepiece_bpe",
+    "model_id": "uitnlp/visobert",
+    "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+    "spm_filename": "sentencepiece.bpe.model",
+    "spm_sha256": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65",
+    "spm_pieces": 15000,
+    "fairseq_vocab_size": 15002,
+    "fairseq_offset": 1,
+    "architectural_max_length": 512,
+    "special_tokens": {
+      "bos_token": [
+        "<s>",
+        0
+      ],
+      "pad_token": [
+        "<pad>",
+        1
+      ],
+      "eos_token": [
+        "</s>",
+        2
+      ],
+      "unk_token": [
+        "<unk>",
+        3
+      ],
+      "mask_token": [
+        "<mask>",
+        15001
+      ]
+    },
+    "spm_proto": {
+      "model_type_id": null,
+      "model_type_name": "UNKNOWN",
+      "normalizer_name": null,
+      "byte_fallback": null
+    }
+  },
+  "dataset": {
+    "data_dir": "data/vihsd",
+    "manifest_path": "data/data_manifest.json",
+    "manifest_sha256": "957289eb6c184aab25215e8c1035366fe4dd501a27157fa33b53b849d098816a",
+    "split_csv_sha256": {
+      "train": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+      "dev": "1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7",
+      "test": "ba8ae9b62c40caebcbe8af9a09590296bca286e83e22dd639de31a62ed16f5a5"
+    },
+    "train_rows_used": 24048,
+    "dev_rows_used": 2672,
+    "test_rows_used": 6680,
+    "dropped_empty_train_rows": 0
+  },
+  "checkpoint_selection": {
+    "metric": "macro_f1",
+    "selection_split": "dev",
+    "used_test_for_selection": false,
+    "best_epoch": 4,
+    "best_dev_score": 0.714887,
+    "best_model_dir": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/best_model"
+  },
+  "artifacts": {
+    "train_log": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/train.log",
+    "train_history": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/train_history.json",
+    "predictions_dev": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/predictions_dev.csv",
+    "probabilities_dev": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/probabilities_dev.csv",
+    "predictions_test": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/predictions_test.csv",
+    "probabilities_test": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/probabilities_test.csv",
+    "eval_dev_metrics": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/eval_dev/metrics.json",
+    "eval_test_metrics": "/content/ViToxic-Robust/artifacts/runs/visobert_vihsd_gpu_repro/eval_test/metrics.json"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "audited_at_utc": "2026-12-13T17:18:13Z",
+  "manifest": {
+    "status": "VERIFIED_STRUCTURAL_AUDIT_PENDING_GOVERNANCE_SIGNOFF",
+    "source_url": "https://huggingface.co/datasets/uitnlp/vihsd",
+    "official_repository": "https://github.com/sonlam1102/vihsd",
+    "source_provenance": {
+      "source_type": "local_zip_archive",
+      "source_archive_name": "vihsd-main.zip",
+      "source_archive_sha256": "fe9a71bfc3abef5ccbad1485e86fac4ad23557cfb39f4d3bf2f9a58584aef73e",
+      "extracted_members": {
+        "test.csv": "vihsd-main/data/vihsd.zip::vihsd/test.csv",
+        "dev.csv": "vihsd-main/data/vihsd.zip::vihsd/dev.csv",
+        "train.csv": "vihsd-main/data/vihsd.zip::vihsd/train.csv"
+      },
+      "files": {
+        "train": "data/vihsd/train.csv",
+        "dev": "data/vihsd/dev.csv",
+        "test": "data/vihsd/test.csv"
+      }
+    },
+    "revision": null,
+    "downloaded_at_utc": "2026-12-13T17:18:13Z",
+    "license_and_terms_reviewed": false,
+    "access_approved": false,
+    "schema": {
+      "columns": [
+        "free_text",
+        "label_id"
+      ],
+      "encoding": "utf-8-sig",
+      "deterministic_example_id_format": "vihsd_{split}_{row_index:05d}"
+    },
+    "label_id_mapping": {
+      "0": "CLEAN",
+      "1": "OFFENSIVE",
+      "2": "HATE"
+    },
+    "label_mapping_verification": {
+      "matches_luu2021_and_visobert_emnlp2023_footnote16": true,
+      "reference": "Luu et al. (2021) IEA/AIE; Nguyen et al. (2023) EMNLP Footnote 16"
+    },
+    "official_splits": {
+      "train": {
+        "rows": 24048,
+        "sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+        "label_counts": {
+          "CLEAN": 19886,
+          "OFFENSIVE": 1606,
+          "HATE": 2556
+        },
+        "empty_text_rows": 2
+      },
+      "dev": {
+        "rows": 2672,
+        "sha256": "1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7",
+        "label_counts": {
+          "CLEAN": 2190,
+          "OFFENSIVE": 212,
+          "HATE": 270
+        },
+        "empty_text_rows": 0
+      },
+      "test": {
+        "rows": 6680,
+        "sha256": "ba8ae9b62c40caebcbe8af9a09590296bca286e83e22dd639de31a62ed16f5a5",
+        "label_counts": {
+          "CLEAN": 5548,
+          "OFFENSIVE": 444,
+          "HATE": 688
+        },
+        "empty_text_rows": 0
+      }
+    },
+    "preprocessing": {
+      "policy": "raw_text_no_word_segmentation",
+      "note": "Matches ViSoBERT EMNLP 2023 Section 4.1: keep raw social media text, emoji, teencode, casing, and diacritics untouched."
+    },
+    "duplicates_report": {
+      "train": {
+        "within_split_exact_duplicate_rows": 1490,
+        "within_split_normalized_duplicate_rows": 1518
+      },
+      "dev": {
+        "within_split_exact_duplicate_rows": 22,
+        "within_split_normalized_duplicate_rows": 22
+      },
+      "test": {
+        "within_split_exact_duplicate_rows": 104,
+        "within_split_normalized_duplicate_rows": 105
+      }
+    },
+    "leakage_report": {
+      "train_vs_dev": {
+        "shared_unique_exact_texts": 318,
+        "shared_unique_normalized_texts": 319,
+        "exact_label_conflicts": 28,
+        "affected_rows_in_dev_exact": 321,
+        "affected_rows_in_dev_normalized": 322
+      },
+      "train_vs_test": {
+        "shared_unique_exact_texts": 782,
+        "shared_unique_normalized_texts": 787,
+        "exact_label_conflicts": 79,
+        "affected_rows_in_test_exact": 797,
+        "affected_rows_in_test_normalized": 802
+      },
+      "dev_vs_test": {
+        "shared_unique_exact_texts": 91,
+        "shared_unique_normalized_texts": 92,
+        "exact_label_conflicts": 13,
+        "affected_rows_in_test_exact": 94,
+        "affected_rows_in_test_normalized": 95
+      }
+    },
+    "frozen_reference_files": {
+      "dev": "reference_dev.csv",
+      "test": "reference_test.csv"
+    },
+    "limitations": [
+      "Structural audit does not substitute for NLP-12 legal/license governance sign-off.",
+      "Official train/dev/test splits are preserved verbatim without deduplication or resplitting.",
+      "Raw comments and local absolute paths are omitted from version-controlled files."
+    ]
+  },
+  "splits": {
+    "train": {
+      "rows": 24048,
+      "expected_rows": 24048,
+      "matches_expected_rows": true,
+      "sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+      "label_distribution": {
+        "CLEAN": {
+          "count": 19886,
+          "ratio": 0.826929
+        },
+        "OFFENSIVE": {
+          "count": 1606,
+          "ratio": 0.066783
+        },
+        "HATE": {
+          "count": 2556,
+          "ratio": 0.106287
+        }
+      },
+      "empty_or_whitespace_text_count": 2,
+      "empty_or_whitespace_rows": [
+        {
+          "example_id": "vihsd_train_10950",
+          "source_row_index": 10950,
+          "label_id": 1,
+          "gold_label": "OFFENSIVE"
+        },
+        {
+          "example_id": "vihsd_train_20880",
+          "source_row_index": 20880,
+          "label_id": 0,
+          "gold_label": "CLEAN"
+        }
+      ],
+      "unique_exact_texts": 22558,
+      "within_split_exact_duplicate_rows": 1490,
+      "unique_normalized_texts": 22530,
+      "within_split_normalized_duplicate_rows": 1518
+    },
+    "dev": {
+      "rows": 2672,
+      "expected_rows": 2672,
+      "matches_expected_rows": true,
+      "sha256": "1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7",
+      "label_distribution": {
+        "CLEAN": {
+          "count": 2190,
+          "ratio": 0.819611
+        },
+        "OFFENSIVE": {
+          "count": 212,
+          "ratio": 0.079341
+        },
+        "HATE": {
+          "count": 270,
+          "ratio": 0.101048
+        }
+      },
+      "empty_or_whitespace_text_count": 0,
+      "empty_or_whitespace_rows": [],
+      "unique_exact_texts": 2650,
+      "within_split_exact_duplicate_rows": 22,
+      "unique_normalized_texts": 2650,
+      "within_split_normalized_duplicate_rows": 22
+    },
+    "test": {
+      "rows": 6680,
+      "expected_rows": 6680,
+      "matches_expected_rows": true,
+      "sha256": "ba8ae9b62c40caebcbe8af9a09590296bca286e83e22dd639de31a62ed16f5a5",
+      "label_distribution": {
+        "CLEAN": {
+          "count": 5548,
+          "ratio": 0.830539
+        },
+        "OFFENSIVE": {
+          "count": 444,
+          "ratio": 0.066467
+        },
+        "HATE": {
+          "count": 688,
+          "ratio": 0.102994
+        }
+      },
+      "empty_or_whitespace_text_count": 0,
+      "empty_or_whitespace_rows": [],
+      "unique_exact_texts": 6576,
+      "within_split_exact_duplicate_rows": 104,
+      "unique_normalized_texts": 6575,
+      "within_split_normalized_duplicate_rows": 105
+    }
+  },
+  "cross_split_leakage": {
+    "train_vs_dev": {
+      "shared_unique_exact_texts": 318,
+      "shared_unique_normalized_texts": 319,
+      "exact_label_conflicts": 28,
+      "affected_rows_in_dev_exact": 321,
+      "affected_rows_in_dev_normalized": 322
+    },
+    "train_vs_test": {
+      "shared_unique_exact_texts": 782,
+      "shared_unique_normalized_texts": 787,
+      "exact_label_conflicts": 79,
+      "affected_rows_in_test_exact": 797,
+      "affected_rows_in_test_normalized": 802
+    },
+    "dev_vs_test": {
+      "shared_unique_exact_texts": 91,
+      "shared_unique_normalized_texts": 92,
+      "exact_label_conflicts": 13,
+      "affected_rows_in_test_exact": 94,
+      "affected_rows_in_test_normalized": 95
+    }
+  },
+  "token_length_audit_train_dev_only": {
+    "note": "Computed on train and dev ONLY; test split is excluded from length auditing.",
+    "tokenizer": {
+      "backend": "native_sentencepiece_bpe",
+      "model_id": "uitnlp/visobert",
+      "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+      "spm_filename": "sentencepiece.bpe.model",
+      "spm_sha256": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65",
+      "spm_pieces": 15000,
+      "fairseq_vocab_size": 15002,
+      "fairseq_offset": 1,
+      "architectural_max_length": 512,
+      "special_tokens": {
+        "bos_token": [
+          "<s>",
+          0
+        ],
+        "pad_token": [
+          "<pad>",
+          1
+        ],
+        "eos_token": [
+          "</s>",
+          2
+        ],
+        "unk_token": [
+          "<unk>",
+          3
+        ],
+        "mask_token": [
+          "<mask>",
+          15001
+        ]
+      },
+      "spm_proto": {
+        "model_type_id": null,
+        "model_type_name": "UNKNOWN",
+        "normalizer_name": null,
+        "byte_fallback": null
+      }
+    },
+    "train": {
+      "count": 24048,
+      "min": 2,
+      "p50": 11.0,
+      "p90": 27.0,
+      "p95": 38.0,
+      "p99": 69.0,
+      "max": 7250,
+      "mean": 15.3,
+      "truncation": {
+        "128": {
+          "count": 16,
+          "ratio": 0.000665
+        },
+        "256": {
+          "count": 7,
+          "ratio": 0.000291
+        },
+        "512": {
+          "count": 6,
+          "ratio": 0.00025
+        }
+      }
+    },
+    "dev": {
+      "count": 2672,
+      "min": 3,
+      "p50": 11.0,
+      "p90": 28.0,
+      "p95": 39.0,
+      "p99": 68.29,
+      "max": 143,
+      "mean": 14.66,
+      "truncation": {
+        "128": {
+          "count": 2,
+          "ratio": 0.000749
+        },
+        "256": {
+          "count": 0,
+          "ratio": 0.0
+        },
+        "512": {
+          "count": 0,
+          "ratio": 0.0
+        }
+      }
+    }
+  },
+  "reference_files": {
+    "dev": "data/vihsd/reference_dev.csv",
+    "test": "data/vihsd/reference_test.csv"
+  }
+}

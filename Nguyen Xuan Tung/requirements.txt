@@ -1,0 +1,10 @@
+# Optional ML dependencies for the ViSoBERT UIT-ViHSD reproduction adapter.
+# Base `vitoxic-robust` installation remains dependency-free.
+torch>=2.1.0
+transformers>=4.20.0
+sentencepiece>=0.1.99
+huggingface_hub>=0.20.0
+PyYAML>=6.0
+numpy>=1.24.0
+protobuf>=3.20.0
+tqdm>=4.65.0

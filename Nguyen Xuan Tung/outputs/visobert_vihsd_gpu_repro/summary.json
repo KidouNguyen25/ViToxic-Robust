@@ -1,0 +1,145 @@
+{
+  "result_type": "GROUP_RESULT",
+  "model_name": "visobert",
+  "seed": 42,
+  "best_epoch": 4,
+  "dev_metrics": {
+    "model_name": "visobert",
+    "split": "dev",
+    "seed": "42",
+    "support": 2672,
+    "labels": [
+      "CLEAN",
+      "OFFENSIVE",
+      "HATE"
+    ],
+    "macro_f1": 0.7148872079259038,
+    "hate_recall": 0.6259259259259259,
+    "accuracy": 0.8880988023952096,
+    "confusion_matrix": [
+      [
+        2100,
+        29,
+        61
+      ],
+      [
+        68,
+        104,
+        40
+      ],
+      [
+        83,
+        18,
+        169
+      ]
+    ],
+    "per_class": {
+      "CLEAN": {
+        "precision": 0.9329187027987561,
+        "recall": 0.958904109589041,
+        "f1": 0.9457329430308489,
+        "support": 2190
+      },
+      "OFFENSIVE": {
+        "precision": 0.6887417218543046,
+        "recall": 0.49056603773584906,
+        "f1": 0.5730027548209367,
+        "support": 212
+      },
+      "HATE": {
+        "precision": 0.6259259259259259,
+        "recall": 0.6259259259259259,
+        "f1": 0.6259259259259259,
+        "support": 270
+      }
+    },
+    "weighted_f1": 0.8838442100522445
+  },
+  "test_metrics": {
+    "model_name": "visobert",
+    "split": "test",
+    "seed": "42",
+    "support": 6680,
+    "labels": [
+      "CLEAN",
+      "OFFENSIVE",
+      "HATE"
+    ],
+    "macro_f1": 0.6766079288189889,
+    "hate_recall": 0.6119186046511628,
+    "accuracy": 0.8851796407185629,
+    "confusion_matrix": [
+      [
+        5316,
+        103,
+        129
+      ],
+      [
+        177,
+        176,
+        91
+      ],
+      [
+        210,
+        57,
+        421
+      ]
+    ],
+    "per_class": {
+      "CLEAN": {
+        "precision": 0.932140978432404,
+        "recall": 0.9581831290555155,
+        "f1": 0.9449826682072704,
+        "support": 5548
+      },
+      "OFFENSIVE": {
+        "precision": 0.5238095238095238,
+        "recall": 0.3963963963963964,
+        "f1": 0.4512820512820513,
+        "support": 444
+      },
+      "HATE": {
+        "precision": 0.656786271450858,
+        "recall": 0.6119186046511628,
+        "f1": 0.6335590669676449,
+        "support": 688
+      }
+    },
+    "weighted_f1": 0.8800930706672017
+  },
+  "paper_comparison": {
+    "result_type": "GROUP_RESULT",
+    "group_test_metrics": {
+      "accuracy": 0.88518,
+      "weighted_f1": 0.880093,
+      "macro_f1": 0.676608,
+      "hate_recall": 0.611919,
+      "support": 6680
+    },
+    "literature_reference": {
+      "tag": "LITERATURE",
+      "source": "Nguyen et al. (2023), EMNLP 2023, Table 4 (UIT-ViHSD, raw text)",
+      "framework": "simpletransformers==0.63.11",
+      "hyperparameters_reported": {
+        "optimizer": "AdamW",
+        "learning_rate": 2e-05,
+        "adam_epsilon": 1e-08,
+        "batch_size": 40,
+        "max_seq_length": 128,
+        "epochs": 10,
+        "random_seed": null
+      },
+      "accuracy": 0.8851,
+      "weighted_f1": 0.8831,
+      "macro_f1": 0.6877,
+      "notes": "Literature reference only (never mix with group results). Paper does not publish random seed; Table 7 prints 68.74% MF1 for the raw-text reference row (0.03% typographical difference)."
+    },
+    "delta_vs_literature_percentage_points": {
+      "accuracy_pp": 0.01,
+      "weighted_f1_pp": -0.3,
+      "macro_f1_pp": -1.11
+    }
+  },
+  "runtime_seconds": 904.727,
+  "peak_vram_mb": 3358.78
+}

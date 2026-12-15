@@ -1,0 +1,457 @@
+{
+  "mode": "inference-only smoke test",
+  "model_id": "uitnlp/visobert",
+  "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+  "max_length": 128,
+  "device": "cpu",
+  "environment": {
+    "python": "3.11.9",
+    "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "transformers": "5.27.0",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3",
+    "huggingface_hub": "2.7.0",
+    "numpy": "2.4.4",
+    "protobuf": "7.37.0",
+    "safetensors": "0.8.0"
+  },
+  "status": "success_with_compatibility_findings",
+  "warnings_and_findings": [
+    "Missing tokenizer_config.json: AutoTokenizer.model_max_length=1000000000000000019884624838656 (must pass explicit max_length<=512, or 128 per paper).",
+    "CRITICAL COMPATIBILITY ISSUE in transformers 5.27.0: AutoTokenizer converts sentencepiece.bpe.model (TrainerSpec.model_type=2, BPE) into tokenizers.models.Unigram (even with use_fast=False), shattering Vietnamese words and severely degrading MLM logits. Use Native SentencePiece BPE or pin transformers<5 (use_fast=False)."
+  ],
+  "config": {
+    "load_time_s": 0.0221,
+    "model_type": "xlm-roberta",
+    "architectures": [
+      "XLMRobertaForMaskedLM"
+    ],
+    "vocab_size": 15004,
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 514,
+    "layer_norm_eps": 1e-12,
+    "type_vocab_size": 2,
+    "hidden_dropout_prob": 0.1,
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "pad_token_id": 1,
+    "eos_token_id": 2,
+    "transformers_version_saved": "4.20.0"
+  },
+  "tokenizer_check": {
+    "hf_autotokenizer": {
+      "load_time_s": 0.996,
+      "class": "XLMRobertaTokenizer",
+      "is_fast": true,
+      "backend_model": "Unigram",
+      "vocab_size": 15002,
+      "model_max_length": 1000000000000000019884624838656,
+      "special_tokens": {
+        "bos_token": [
+          "<s>",
+          0
+        ],
+        "pad_token": [
+          "<pad>",
+          1
+        ],
+        "eos_token": [
+          "</s>",
+          2
+        ],
+        "unk_token": [
+          "<unk>",
+          3
+        ],
+        "mask_token": [
+          "<mask>",
+          15001
+        ]
+      }
+    },
+    "native_spm_bpe": {
+      "load_time_s": 0.0213,
+      "spm_pieces": 15000,
+      "fairseq_vocab_size": 15002,
+      "mask_token_id": 15001
+    }
+  },
+  "tokenization_comparison": {
+    "batch_size": 4,
+    "native_encode_time_s": 0.00101,
+    "native_input_ids_shape": [
+      4,
+      14
+    ],
+    "samples": [
+      {
+        "text": "hào quang rực rỡ",
+        "native_spm_bpe_tokens": [
+          "▁hào",
+          "▁quang",
+          "▁rực",
+          "▁rỡ"
+        ],
+        "native_spm_bpe_len": 6,
+        "hf_autotokenizer_tokens": [
+          "▁h",
+          "ào",
+          "▁qu",
+          "ang",
+          "▁r",
+          "ực",
+          "▁rỡ"
+        ],
+        "hf_autotokenizer_len": 9,
+        "exact_match": false
+      },
+      {
+        "text": "e cảmơn anh 😍😍",
+        "native_spm_bpe_tokens": [
+          "▁e",
+          "▁cảm",
+          "ơn",
+          "▁anh",
+          "▁😍😍"
+        ],
+        "native_spm_bpe_len": 7,
+        "hf_autotokenizer_tokens": [
+          "▁e",
+          "▁cảm",
+          "ơn",
+          "▁a",
+          "nh",
+          "▁😍😍"
+        ],
+        "hf_autotokenizer_len": 8,
+        "exact_match": false
+      },
+      {
+        "text": "d4y l4 vj du cko mot cau teencode",
+        "native_spm_bpe_tokens": [
+          "▁d",
+          "4",
+          "y",
+          "▁l",
+          "4",
+          "▁vj",
+          "▁du",
+          "▁cko",
+          "▁mot",
+          "▁cau",
+          "▁teen",
+          "code"
+        ],
+        "native_spm_bpe_len": 14,
+        "hf_autotokenizer_tokens": [
+          "▁d",
+          "4",
+          "y",
+          "▁l",
+          "4",
+          "▁vj",
+          "▁du",
+          "▁c",
+          "ko",
+          "▁m",
+          "ot",
+          "▁c",
+          "au",
+          "▁te",
+          "en",
+          "co",
+          "de"
+        ],
+        "hf_autotokenizer_len": 19,
+        "exact_match": false
+      },
+      {
+        "text": "cai con do choi do mua o dau nhi 😂😂",
+        "native_spm_bpe_tokens": [
+          "▁cai",
+          "▁con",
+          "▁do",
+          "▁choi",
+          "▁do",
+          "▁mua",
+          "▁o",
+          "▁dau",
+          "▁nhi",
+          "▁😂😂"
+        ],
+        "native_spm_bpe_len": 12,
+        "hf_autotokenizer_tokens": [
+          "▁c",
+          "ai",
+          "▁c",
+          "on",
+          "▁do",
+          "▁ch",
+          "oi",
+          "▁do",
+          "▁mua",
+          "▁o",
+          "▁d",
+          "au",
+          "▁n",
+          "hi",
+          "▁😂😂"
+        ],
+        "hf_autotokenizer_len": 17,
+        "exact_match": false
+      }
+    ]
+  },
+  "mlm_inference": {
+    "model_class": "XLMRobertaForMaskedLM",
+    "load_time_s": 9.0838,
+    "total_parameters": 97582492,
+    "native_spm_bpe": {
+      "forward_time_s": 0.2745,
+      "logits_shape": [
+        3,
+        10,
+        15004
+      ],
+      "logits_dtype": "torch.float32",
+      "has_nan": false,
+      "has_inf": false,
+      "predictions": [
+        {
+          "input": "hào quang rực <mask>",
+          "mask_index": 4,
+          "top5": [
+            {
+              "token": "▁rỡ",
+              "id": 5670,
+              "prob": 0.9798
+            },
+            {
+              "token": "▁sáng",
+              "id": 662,
+              "prob": 0.0069
+            },
+            {
+              "token": "▁lửa",
+              "id": 3386,
+              "prob": 0.0066
+            },
+            {
+              "token": "▁ngời",
+              "id": 11041,
+              "prob": 0.0012
+            },
+            {
+              "token": "▁đỏ",
+              "id": 1188,
+              "prob": 0.0007
+            }
+          ]
+        },
+        {
+          "input": "sản phẩm này dùng rất <mask> luôn 😍",
+          "mask_index": 6,
+          "top5": [
+            {
+              "token": "▁được",
+              "id": 111,
+              "prob": 0.423
+            },
+            {
+              "token": "▁tốt",
+              "id": 279,
+              "prob": 0.2606
+            },
+            {
+              "token": "▁thích",
+              "id": 323,
+              "prob": 0.2374
+            },
+            {
+              "token": "▁ưng",
+              "id": 1154,
+              "prob": 0.0206
+            },
+            {
+              "token": "▁ok",
+              "id": 387,
+              "prob": 0.0144
+            }
+          ]
+        },
+        {
+          "input": "hom nay troi dep qua <mask> oi",
+          "mask_index": 6,
+          "top5": [
+            {
+              "token": "▁chi",
+              "id": 276,
+              "prob": 0.3403
+            },
+            {
+              "token": "▁em",
+              "id": 95,
+              "prob": 0.0781
+            },
+            {
+              "token": "▁my",
+              "id": 826,
+              "prob": 0.0714
+            },
+            {
+              "token": "▁c",
+              "id": 5,
+              "prob": 0.061
+            },
+            {
+              "token": "▁che",
+              "id": 1279,
+              "prob": 0.0526
+            }
+          ]
+        }
+      ]
+    },
+    "hf5_unigram_comparison": {
+      "forward_time_s": 0.1661,
+      "logits_shape": [
+        3,
+        14,
+        15004
+      ],
+      "predictions": [
+        {
+          "input": "hào quang rực <mask>",
+          "mask_index": 7,
+          "top5": [
+            {
+              "token": "▁:))",
+              "id": 123,
+              "prob": 0.0789
+            },
+            {
+              "token": "▁:)))",
+              "id": 377,
+              "prob": 0.0495
+            },
+            {
+              "token": "▁🤣",
+              "id": 612,
+              "prob": 0.0315
+            },
+            {
+              "token": "▁=))",
+              "id": 269,
+              "prob": 0.0233
+            },
+            {
+              "token": "▁😂",
+              "id": 343,
+              "prob": 0.0206
+            }
+          ]
+        },
+        {
+          "input": "sản phẩm này dùng rất <mask> luôn 😍",
+          "mask_index": 10,
+          "top5": [
+            {
+              "token": "▁lắm",
+              "id": 222,
+              "prob": 0.3592
+            },
+            {
+              "token": "▁quá",
+              "id": 115,
+              "prob": 0.1263
+            },
+            {
+              "token": "▁ghê",
+              "id": 737,
+              "prob": 0.0602
+            },
+            {
+              "token": "▁chắc",
+              "id": 356,
+              "prob": 0.0312
+            },
+            {
+              "token": "▁dữ",
+              "id": 1621,
+              "prob": 0.0224
+            }
+          ]
+        },
+        {
+          "input": "hom nay troi dep qua <mask> oi",
+          "mask_index": 10,
+          "top5": [
+            {
+              "token": "▁chi",
+              "id": 276,
+              "prob": 0.2364
+            },
+            {
+              "token": "▁c",
+              "id": 5,
+              "prob": 0.0794
+            },
+            {
+              "token": "▁my",
+              "id": 826,
+              "prob": 0.0622
+            },
+            {
+              "token": "▁e",
+              "id": 53,
+              "prob": 0.0543
+            },
+            {
+              "token": "▁em",
+              "id": 95,
+              "prob": 0.0525
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "encoder_inference": {
+    "model_class": "XLMRobertaModel",
+    "load_time_s": 0.4759,
+    "forward_time_s": 0.357,
+    "batch_size": 4,
+    "total_parameters": 97565952,
+    "last_hidden_state_shape": [
+      4,
+      14,
+      768
+    ],
+    "last_hidden_state_dtype": "torch.float32",
+    "pooler_output_shape": [
+      4,
+      768
+    ],
+    "has_nan": false,
+    "has_inf": false,
+    "mean": 0.001585,
+    "std": 0.978116,
+    "min": -10.747903,
+    "max": 11.925662,
+    "cls_l2_norms": [
+      26.7303,
+      26.6334,
+      26.9967,
+      26.854
+    ]
+  },
+  "total_runtime_s": 11.6271
+}

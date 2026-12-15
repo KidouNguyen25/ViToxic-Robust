@@ -1,0 +1,39 @@
+{
+  "backend": "native_sentencepiece_bpe",
+  "model_id": "uitnlp/visobert",
+  "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+  "spm_filename": "sentencepiece.bpe.model",
+  "spm_sha256": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65",
+  "spm_pieces": 15000,
+  "fairseq_vocab_size": 15002,
+  "fairseq_offset": 1,
+  "architectural_max_length": 512,
+  "special_tokens": {
+    "bos_token": [
+      "<s>",
+      0
+    ],
+    "pad_token": [
+      "<pad>",
+      1
+    ],
+    "eos_token": [
+      "</s>",
+      2
+    ],
+    "unk_token": [
+      "<unk>",
+      3
+    ],
+    "mask_token": [
+      "<mask>",
+      15001
+    ]
+  },
+  "spm_proto": {
+    "model_type_id": null,
+    "model_type_name": "UNKNOWN",
+    "normalizer_name": null,
+    "byte_fallback": null
+  }
+}
