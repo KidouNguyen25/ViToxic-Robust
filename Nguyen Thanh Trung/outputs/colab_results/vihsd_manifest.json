@@ -1,0 +1,46 @@
+{
+  "dataset_id": "sonlam1102/vihsd",
+  "splits": {
+    "train": {
+      "rows": 24048,
+      "empty": 2,
+      "intra_dups": 1518,
+      "labels": {
+        "CLEAN": 19886,
+        "OFFENSIVE": 1606,
+        "HATE": 2556
+      },
+      "tok_p99": 90,
+      "pct_le_256": 99.96
+    },
+    "validation": {
+      "rows": 2672,
+      "empty": 0,
+      "intra_dups": 22,
+      "labels": {
+        "CLEAN": 2190,
+        "OFFENSIVE": 212,
+        "HATE": 270
+      },
+      "tok_p99": 92,
+      "pct_le_256": 100.0
+    },
+    "test": {
+      "rows": 6680,
+      "empty": 0,
+      "intra_dups": 105,
+      "labels": {
+        "CLEAN": 5548,
+        "OFFENSIVE": 444,
+        "HATE": 688
+      },
+      "tok_p99": 92,
+      "pct_le_256": 99.97
+    }
+  },
+  "cross_split_overlap": {
+    "train_val": 319,
+    "train_test": 787,
+    "val_test": 92
+  }
+}

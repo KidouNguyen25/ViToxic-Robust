@@ -1,0 +1,125 @@
+{
+  "dataset_id": "sonlam1102/vihsd",
+  "text_column": "free_text",
+  "label_column": "label_id",
+  "label_mapping": {
+    "0": "CLEAN",
+    "1": "OFFENSIVE",
+    "2": "HATE"
+  },
+  "task_prefix": "hate-speech-detection: ",
+  "tokenizer": "tarudesu/ViHateT5-base",
+  "splits": {
+    "train": {
+      "num_rows": 24048,
+      "null_or_empty_text": 2,
+      "unique_normalized_texts": 22530,
+      "intra_split_duplicates": 1518,
+      "intra_split_conflicting_labels": 132,
+      "label_distribution": {
+        "CLEAN": {
+          "count": 19886,
+          "ratio": 0.8269
+        },
+        "OFFENSIVE": {
+          "count": 1606,
+          "ratio": 0.0668
+        },
+        "HATE": {
+          "count": 2556,
+          "ratio": 0.1063
+        }
+      },
+      "token_length": {
+        "min": 13,
+        "mean": 28.68,
+        "p50": 23,
+        "p95": 55,
+        "p99": 90,
+        "max": 12305,
+        "pct_le_128": 99.84,
+        "pct_le_256": 99.96
+      }
+    },
+    "validation": {
+      "num_rows": 2672,
+      "null_or_empty_text": 0,
+      "unique_normalized_texts": 2650,
+      "intra_split_duplicates": 22,
+      "intra_split_conflicting_labels": 1,
+      "label_distribution": {
+        "CLEAN": {
+          "count": 2190,
+          "ratio": 0.8196
+        },
+        "OFFENSIVE": {
+          "count": 212,
+          "ratio": 0.0793
+        },
+        "HATE": {
+          "count": 270,
+          "ratio": 0.101
+        }
+      },
+      "token_length": {
+        "min": 13,
+        "mean": 27.64,
+        "p50": 23,
+        "p95": 56,
+        "p99": 92,
+        "max": 200,
+        "pct_le_128": 99.81,
+        "pct_le_256": 100.0
+      }
+    },
+    "test": {
+      "num_rows": 6680,
+      "null_or_empty_text": 0,
+      "unique_normalized_texts": 6575,
+      "intra_split_duplicates": 105,
+      "intra_split_conflicting_labels": 6,
+      "label_distribution": {
+        "CLEAN": {
+          "count": 5548,
+          "ratio": 0.8305
+        },
+        "OFFENSIVE": {
+          "count": 444,
+          "ratio": 0.0665
+        },
+        "HATE": {
+          "count": 688,
+          "ratio": 0.103
+        }
+      },
+      "token_length": {
+        "min": 13,
+        "mean": 27.74,
+        "p50": 23,
+        "p95": 56,
+        "p99": 92,
+        "max": 505,
+        "pct_le_128": 99.79,
+        "pct_le_256": 99.97
+      }
+    }
+  },
+  "cross_split_overlap_normalized": {
+    "train_validation_overlap": 319,
+    "train_test_overlap": 787,
+    "validation_test_overlap": 92
+  },
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "bf16_supported": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_vram_mb": 6143.5,
+    "transformers": "4.57.6",
+    "datasets": "3.6.0",
+    "scikit_learn": "1.10.0"
+  }
+}

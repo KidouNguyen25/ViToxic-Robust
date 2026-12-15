@@ -1,0 +1,123 @@
+{
+  "model_id": "tarudesu/ViHateT5-base-HSD",
+  "model_role": "published_multitask_hsd",
+  "precision": "bf16",
+  "splits": {
+    "validation": {
+      "num_samples": 2672,
+      "metrics": {
+        "macro_f1": 0.7092866924828215,
+        "weighted_f1": 0.8830274849960527,
+        "accuracy": 0.8858532934131736,
+        "per_class": {
+          "CLEAN": {
+            "precision": 0.9384822631342613,
+            "recall": 0.954337899543379,
+            "f1": 0.9463436721756848,
+            "support": 2190
+          },
+          "OFFENSIVE": {
+            "precision": 0.625,
+            "recall": 0.49528301886792453,
+            "f1": 0.5526315789473685,
+            "support": 212
+          },
+          "HATE": {
+            "precision": 0.6209386281588448,
+            "recall": 0.6370370370370371,
+            "f1": 0.6288848263254113,
+            "support": 270
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "CLEAN",
+            "OFFENSIVE",
+            "HATE"
+          ],
+          "matrix": [
+            [
+              2090,
+              35,
+              65
+            ],
+            [
+              67,
+              105,
+              40
+            ],
+            [
+              70,
+              28,
+              172
+            ]
+          ]
+        }
+      },
+      "invalid_outputs": 0,
+      "telemetry": {
+        "runtime_seconds": 10.1,
+        "peak_allocated_mb": 916.76,
+        "peak_reserved_mb": 1174.0
+      }
+    },
+    "test": {
+      "num_samples": 6680,
+      "metrics": {
+        "macro_f1": 0.6884437091809209,
+        "weighted_f1": 0.884240892550271,
+        "accuracy": 0.8880239520958084,
+        "per_class": {
+          "CLEAN": {
+            "precision": 0.936905181529785,
+            "recall": 0.9581831290555155,
+            "f1": 0.9474247014792372,
+            "support": 5548
+          },
+          "OFFENSIVE": {
+            "precision": 0.5351351351351351,
+            "recall": 0.44594594594594594,
+            "f1": 0.4864864864864865,
+            "support": 444
+          },
+          "HATE": {
+            "precision": 0.6572327044025157,
+            "recall": 0.6075581395348837,
+            "f1": 0.6314199395770392,
+            "support": 688
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "CLEAN",
+            "OFFENSIVE",
+            "HATE"
+          ],
+          "matrix": [
+            [
+              5316,
+              97,
+              135
+            ],
+            [
+              163,
+              198,
+              83
+            ],
+            [
+              195,
+              75,
+              418
+            ]
+          ]
+        }
+      },
+      "invalid_outputs": 0,
+      "telemetry": {
+        "runtime_seconds": 11.876,
+        "peak_allocated_mb": 1171.13,
+        "peak_reserved_mb": 1450.0
+      }
+    }
+  }
+}

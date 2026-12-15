@@ -1,0 +1,47 @@
+# NLP-15: ViHateT5 Reproduction Protocol on ViHSD
+# Aligned with NLP-8 (Protocol), NLP-10 / NLP-27..31 (ViHateT5 Analysis), and ACL 2024 paper
+
+experiment:
+  name: nlp15_vihatet5_vihsd
+  seed: 42
+
+dataset:
+  hf_id: sonlam1102/vihsd
+  local_dir: data/vihsd
+  text_column: free_text
+  label_column: label_id
+  expected_splits:
+    train: 24048
+    validation: 2672
+    test: 6680
+  label_mapping:
+    0: CLEAN
+    1: OFFENSIVE
+    2: HATE
+  task_prefix: "hate-speech-detection: "
+
+models:
+  pretrained_base: tarudesu/ViHateT5-base
+  pretrained_base_local: models/ViHateT5-base-pt
+  published_multitask_hsd: tarudesu/ViHateT5-base-HSD
+
+training:
+  # Paper config for T5 models: lr=3e-4, effective_batch_size=32, max_seq_len=256, epochs=4
+  learning_rate: 3.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  num_epochs: 4
+  max_source_length: 256
+  max_target_length: 16
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 8
+  per_device_eval_batch_size: 32
+  # bf16 is natively supported on RTX 3050 (Ampere) and avoids T5 fp16 NaN instability
+  precision: bf16
+  gradient_checkpointing: false
+  selection_metric: macro_f1
+
+generation:
+  max_new_tokens: 16
+  num_beams: 1
+  do_sample: false

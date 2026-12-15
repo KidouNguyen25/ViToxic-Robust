@@ -1,0 +1,10 @@
+{
+  "models": {
+    "tarudesu/ViHateT5-base": "2ab81d7527e046094fb0ff9951e813f16a72e46c",
+    "tarudesu/ViHateT5-base-HSD": "671c4df933025e000ce0a22c078dc4f67ce95f8e"
+  },
+  "dataset": {
+    "sonlam1102/vihsd": "88e81b36ca376867640dad9df295e0f7d499ab80"
+  },
+  "errors": {}
+}

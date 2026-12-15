@@ -1,0 +1,183 @@
+{
+  "seed": 42,
+  "precision": "bf16",
+  "hyperparameters": {
+    "lr": 0.0003,
+    "epochs": 4,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "max_source_len": 256
+  },
+  "best_epoch": 2,
+  "best_dev_macro_f1": 0.707028,
+  "total_seconds": 1015.27,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0312,
+      "train_seconds": 242.8,
+      "train_peak_vram": {
+        "peak_allocated_mb": 4982.35,
+        "peak_reserved_mb": 5374.0
+      },
+      "dev_macro_f1": 0.660319,
+      "dev_accuracy": 0.870883
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1414,
+      "train_seconds": 244.66,
+      "train_peak_vram": {
+        "peak_allocated_mb": 4984.87,
+        "peak_reserved_mb": 5398.0
+      },
+      "dev_macro_f1": 0.707028,
+      "dev_accuracy": 0.883982
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.082,
+      "train_seconds": 242.49,
+      "train_peak_vram": {
+        "peak_allocated_mb": 4966.43,
+        "peak_reserved_mb": 5378.0
+      },
+      "dev_macro_f1": 0.696193,
+      "dev_accuracy": 0.882859
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.043,
+      "train_seconds": 244.2,
+      "train_peak_vram": {
+        "peak_allocated_mb": 4957.09,
+        "peak_reserved_mb": 5432.0
+      },
+      "dev_macro_f1": 0.692665,
+      "dev_accuracy": 0.878743
+    }
+  ],
+  "final_evaluation": {
+    "model_role": "single_task_finetuned_on_vihsd",
+    "best_epoch": 2,
+    "precision": "bf16",
+    "splits": {
+      "validation": {
+        "num_samples": 2672,
+        "metrics": {
+          "macro_f1": 0.7070282799634556,
+          "weighted_f1": 0.8794731893455111,
+          "accuracy": 0.8839820359281437,
+          "per_class": {
+            "CLEAN": {
+              "precision": 0.9286979627989371,
+              "recall": 0.9575342465753425,
+              "f1": 0.9428956834532374,
+              "support": 2190
+            },
+            "OFFENSIVE": {
+              "precision": 0.6271186440677966,
+              "recall": 0.5235849056603774,
+              "f1": 0.570694087403599,
+              "support": 212
+            },
+            "HATE": {
+              "precision": 0.6497890295358649,
+              "recall": 0.5703703703703704,
+              "f1": 0.6074950690335306,
+              "support": 270
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "CLEAN",
+              "OFFENSIVE",
+              "HATE"
+            ],
+            "matrix": [
+              [
+                2097,
+                44,
+                49
+              ],
+              [
+                67,
+                111,
+                34
+              ],
+              [
+                94,
+                22,
+                154
+              ]
+            ]
+          }
+        },
+        "invalid_outputs": 0,
+        "telemetry": {
+          "runtime_seconds": 5.157,
+          "peak_allocated_mb": 1412.82,
+          "peak_reserved_mb": 1704.0
+        }
+      },
+      "test": {
+        "num_samples": 6680,
+        "metrics": {
+          "macro_f1": 0.6797864506627392,
+          "weighted_f1": 0.8769500180561048,
+          "accuracy": 0.8821856287425149,
+          "per_class": {
+            "CLEAN": {
+              "precision": 0.926552686671319,
+              "recall": 0.9572819033886085,
+              "f1": 0.9416666666666667,
+              "support": 5548
+            },
+            "OFFENSIVE": {
+              "precision": 0.544,
+              "recall": 0.4594594594594595,
+              "f1": 0.4981684981684982,
+              "support": 444
+            },
+            "HATE": {
+              "precision": 0.6596858638743456,
+              "recall": 0.5494186046511628,
+              "f1": 0.5995241871530531,
+              "support": 688
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "CLEAN",
+              "OFFENSIVE",
+              "HATE"
+            ],
+            "matrix": [
+              [
+                5311,
+                111,
+                126
+              ],
+              [
+                171,
+                204,
+                69
+              ],
+              [
+                250,
+                60,
+                378
+              ]
+            ]
+          }
+        },
+        "invalid_outputs": 0,
+        "telemetry": {
+          "runtime_seconds": 12.962,
+          "peak_allocated_mb": 1622.61,
+          "peak_reserved_mb": 1980.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "model_path_or_id": "outputs/colab_results/best_model_st",
+  "model_role": "single_task_finetuned_on_vihsd",
+  "seed": 42,
+  "precision": "bf16",
+  "batch_size": 32,
+  "max_source_length": 256,
+  "max_new_tokens": 16,
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "bf16_supported": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_vram_mb": 6143.5,
+    "transformers": "4.57.6",
+    "datasets": "3.6.0",
+    "scikit_learn": "1.10.0"
+  },
+  "splits": {
+    "validation": {
+      "num_samples": 2672,
+      "metrics": {
+        "macro_f1": 0.7073578295782087,
+        "weighted_f1": 0.8794208021222301,
+        "accuracy": 0.8839820359281437,
+        "per_class": {
+          "CLEAN": {
+            "precision": 0.9282868525896414,
+            "recall": 0.9575342465753425,
+            "f1": 0.942683749157114,
+            "support": 2190
+          },
+          "OFFENSIVE": {
+            "precision": 0.6271186440677966,
+            "recall": 0.5235849056603774,
+            "f1": 0.570694087403599,
+            "support": 212
+          },
+          "HATE": {
+            "precision": 0.652542372881356,
+            "recall": 0.5703703703703704,
+            "f1": 0.6086956521739131,
+            "support": 270
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "CLEAN",
+            "OFFENSIVE",
+            "HATE"
+          ],
+          "matrix": [
+            [
+              2097,
+              44,
+              49
+            ],
+            [
+              68,
+              111,
+              33
+            ],
+            [
+              94,
+              22,
+              154
+            ]
+          ]
+        }
+      },
+      "generation_audit": {
+        "exact_match_count": 2672,
+        "valid_match_count": 2672,
+        "invalid_count": 0,
+        "invalid_examples": []
+      },
+      "telemetry": {
+        "runtime_seconds": 15.14,
+        "samples_per_second": 176.48,
+        "peak_allocated_mb": 705.59,
+        "peak_reserved_mb": 838.0
+      }
+    },
+    "test": {
+      "num_samples": 6680,
+      "metrics": {
+        "macro_f1": 0.6792933573515265,
+        "weighted_f1": 0.8768943834824713,
+        "accuracy": 0.8821856287425149,
+        "per_class": {
+          "CLEAN": {
+            "precision": 0.9264039065224974,
+            "recall": 0.9574621485219899,
+            "f1": 0.941677007622762,
+            "support": 5548
+          },
+          "OFFENSIVE": {
+            "precision": 0.5413333333333333,
+            "recall": 0.4572072072072072,
+            "f1": 0.49572649572649574,
+            "support": 444
+          },
+          "HATE": {
+            "precision": 0.6619964973730298,
+            "recall": 0.5494186046511628,
+            "f1": 0.6004765687053217,
+            "support": 688
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "CLEAN",
+            "OFFENSIVE",
+            "HATE"
+          ],
+          "matrix": [
+            [
+              5312,
+              112,
+              124
+            ],
+            [
+              172,
+              203,
+              69
+            ],
+            [
+              250,
+              60,
+              378
+            ]
+          ]
+        }
+      },
+      "generation_audit": {
+        "exact_match_count": 6680,
+        "valid_match_count": 6680,
+        "invalid_count": 0,
+        "invalid_examples": []
+      },
+      "telemetry": {
+        "runtime_seconds": 34.024,
+        "samples_per_second": 196.33,
+        "peak_allocated_mb": 810.99,
+        "peak_reserved_mb": 944.0
+      }
+    }
+  }
+}
