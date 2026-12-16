@@ -1,0 +1,137 @@
+{
+  "model": "BiLSTM-CRF (syllable)",
+  "split": "dev",
+  "num_samples": 1106,
+  "config": {
+    "TOKEN_LEVEL": "syllable",
+    "DRIVE_EMBEDDING_PATH": "",
+    "AUTO_DOWNLOAD_PHOW2V": true,
+    "PHOW2V_MIRROR_URL": "https://drive.google.com/file/d/11u9vJTaVBgB7z-eucBqvWJi3bYq4OgIw/view?usp=drive_link",
+    "EMBEDDING_DIM": 100,
+    "HIDDEN_DIM": 256,
+    "NUM_LAYERS": 2,
+    "DROPOUT": 0.3,
+    "MIN_FREQ": 1,
+    "BATCH_SIZE": 64,
+    "LR": 0.001,
+    "WEIGHT_DECAY": 1e-05,
+    "CLIP_GRAD": 5.0,
+    "EPOCHS": 30,
+    "PATIENCE": 5
+  },
+  "token_f1": 0.5069049553208773,
+  "char_metrics": {
+    "single": {
+      "count": 229,
+      "P": 0.6770162987832796,
+      "R": 0.6953952095052384,
+      "F1": 0.6471278724973857
+    },
+    "multi": {
+      "count": 308,
+      "P": 0.7400477592298833,
+      "R": 0.6424721793310514,
+      "F1": 0.6338824429568788
+    },
+    "span_only": {
+      "count": 537,
+      "P": 0.713168421348557,
+      "R": 0.6650408458299133,
+      "F1": 0.6395308663549721
+    },
+    "clean": {
+      "count": 569,
+      "P": 0.9033391915641477,
+      "R": 0.9033391915641477,
+      "F1": 0.9033391915641477
+    },
+    "all": {
+      "count": 1106,
+      "P": 0.8110049206728528,
+      "R": 0.7876373727040357,
+      "F1": 0.7752514242609584
+    }
+  },
+  "bio_metrics": {
+    "total_tokens": 14476,
+    "accuracy": 0.8559684995855209,
+    "macro_f1": 0.6687169464350173,
+    "invalid_bio_transitions": 10,
+    "per_tag": {
+      "O": {
+        "precision": 0.9054109532802365,
+        "recall": 0.9423175525551187,
+        "f1": 0.923495666010636,
+        "support": 11702
+      },
+      "B-T": {
+        "precision": 0.7025823686553874,
+        "recall": 0.5936794582392777,
+        "f1": 0.6435562805872758,
+        "support": 1329
+      },
+      "I-T": {
+        "precision": 0.489778534923339,
+        "recall": 0.39792387543252594,
+        "f1": 0.43909889270714014,
+        "support": 1445
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "O",
+        "B-T",
+        "I-T"
+      ],
+      "matrix": [
+        [
+          11027,
+          233,
+          442
+        ],
+        [
+          383,
+          789,
+          157
+        ],
+        [
+          769,
+          101,
+          575
+        ]
+      ]
+    }
+  },
+  "seqeval_report": {
+    "T": {
+      "precision": 0.5507502206531333,
+      "recall": 0.46952595936794583,
+      "f1-score": 0.5069049553208773,
+      "support": 1329
+    },
+    "micro avg": {
+      "precision": 0.5507502206531333,
+      "recall": 0.46952595936794583,
+      "f1-score": 0.5069049553208773,
+      "support": 1329
+    },
+    "macro avg": {
+      "precision": 0.5507502206531333,
+      "recall": 0.46952595936794583,
+      "f1-score": 0.5069049553208773,
+      "support": 1329
+    },
+    "weighted avg": {
+      "precision": 0.5507502206531333,
+      "recall": 0.46952595936794583,
+      "f1-score": 0.5069049553208773,
+      "support": 1329
+    }
+  },
+  "telemetry": {
+    "runtime_seconds": 1.096,
+    "samples_per_second": 1009.12,
+    "peak_allocated_mb": 100.63,
+    "peak_reserved_mb": 134.0
+  }
+}

@@ -209,83 +209,87 @@ BIO Confusion Matrix (rows = true, cols = pred):
 
 ### 3.3. BiLSTM-CRF + PhoW2V
 
-- **Model:** `BiLSTM-CRF (syllable)` | **Level:** `syllable` | **Parameters:** `1,780,170`
+- **Model:** `BiLSTM-CRF (syllable)` | **Level:** `syllable` | **Parameters:** `1,825,270`
 - **Hyperparameters:** `seed=42` | `precision=fp32` | `lr=0.001` | `effective_batch=64` (`64 × 1`) | `max_epochs=30` | `patience=5`
-- **Kiến trúc & Embedding:** `emb_dim=100`, `hidden_dim=256`, `layers=2`, `dropout=0.3` | **Vocab:** `11486` | **PhoW2V loaded:** `False` (hits: `0/11486`, `0.0%`)
-- **Best Epoch (theo dev All-Spans Char F1):** `Epoch 3` (`dev All F1 = 0.7757`) | **Early stop tại Epoch 8** | **Tổng thời gian train+val:** `122.97s`
+- **Kiến trúc & Embedding:** `emb_dim=100`, `hidden_dim=256`, `layers=2`, `dropout=0.3` | **Vocab:** `11937` | **PhoW2V loaded:** `True` (hits: `6228/11937`, `52.17%`)
+- **Best Epoch (theo dev All-Spans Char F1):** `Epoch 7` (`dev All F1 = 0.7753`) | **Early stop tại Epoch 12** | **Tổng thời gian train+val:** `194.72s`
 
 | Epoch | Train Loss | Dev Loss | Train Time (s) | Train Peak VRAM (MB) | Dev Single F1 | Dev Multi F1 | Dev All F1 | Dev Token F1 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.5684 | 0.4271 | 15.45 | 2156.7 | 0.4476 | 0.5046 | 0.7169 | 0.3605 |
-| 2 | 0.3737 | 0.3786 | 13.85 | 2158.49 | 0.5965 | 0.5998 | 0.7625 | 0.4498 |
-| 3 | 0.3120 | 0.3578 | 13.84 | 2157.81 | 0.6081 | 0.6061 | 0.7757 | 0.4708 |
-| 4 | 0.2663 | 0.3449 | 13.88 | 2156.37 | 0.5994 | 0.6066 | 0.7623 | 0.4961 |
-| 5 | 0.2361 | 0.3508 | 13.64 | 2158.21 | 0.6169 | 0.6149 | 0.7691 | 0.4781 |
-| 6 | 0.2096 | 0.3582 | 13.54 | 2157.2 | 0.6138 | 0.6249 | 0.7740 | 0.5035 |
-| 7 | 0.1870 | 0.3690 | 13.4 | 2160.09 | 0.6420 | 0.6289 | 0.7737 | 0.4882 |
-| 8 | 0.1640 | 0.4021 | 13.69 | 2157.54 | 0.6242 | 0.6131 | 0.7647 | 0.4563 |
+| 1 | 0.5551 | 0.4193 | 16.78 | 100.22 | 0.4274 | 0.5188 | 0.7194 | 0.3844 |
+| 2 | 0.3676 | 0.3697 | 14.42 | 100.2 | 0.5979 | 0.6035 | 0.7611 | 0.4624 |
+| 3 | 0.3050 | 0.3503 | 14.75 | 100.28 | 0.6236 | 0.6166 | 0.7719 | 0.4628 |
+| 4 | 0.2560 | 0.3474 | 14.93 | 99.03 | 0.6233 | 0.6129 | 0.7681 | 0.4977 |
+| 5 | 0.2221 | 0.3569 | 14.13 | 100.84 | 0.6424 | 0.6219 | 0.7727 | 0.5043 |
+| 6 | 0.1909 | 0.3736 | 15.02 | 99.53 | 0.6380 | 0.6322 | 0.7702 | 0.5143 |
+| 7 | 0.1684 | 0.3702 | 14.5 | 102.61 | 0.6471 | 0.6339 | 0.7753 | 0.5069 |
+| 8 | 0.1461 | 0.3837 | 14.5 | 100.11 | 0.6415 | 0.6293 | 0.7638 | 0.4835 |
+| 9 | 0.1318 | 0.4011 | 14.49 | 99.07 | 0.6319 | 0.6274 | 0.7676 | 0.5134 |
+| 10 | 0.1169 | 0.4296 | 14.7 | 102.84 | 0.6345 | 0.6171 | 0.7653 | 0.4873 |
+| 11 | 0.1077 | 0.4454 | 14.69 | 100.34 | 0.6418 | 0.6281 | 0.7744 | 0.5089 |
+| 12 | 0.0962 | 0.4648 | 14.26 | 99.47 | 0.6539 | 0.6295 | 0.7691 | 0.5234 |
 
-#### BiLSTM-CRF (syllable) (Best Epoch 3) — dev (n=1106)
-- **All-Spans Char F1 (metric chính):** `0.7757` (`P=0.8344`, `R=0.7750`)
-- **Token F1 (seqeval):** `0.4708`
-- **Peak VRAM (allocated / reserved):** `2157.36 MB` / `2318.0 MB`
-- **Runtime:** `1.125s` (`983.11 samples/s`)
-- **Invalid BIO transitions (`O -> I-T` / start `I-T`):** `44`
+#### BiLSTM-CRF (syllable) (Best Epoch 7) — dev (n=1106)
+- **All-Spans Char F1 (metric chính):** `0.7753` (`P=0.8110`, `R=0.7876`)
+- **Token F1 (seqeval):** `0.5069`
+- **Peak VRAM (allocated / reserved):** `100.63 MB` / `134.0 MB`
+- **Runtime:** `1.096s` (`1009.12 samples/s`)
+- **Invalid BIO transitions (`O -> I-T` / start `I-T`):** `10`
 
 | Bucket | Count | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
-| Clean | 569 | 0.9350 | 0.9350 | 0.9350 |
-| Single-span | 229 | 0.6730 | 0.6293 | 0.6081 |
-| Multi-span | 308 | 0.7684 | 0.5879 | 0.6061 |
-| Span-only | 537 | 0.7277 | 0.6056 | 0.6070 |
-| **All** | 1106 | 0.8344 | 0.7750 | 0.7757 |
+| Clean | 569 | 0.9033 | 0.9033 | 0.9033 |
+| Single-span | 229 | 0.6770 | 0.6954 | 0.6471 |
+| Multi-span | 308 | 0.7400 | 0.6425 | 0.6339 |
+| Span-only | 537 | 0.7132 | 0.6650 | 0.6395 |
+| **All** | 1106 | 0.8110 | 0.7876 | 0.7753 |
 
-Token-level BIO Metrics (Accuracy=`86.20%`, Macro-F1=`65.27%`, Total tokens=`14476`):
+Token-level BIO Metrics (Accuracy=`85.60%`, Macro-F1=`66.87%`, Total tokens=`14476`):
 
 | Tag | Precision | Recall | F1-score | Support |
 |---|---:|---:|---:|---:|
-| `O` | 89.68% | 96.37% | 92.90% | 11702 |
-| `B-T` | 73.51% | 54.93% | 62.88% | 1329 |
-| `I-T` | 51.87% | 32.60% | 40.03% | 1445 |
+| `O` | 90.54% | 94.23% | 92.35% | 11702 |
+| `B-T` | 70.26% | 59.37% | 64.36% | 1329 |
+| `I-T` | 48.98% | 39.79% | 43.91% | 1445 |
 
 BIO Confusion Matrix (rows = true, cols = pred):
 
 | True \ Pred | O | B-T | I-T |
 |---|---:|---:|---:|
-| **O** | 11277 | 153 | 272 |
-| **B-T** | 434 | 730 | 165 |
-| **I-T** | 864 | 110 | 471 |
+| **O** | 11027 | 233 | 442 |
+| **B-T** | 383 | 789 | 157 |
+| **I-T** | 769 | 101 | 575 |
 
-#### BiLSTM-CRF (syllable) (Best Epoch 3) — test (n=1106)
-- **All-Spans Char F1 (metric chính):** `0.7647` (`P=0.8118`, `R=0.7667`)
-- **Token F1 (seqeval):** `0.4309`
-- **Peak VRAM (allocated / reserved):** `2154.89 MB` / `2318.0 MB`
-- **Runtime:** `0.906s` (`1220.75 samples/s`)
-- **Invalid BIO transitions (`O -> I-T` / start `I-T`):** `42`
+#### BiLSTM-CRF (syllable) (Best Epoch 7) — test (n=1106)
+- **All-Spans Char F1 (metric chính):** `0.7761` (`P=0.8051`, `R=0.7944`)
+- **Token F1 (seqeval):** `0.4647`
+- **Peak VRAM (allocated / reserved):** `98.15 MB` / `134.0 MB`
+- **Runtime:** `0.902s` (`1226.16 samples/s`)
+- **Invalid BIO transitions (`O -> I-T` / start `I-T`):** `5`
 
 | Bucket | Count | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
-| Clean | 575 | 0.9113 | 0.9113 | 0.9113 |
-| Single-span | 235 | 0.6124 | 0.5872 | 0.5627 |
-| Multi-span | 296 | 0.7770 | 0.6284 | 0.6401 |
-| Span-only | 531 | 0.7042 | 0.6102 | 0.6059 |
-| **All** | 1106 | 0.8118 | 0.7667 | 0.7647 |
+| Clean | 575 | 0.8800 | 0.8800 | 0.8800 |
+| Single-span | 235 | 0.6798 | 0.7120 | 0.6537 |
+| Multi-span | 296 | 0.7590 | 0.6935 | 0.6714 |
+| Span-only | 531 | 0.7239 | 0.7017 | 0.6635 |
+| **All** | 1106 | 0.8051 | 0.7944 | 0.7761 |
 
-Token-level BIO Metrics (Accuracy=`86.85%`, Macro-F1=`66.02%`, Total tokens=`13916`):
+Token-level BIO Metrics (Accuracy=`86.27%`, Macro-F1=`67.87%`, Total tokens=`13916`):
 
 | Tag | Precision | Recall | F1-score | Support |
 |---|---:|---:|---:|---:|
-| `O` | 90.92% | 96.06% | 93.42% | 11379 |
-| `B-T` | 73.65% | 52.81% | 61.51% | 1265 |
-| `I-T` | 49.34% | 38.29% | 43.12% | 1272 |
+| `O` | 92.17% | 93.68% | 92.92% | 11379 |
+| `B-T` | 67.22% | 57.39% | 61.92% | 1265 |
+| `I-T` | 48.82% | 48.74% | 48.78% | 1272 |
 
 BIO Confusion Matrix (rows = true, cols = pred):
 
 | True \ Pred | O | B-T | I-T |
 |---|---:|---:|---:|
-| **O** | 10931 | 141 | 307 |
-| **B-T** | 404 | 668 | 193 |
-| **I-T** | 687 | 98 | 487 |
+| **O** | 10660 | 254 | 465 |
+| **B-T** | 354 | 726 | 185 |
+| **I-T** | 552 | 100 | 620 |
 
 ## 4. So sánh tổng hợp 3 mô hình & Đối chiếu Paper (EACL 2023 — Table 3 Full Data)
 
@@ -301,7 +305,7 @@ BIO Confusion Matrix (rows = true, cols = pred):
 | PhoBERT_Large (Paper EACL 2023) | Word | 0.7067 | 0.7321 | N/A | N/A | 0.8028 | 0.7835 | **0.7716** | N/A | Số liệu gốc Paper |
 | `vinai/phobert-base-v2` (NLP-34 Colab) | word | 0.7066 | 0.7362 | 0.7231 | 0.9252 | 0.8493 | 0.8483 | **0.8282** | 0.5850 | Train `5428.44 MB`, Test `4374.79 MB`, Epoch 5 |
 | `xlm-roberta-base` (NLP-34 Colab) | syllable | 0.7003 | 0.7144 | 0.7082 | 0.9078 | 0.8331 | 0.8303 | **0.8120** | 0.5647 | Train `7395.3 MB`, Test `6534.34 MB`, Epoch 10 |
-| `BiLSTM-CRF (syllable)` (NLP-34 Colab) | syllable | 0.5627 | 0.6401 | 0.6059 | 0.9113 | 0.8118 | 0.7667 | **0.7647** | 0.4309 | Train `2160.09 MB`, Test `2154.89 MB`, Epoch 3 |
+| `BiLSTM-CRF (syllable)` (NLP-34 Colab) | syllable | 0.6537 | 0.6714 | 0.6635 | 0.8800 | 0.8051 | 0.7944 | **0.7761** | 0.4647 | Train `102.84 MB`, Test `98.15 MB`, Epoch 7 |
 
 ## 5. Đối chiếu dự đoán song song trên bình luận mẫu
 
@@ -310,11 +314,11 @@ BIO Confusion Matrix (rows = true, cols = pred):
 ## 6. Ghi nhận kỹ thuật & Sai lệch so với kế hoạch / Paper
 
 - **Backbone PhoBERT:** Notebook dùng `vinai/phobert-base-v2` (Word-level) thay cho `vinai/phobert-base` trong paper EACL 2023; cần ghi rõ khi đối chiếu với `PhoBERT_Base` (`0.7569`).
-- **BiLSTM-CRF + PhoW2V:** Không tải/tìm được file PhoW2V nên rơi về Random Uniform Embedding (`phow2v_loaded=False`).
+- **BiLSTM-CRF + PhoW2V:** Đã nạp PhoW2V tại `/content/word2vec_vi_syllables_100dims.txt` với tỷ lệ hit `6228/11937` (`52.17%`).
 - **Giới hạn trần Oracle Alignment (`test.csv`):** Syllable đạt `0.9913`, Word đạt `0.9942` — phản ánh sai số nhỏ khi ánh xạ ngược chuỗi token BIO về character offsets trên text gốc.
-- **Tóm tắt hiệu năng & VRAM các mô hình đã chạy:** `phobert` (Epoch 5/8, Test All F1=`0.8282`, Train Peak VRAM=`5428.44 MB`, Total=`517.53s`); `xlmr` (Epoch 10/10, Test All F1=`0.8120`, Train Peak VRAM=`7395.3 MB`, Total=`2041.65s`); `bilstm_crf` (Epoch 3/8, Test All F1=`0.7647`, Train Peak VRAM=`2160.09 MB`, Total=`122.97s`).
-- **Phân rã metric (`All F1` vs `Span-only F1` vs Paper Table 3):** Trên `test.csv`, có `575/1106` (`51.99%`) câu `Clean` (không có span độc hại, quy ước `char_prf1([], []) = 1.0`). Do đó `All F1` là trung bình gộp giữa `Clean F1` (`0.9078`–`0.9252`) và `Span-only F1` (`0.6059`–`0.7231`), giải thích vì sao `All F1` cao hơn bảng Paper ngay cả khi `Single F1` / `Multi F1` sát hoặc thấp hơn nhẹ.
+- **Tóm tắt hiệu năng & VRAM các mô hình đã chạy:** `phobert` (Epoch 5/8, Test All F1=`0.8282`, Train Peak VRAM=`5428.44 MB`, Total=`517.53s`); `xlmr` (Epoch 10/10, Test All F1=`0.8120`, Train Peak VRAM=`7395.3 MB`, Total=`2041.65s`); `bilstm_crf` (Epoch 7/12, Test All F1=`0.7761`, Train Peak VRAM=`102.84 MB`, Total=`194.72s`).
+- **Phân rã metric (`All F1` vs `Span-only F1` vs Paper Table 3):** Trên `test.csv`, có `575/1106` (`51.99%`) câu `Clean` (không có span độc hại, quy ước `char_prf1([], []) = 1.0`). Do đó `All F1` là trung bình gộp giữa `Clean F1` (`0.8800`–`0.9252`) và `Span-only F1` (`0.6635`–`0.7231`), giải thích vì sao `All F1` cao hơn bảng Paper ngay cả khi `Single F1` / `Multi F1` sát hoặc thấp hơn nhẹ.
 - **Hội tụ & trần số Epoch:** `xlmr` (Best Epoch 10/10) chạy hết trần `EPOCHS` mà chưa kích hoạt early stopping (dù `dev_loss` tăng dần ở các epoch cuối); có thể cân nhắc tăng nhẹ `EPOCHS` hoặc tinh chỉnh regularization nếu cần.
-- **Ràng buộc chuyển tiếp BIO (`O -> I-T`):** `pytorch-crf` học ma trận chuyển tiếp mềm chứ không hard-mask chuyển tiếp cấm, nên `BiLSTM-CRF` vẫn còn `42` lỗi `O -> I-T` trên `test.csv` (thấp hơn so với các mô hình Transformer giải mã độc lập từng token).
+- **Ràng buộc chuyển tiếp BIO (`O -> I-T`):** `pytorch-crf` học ma trận chuyển tiếp mềm chứ không hard-mask chuyển tiếp cấm, nên `BiLSTM-CRF` vẫn còn `5` lỗi `O -> I-T` trên `test.csv` (thấp hơn so với các mô hình Transformer giải mã độc lập từng token).
 - **Kiểm toán 3 notebook gốc trong `codes/Models/` của tác giả:** Không thể chạy nguyên bản `PhoBERT_HOS.ipynb`, `XLMR_HOS.ipynb`, `BiLSTM-CRF _HOS_.ipynb` do phụ thuộc TF `1.15.0` / Keras `2.2.4`, sai kích thước linear cho `phobert-large` (`1024` vs `768`), đọc nhầm schema cột CSV (`text`/`spans` thay vì `Word`/`Tag`/`content`/`index_spans`), cắt `max_len=64`/`10` không align subword, và chấm `macro-F1` trên cả token padding; vì vậy toàn bộ thực nghiệm NLP-34 được chuẩn hóa sang pipeline PyTorch 2.x BIO sạch.
 - **Phạm vi NLP-00:** ViHOS là tập Foundation benchmark cho bài toán trích xuất span ở mức BIO; không trộn trực tiếp nhãn/tập dữ liệu này vào DualSense Core, Robustness hoặc Temporal evaluation.
