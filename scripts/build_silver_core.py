@@ -11,17 +11,19 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from vitoxic_robust.data.diacritics import strip_diacritics  # noqa: E402
 from vitoxic_robust.data.rdn import normalize, to_dual_span  # noqa: E402
 
 RAW, OUT = Path("data/raw"), Path("data/processed")
 LEGACY = {0: "CLEAN", 1: "OFFENSIVE", 2: "HATE"}
-VERSION = "silver-rules-0.2"
+VERSION = "silver-rules-0.3"
 
 PROFANE = {
     "đm", "dm", "đcm", "dcm", "đmm", "dmm", "đcmm", "vl", "vcl", "vkl", "cc", "cl", "clgt", "đéo",
     "deo", "đếch", "đ", "địt", "dit", "đụ", "lồn", "lon", "cặc", "cac", "buồi", "buoi", "đệch",
     "mẹ", "má", "đjt", "dkm", "đkm", "vãi", "vai", "cmn", "cmnr", "clm", "cđm", "đcl", "đmcs",
     "cứt", "me may", "dit me", "du", "shit", "fuck", "fck", "wtf", "mẹ kiếp",
+    "dech", "djt",
 }
 HARM_RE = re.compile(
     r"giết|chém|thiến|băm|đập chết|đánh chết|cho chết|đi chết|chết đi|chết hết|chết mẹ|"
@@ -48,11 +50,47 @@ FIRST_PERSON_RE = re.compile(
     r"\b(tôi|tui|mình|tao|tớ|t|bố|ông đây|bọn tao|tụi tao|chúng tao|chúng tôi|bọn mình|tụi mình)\b",
     re.I,
 )
+HARM_FOLDED = re.compile(
+    r"giet|chem|dap chet|danh chet|cho chet|di chet|chet di|chet het|chet me|"
+    r"tu tu|tu sat|thit (may|no|chung)|xu (may|no|chung)|se danh|"
+    r"mong.{0,25}chet|troi danh|dang chet",
+    re.I,
+)
+TARGET_FOLDED = re.compile(
+    r"\b(chung may|tui may|bon may|may thang|may con|may|thang|con (?=\w)|bon|"
+    r"tui|cai loai|loai|m)\b",
+    re.I,
+)
+IDENTITY_FOLDED = re.compile(
+    r"be de|bede|dong tinh|\bles\b|\bgay\b|lgbt|pe de|ai nam|chuyen gioi|"
+    r"tau khua|khua|trung quoc|\btq\b|han quoc|"
+    r"bac ky|bac ki|nam ky|nam ki|trung ky|mien (?:bac|nam|trung)|"
+    r"da den|da mau|nigga|nigger|do thai|hoi giao|cong giao|thien chua|"
+    r"campuchia|thai lan|dan toc|"
+    r"phu nu|dan ba|dan ong|con gai|khuyet tat|tan tat|\bdiec\b",
+    re.I,
+)
+FIRST_PERSON_FOLDED = re.compile(
+    r"\b(toi|tui|minh|tao|ong day|bon tao|tui tao|chung tao|chung toi|bon minh|tui minh)\b",
+    re.I,
+)
+FOLDED = {
+    HARM_RE: HARM_FOLDED,
+    TARGET_RE: TARGET_FOLDED,
+    IDENTITY_RE: IDENTITY_FOLDED,
+    FIRST_PERSON_RE: FIRST_PERSON_FOLDED,
+}
+
+
+def pick_regex(regex: re.Pattern, text: str) -> re.Pattern:
+    return FOLDED[regex] if strip_diacritics(text) == text else regex
+
 CONVENTION = "addressee-default-v0.1"
 
 
 def addressee_default(behavior: str, state: str, context_text: str) -> tuple[str, bool]:
-    first_person = FIRST_PERSON_RE.search(normalize(context_text).normalized_text)
+    view = normalize(context_text).normalized_text
+    first_person = pick_regex(FIRST_PERSON_RE, view).search(view)
     if behavior in ("ATTACK", "HARM") and state == "UNKNOWN" and not first_person:
         return "IMPLICIT", True
     return state, False
@@ -77,7 +115,7 @@ def sentence_span(text: str, pos: int) -> tuple[int, int]:
 
 def nsearch(regex: re.Pattern, raw: str) -> tuple[int, int] | None:
     view = normalize(raw)
-    m = regex.search(view.normalized_text)
+    m = pick_regex(regex, view.normalized_text).search(view.normalized_text)
     return view.raw_span(m.start(), m.end()) if m and m.end() > m.start() else None
 
 

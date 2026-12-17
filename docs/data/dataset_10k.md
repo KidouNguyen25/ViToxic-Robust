@@ -4,8 +4,8 @@ Built on 2026-12-13 by `scripts/build_dataset_10k.py` to smoke-train DualSense-F
 
 Outputs (local, under ignored `data/`):
 
-- `data/dataset_10k/dataset_10k.jsonl`: full structure (events, dual-coordinate spans, phenomena, tier, review reasons). SHA-256 `001ddb85d8c24b7efc9c0997be3961ba559c0918eb4179e90e2623e6186d4bb8`.
-- `data/dataset_10k/dataset_10k.csv`: one row per comment. `need_review = x` only when the labels are uncertain, with `review_reason`; ticked rows are sorted first; `human_verdict` is empty for the reviewer. SHA-256 `d4832e549bb95c993abdda2abbfdc3aaffd3d71ff2c5bf70bc1bcc68b366124e`.
+- `data/dataset_10k/dataset_10k.jsonl`: full structure (events, dual-coordinate spans, phenomena, tier, review reasons). SHA-256 `23d8afaa3441be3db6953e86586121f131288bed6102f764c81f9d250275895c`.
+- `data/dataset_10k/dataset_10k.csv`: one row per comment. `need_review = x` only when the labels are uncertain, with `review_reason`; ticked rows are sorted first; `human_verdict` is empty for the reviewer. SHA-256 `3c00ba3b4b9cf7875454ec9bf1c5a75248077c16c3b3f3265c01a557e88b1efd`.
 - `data/dataset_10k/summary.json`: counts.
 
 ## Composition
@@ -21,9 +21,9 @@ Outputs (local, under ignored `data/`):
 - Total stays 10,000, so real train shrank from 6,618 to 5,318 rows. Train texts that also occur in dev/test, and repeated train texts, are removed.
 - Synthetic rows are split by generation batch (A–F train, G dev, H test), so items written in the same batch never cross splits.
 - One synthetic item identical to a real comment (an emoji-only text) was dropped. No normalized text appears in more than one split.
-- All 19,612 event and phenomena spans match their text in char and UTF-8 byte offsets.
+- All 19,757 event and phenomena spans match their text in char and UTF-8 byte offsets.
 
-Comment-level behavior: real NORMAL 4,413 / ATTACK 3,168 / PROFANITY 318 / HARM 102; synthetic NORMAL 696 / ATTACK 792 / PROFANITY 320 / HARM 191. HATE: real TRUE 155, UNKNOWN 1,958; synthetic TRUE 211.
+Comment-level behavior: real NORMAL 4,413 / ATTACK 3,160 / PROFANITY 318 / HARM 110; synthetic NORMAL 696 / ATTACK 792 / PROFANITY 320 / HARM 191. HATE: real TRUE 157, UNKNOWN 1,984; synthetic TRUE 211.
 
 ## Synthetic data
 
@@ -42,22 +42,22 @@ Comment-level behavior: real NORMAL 4,413 / ATTACK 3,168 / PROFANITY 318 / HARM 
 - Báo Lâm Đồng (2025-12-15), Tiền Phong, FPT Shop, Brands Vietnam, Shopee Blog on 2025 Gen Z slang and brainrot (to6, nấu xói, tuyệt đối điện ảnh, aura/bá khí, báo/báo thủ), mostly neutral and used as hard negatives.
 - Not confirmed by any source found: "bò đỏ", "ba que", "xăng pha nhớt" (from the author's general knowledge).
 
-## Review flags (660 rows)
+## Review flags (650 rows)
 
 | Reason | Rows |
 |---|---|
-| Real: classifier disagrees (TF-IDF + logistic regression, 5-fold out-of-fold on train, fit on train only for dev/test; flagged when p(given) < 0.15 and p(other) ≥ 0.6) | 358 |
-| Real: IDENTITY_BASED only from the keyword rule | 149 |
-| Real: HARM only from the keyword rule | 101 |
-| Real: profanity-only trigger labeled ATTACK | 20 |
+| Real: classifier disagrees (TF-IDF + logistic regression, 5-fold out-of-fold on train, fit on train only for dev/test; flagged when p(given) < 0.15 and p(other) ≥ 0.6) | 342 |
+| Real: IDENTITY_BASED only from the keyword rule | 151 |
+| Real: HARM only from the keyword rule | 109 |
+| Real: profanity-only trigger labeled ATTACK | 25 |
 | Real: pilot items flagged for human review | 9 |
 | Synthetic: generator low confidence | 31 |
 | Synthetic: blind verifier disagreement or low confidence | 26 |
 
-The classifier flag also ticks 79 of the added `VIHSD_CLEAN` rows; their CLEAN label is the official human label, so these ticks are optional to review. A row can carry several reasons. Unticked rows are not verified; they are only the rows with no uncertainty signal.
+The classifier flag also ticks 90 of the added `VIHSD_CLEAN` rows; their CLEAN label is the official human label, so these ticks are optional to review. A row can carry several reasons. Unticked rows are not verified; they are only the rows with no uncertainty signal.
 
 ## Limits
 
-- Real labels are rule-derived (`SILVER_RULE`) and noisy; the target convention `addressee-default-v0.1` is still OPEN.
+- Real labels are rule-derived (`SILVER_RULE`, labeler `silver-rules-0.3`) and noisy. The keyword rules for HARM, target and identity also match accent-stripped patterns, but only in comments that contain no Vietnamese diacritics at all; ambiguous words (for example bay, cam, do, nguyen) are left out of the stripped patterns. Before this change, unaccented toxic comments had HARM 0.4% and IDENTITY_BASED 1.1%, against 3.0% and 4.6% for accented ones; they are now 2.4% and 5.5%; the target convention `addressee-default-v0.1` is still OPEN.
 - Synthetic comments are cleaner and more typical than real ones. Use them for training and robustness probing, and report synthetic and real scores separately.
 - No conversational context (post, parent, thread) exists for any row.

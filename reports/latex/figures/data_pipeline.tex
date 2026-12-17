@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+  \node[vt io, text width=5.6cm] (vihsd) at (3.6,0) {ViHSD: 33.400 bình luận,\\nhãn CLEAN/OFFENSIVE/HATE, 3 split};
+  \node[vt io, text width=5.6cm] (vihos) at (12.4,0) {ViHOS: 11.056 bình luận,\\vùng ký tự độc hại};
+  \node[vt box, text width=13cm] (join) at (8,-1.65) {Ghép theo văn bản khớp chính xác; split chính thức của ViHSD làm chuẩn;\\bỏ 464 câu nằm ở nhiều split, 123 câu mâu thuẫn nhãn, 158 câu độc hại không có span};
+  \node[vt core, text width=13cm] (rules) at (8,-3.25) {Luật gán nhãn bạc (silver-rules-0.3): behavior, target, basis, trigger, context, HATE\\Lõi bạc: 10.301 hàng (train 8.918, dev 419, test 964)};
+  \node[vt box, text width=4.2cm] (samp) at (2.4,-5.1) {Lấy mẫu train 5.318\\(seed 42), giữ toàn bộ\\dev 419 và test 964};
+  \node[vt io, text width=4.2cm, minimum height=14mm] (clean) at (8,-5.1) {CLEAN từ dev/test\\của ViHSD:\\400 và 900 câu};
+  \node[vt io, text width=4.2cm, minimum height=14mm] (syn) at (13.6,-5.1) {Tổng hợp: 8 lô $\times$ 250,\\gán nhãn mù độc lập,\\bỏ 1 câu trùng dữ liệu thật};
+  \node[vt core, text width=9.6cm] (set) at (8,-6.95) {Bộ 10.000 mẫu: train 6.818, dev 1.069, test 2.113\\Không có văn bản chuẩn hóa nào nằm ở hơn một split};
+  \node[vt io, text width=9.6cm] (rev) at (8,-8.35) {Đánh dấu 650 hàng cần con người rà soát};
+  \draw[vt arr] (vihsd.south) -- (vihsd.south |- join.north);
+  \draw[vt arr] (vihos.south) -- (vihos.south |- join.north);
+  \draw[vt arr] (join) -- (rules);
+  \draw[vt arr] (rules.south) -- ++(0,-3.5mm) -| (samp.north);
+  \draw[vt arr] (samp.south) |- (set.west);
+  \draw[vt arr] (clean.south) -- (set.north);
+  \draw[vt arr] (syn.south) |- (set.east);
+  \draw[vt arr] (set) -- (rev);
+\end{tikzpicture}

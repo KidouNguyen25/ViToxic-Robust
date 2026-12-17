@@ -1,0 +1,24 @@
+% Ma trận nhầm lẫn hành vi trên test thật. Hàng: nhãn thật; cột: dự đoán.
+\input{figures/heatmap.tex}
+\begin{tikzpicture}[x=1.2cm, y=0.85cm]
+  \foreach \r/\lab in {0/NORMAL, 1/PROFANITY, 2/ATTACK, 3/HARM}
+    \node[font=\scriptsize, anchor=east] at (-0.1,-\r-0.5) {\lab};
+  \node[font=\scriptsize, rotate=90, text=vtGray] at (-1.95,-2) {Nhãn thật};
+  \begin{scope}
+    \node[vt title] at (2,0.95) {(a) DualSense-FS};
+    \foreach \c/\lab in {0/NOR, 1/PRO, 2/ATT, 3/HARM} \node[font=\scriptsize] at (\c+0.5,0.28) {\lab};
+    \vtcell{0}{0}{701}{78}{77{,}9}\vtcell{1}{0}{15}{2}{1{,}7}\vtcell{2}{0}{180}{20}{20{,}0}\vtcell{3}{0}{4}{0}{0{,}4}
+    \vtcell{0}{1}{29}{31}{31{,}2}\vtcell{1}{1}{33}{35}{35{,}5}\vtcell{2}{1}{30}{32}{32{,}3}\vtcell{3}{1}{1}{1}{1{,}1}
+    \vtcell{0}{2}{257}{31}{30{,}7}\vtcell{1}{2}{23}{3}{2{,}7}\vtcell{2}{2}{545}{65}{65{,}0}\vtcell{3}{2}{13}{2}{1{,}6}
+    \vtcell{0}{3}{4}{12}{12{,}1}\vtcell{1}{3}{1}{3}{3{,}0}\vtcell{2}{3}{18}{55}{54{,}5}\vtcell{3}{3}{10}{30}{30{,}3}
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \node[vt title] at (2,0.95) {(b) DualSense-PT (ViSoBERT)};
+    \foreach \c/\lab in {0/NOR, 1/PRO, 2/ATT, 3/HARM} \node[font=\scriptsize] at (\c+0.5,0.28) {\lab};
+    \vtcell{0}{0}{741}{82}{82{,}3}\vtcell{1}{0}{11}{1}{1{,}2}\vtcell{2}{0}{148}{16}{16{,}4}\vtcell{3}{0}{0}{0}{0{,}0}
+    \vtcell{0}{1}{4}{4}{4{,}3}\vtcell{1}{1}{51}{55}{54{,}8}\vtcell{2}{1}{38}{41}{40{,}9}\vtcell{3}{1}{0}{0}{0{,}0}
+    \vtcell{0}{2}{84}{10}{10{,}0}\vtcell{1}{2}{12}{1}{1{,}4}\vtcell{2}{2}{734}{88}{87{,}6}\vtcell{3}{2}{8}{1}{1{,}0}
+    \vtcell{0}{3}{2}{6}{6{,}1}\vtcell{1}{3}{2}{6}{6{,}1}\vtcell{2}{3}{15}{45}{45{,}5}\vtcell{3}{3}{14}{42}{42{,}4}
+  \end{scope}
+  \node[font=\scriptsize, text=vtGray] at (4.6,-4.45) {Nhãn dự đoán (NOR = NORMAL, PRO = PROFANITY, ATT = ATTACK)};
+\end{tikzpicture}

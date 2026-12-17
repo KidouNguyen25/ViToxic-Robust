@@ -1,4 +1,3 @@
-"""Initial CLI: strict evaluation of a saved prediction CSV."""
 from __future__ import annotations
 
 import argparse

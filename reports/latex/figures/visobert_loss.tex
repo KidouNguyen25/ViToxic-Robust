@@ -1,0 +1,12 @@
+% Bản nhóm (seed 42): loss huấn luyện và loss dev theo epoch.
+\begin{tikzpicture}
+  \begin{axis}[ieee line, width=0.8\linewidth, height=5.6cm, xlabel={Epoch}, ylabel={Cross-entropy},
+    xmin=0.7, xmax=10.3, xtick={1,...,10}, ymin=0, ymax=0.9,
+    legend style={at={(0.03,0.97)}, anchor=north west}]
+    \addplot[l1] coordinates {(1,0.390) (2,0.219) (3,0.118) (4,0.061) (5,0.040) (6,0.030) (7,0.023) (8,0.017) (9,0.014) (10,0.011)};
+    \addplot[l3] coordinates {(1,0.328) (2,0.340) (3,0.428) (4,0.600) (5,0.602) (6,0.656) (7,0.691) (8,0.761) (9,0.766) (10,0.799)};
+    \legend{Loss huấn luyện, Loss dev}
+    \draw[dashed, vtGray] (axis cs:4,0) -- (axis cs:4,0.9);
+    \node[font=\scriptsize, text=vtGray, anchor=south west] at (axis cs:4.1,0.12) {epoch được chọn};
+  \end{axis}
+\end{tikzpicture}

@@ -31,3 +31,22 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local scratch: tests, smoke runs and superseded material (never pushed)
+/tmp/
+
+# LaTeX build files
+reports/latex/*.aux
+reports/latex/*.log
+reports/latex/*.lof
+reports/latex/*.lot
+reports/latex/*.out
+reports/latex/*.synctex.gz
+reports/latex/*.toc
+
+# Hugging Face caches
+.hf_cache/
+
+# Local data and runs created inside a reproduction folder
+repro/*/data/
+repro/*/artifacts/runs/

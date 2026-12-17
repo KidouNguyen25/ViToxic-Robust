@@ -1,0 +1,10 @@
+% Ô của ma trận nhầm lẫn: cột, hàng, số mẫu, độ đậm (\% theo hàng), chuỗi phần trăm.
+\providecommand{\vtcell}[5]{%
+  \fill[vtBlue!#4!white] (#1,-#2) rectangle ++(1,-1);
+  \draw[white, line width=0.8pt] (#1,-#2) rectangle ++(1,-1);
+  \ifnum#4>55
+    \node[font=\scriptsize, text=white, align=center] at (#1+0.5,-#2-0.5) {#3\\[-2pt]{\scriptsize (#5\%)}};
+  \else
+    \node[font=\scriptsize, text=black, align=center] at (#1+0.5,-#2-0.5) {#3\\[-2pt]{\scriptsize (#5\%)}};
+  \fi
+}

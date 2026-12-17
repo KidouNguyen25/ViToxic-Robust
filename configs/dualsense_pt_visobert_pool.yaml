@@ -1,0 +1,31 @@
+model_name: dualsense-pt-visobert-pool
+seed: 42
+data:
+  path: data/dataset_10k/dataset_10k.jsonl
+  max_tokens: 128
+  max_chars: 512
+tokenizer:
+  hub_file: sentencepiece.bpe.model
+  id_offset: 1
+  cls_id: 0
+  eos_id: 2
+  unk_id: 3
+model:
+  pretrained: uitnlp/visobert
+  pretrained_revision: 80164d176be1df83c1c6ded102ae222efa10d6fb
+  encoder_layer: -1
+  char_vocab_size: 512
+  d_model: 256
+  dropout: 0.1
+  pooling: meanmax
+training:
+  epochs: 8
+  batch_size: 32
+  lr: 5.0e-4
+  encoder_lr: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  grad_clip: 1.0
+  behavior_class_weight: inverse_sqrt
+  loss_weights: {behavior: 1.0, target_state: 0.5, target_basis: 0.5, trigger: 1.0, context: 0.5, target: 0.5, basis: 0.5}
+  max_span_tokens: 32

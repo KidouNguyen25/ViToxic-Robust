@@ -1,0 +1,29 @@
+% Ma trận nhầm lẫn test ViHSD (bản độc lập, seed 42). Hàng: nhãn thật; cột: dự đoán.
+\input{figures/heatmap.tex}
+\begin{tikzpicture}[x=1.2cm, y=0.9cm]
+  \foreach \r/\lab in {0/CLEAN, 1/OFFENSIVE, 2/HATE}
+    \node[font=\scriptsize, anchor=east] at (-0.1,-\r-0.5) {\lab};
+  \node[font=\scriptsize, rotate=90, text=vtGray] at (-1.75,-1.5) {Nhãn thật};
+  \begin{scope}
+    \node[vt title] at (1.5,0.95) {(a) ViSoBERT};
+    \foreach \c/\lab in {0/CL, 1/OFF, 2/HATE} \node[font=\scriptsize] at (\c+0.5,0.28) {\lab};
+    \vtcell{0}{0}{5.289}{95}{95{,}3}\vtcell{1}{0}{124}{2}{2{,}2}\vtcell{2}{0}{135}{2}{2{,}4}
+    \vtcell{0}{1}{167}{38}{37{,}6}\vtcell{1}{1}{201}{45}{45{,}3}\vtcell{2}{1}{76}{17}{17{,}1}
+    \vtcell{0}{2}{198}{29}{28{,}8}\vtcell{1}{2}{70}{10}{10{,}2}\vtcell{2}{2}{420}{61}{61{,}0}
+  \end{scope}
+  \begin{scope}[xshift=4.4cm]
+    \node[vt title] at (1.5,0.95) {(b) ViHateT5 đa nhiệm};
+    \foreach \c/\lab in {0/CL, 1/OFF, 2/HATE} \node[font=\scriptsize] at (\c+0.5,0.28) {\lab};
+    \vtcell{0}{0}{5.317}{96}{95{,}8}\vtcell{1}{0}{97}{2}{1{,}7}\vtcell{2}{0}{134}{2}{2{,}4}
+    \vtcell{0}{1}{161}{36}{36{,}3}\vtcell{1}{1}{200}{45}{45{,}0}\vtcell{2}{1}{83}{19}{18{,}7}
+    \vtcell{0}{2}{196}{28}{28{,}5}\vtcell{1}{2}{75}{11}{10{,}9}\vtcell{2}{2}{417}{61}{60{,}6}
+  \end{scope}
+  \begin{scope}[xshift=8.8cm]
+    \node[vt title] at (1.5,0.95) {(c) ViHateT5 đơn nhiệm};
+    \foreach \c/\lab in {0/CL, 1/OFF, 2/HATE} \node[font=\scriptsize] at (\c+0.5,0.28) {\lab};
+    \vtcell{0}{0}{5.320}{96}{95{,}9}\vtcell{1}{0}{110}{2}{2{,}0}\vtcell{2}{0}{118}{2}{2{,}1}
+    \vtcell{0}{1}{181}{41}{40{,}8}\vtcell{1}{1}{208}{47}{46{,}8}\vtcell{2}{1}{55}{12}{12{,}4}
+    \vtcell{0}{2}{263}{38}{38{,}2}\vtcell{1}{2}{90}{13}{13{,}1}\vtcell{2}{2}{335}{49}{48{,}7}
+  \end{scope}
+  \node[font=\scriptsize, text=vtGray] at (5.2,-3.45) {Nhãn dự đoán (CL = CLEAN, OFF = OFFENSIVE)};
+\end{tikzpicture}

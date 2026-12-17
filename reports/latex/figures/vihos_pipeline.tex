@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=7mm]
+  \node[vt io, text width=4.2cm, minimum height=14mm] (in) {Tệp BIO (\texttt{Word},\\\texttt{Syllable}) và văn bản\\gốc kèm \texttt{index\_spans}};
+  \node[vt box, right=of in, text width=4.2cm, minimum height=14mm] (sub) {Tách subword; nhãn ở\\mảnh đầu, mảnh sau\\gán $-100$};
+  \node[vt core, right=of sub, text width=4.2cm, minimum height=14mm] (enc) {Bộ mã hóa và lớp\\tuyến tính 3 nhãn\\(hoặc BiLSTM-CRF)};
+  \node[vt box, below=of enc, text width=4.2cm, minimum height=14mm] (tag) {Nhãn \texttt{O}, \texttt{B-T},\\\texttt{I-T} cho từng\\từ hoặc âm tiết};
+  \node[vt box, left=of tag, text width=4.2cm, minimum height=14mm] (map) {Tìm token trong văn\\bản gốc, lấy tập\\chỉ số ký tự};
+  \node[vt io, left=of map, text width=4.2cm, minimum height=14mm] (f1) {F1 ký tự theo bình luận\\so với \texttt{index\_spans}\\(Single, Multi, All)};
+  \draw[vt arr] (in) -- (sub);
+  \draw[vt arr] (sub) -- (enc);
+  \draw[vt arr] (enc) -- (tag);
+  \draw[vt arr] (tag) -- (map);
+  \draw[vt arr] (map) -- (f1);
+\end{tikzpicture}

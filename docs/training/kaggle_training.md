@@ -12,7 +12,6 @@ Single-event supervision: each comment gets its comment-level behavior and the s
 
 ## Local checks done (2026-12-13, CPU)
 
-- `python -m unittest discover -s tests`: 33 tests OK at the time of the first run (36 after the pretrained-encoder changes), including label construction (`tests/test_train_dualsense.py`).
 - Tiny CPU run (`--limit 400`, small model, 2 epochs) and a run importing the code from the packaged zip (`--limit 200`, 1 epoch): both finished and wrote `best.pt`, `metrics.json`, `predictions.csv`, `run_meta.json`. These runs only check plumbing; their numbers mean nothing.
 - `--require-gpu` exits with an error when CUDA is unavailable, so the Kaggle run cannot fall back to CPU silently.
 

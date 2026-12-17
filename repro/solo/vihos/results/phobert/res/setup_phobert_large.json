@@ -1,0 +1,62 @@
+{
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": "13.0",
+  "gpu": "Tesla T4"
+ },
+ "args": {
+  "data_dir": "/kaggle/input/datasets/nguyentoan25/vihos-repro-data",
+  "out": "/kaggle/working/res",
+  "models": [
+   "phobert_large"
+  ],
+  "seeds": [
+   42,
+   123,
+   2024
+  ],
+  "epochs": 10,
+  "bs": 8,
+  "lr": 2e-05,
+  "max_len": 256,
+  "limit": 0
+ },
+ "oracle": {
+  "syllable": {
+   "train": {
+    "all_f1": 0.9953955845034995,
+    "span_only_f1": 0.9905122435575371,
+    "n": 8844
+   },
+   "dev": {
+    "all_f1": 0.9965345995421173,
+    "span_only_f1": 0.9928626947738953,
+    "n": 1106
+   },
+   "test": {
+    "all_f1": 0.9959177171615665,
+    "span_only_f1": 0.9914971660653343,
+    "n": 1106
+   }
+  },
+  "word": {
+   "train": {
+    "all_f1": 0.9885190300086795,
+    "span_only_f1": 0.9763425678930014,
+    "n": 8844
+   },
+   "dev": {
+    "all_f1": 0.9872844759132451,
+    "span_only_f1": 0.9738112297207618,
+    "n": 1106
+   },
+   "test": {
+    "all_f1": 0.9874824125440627,
+    "span_only_f1": 0.973927586202888,
+    "n": 1106
+   }
+  }
+ }
+}

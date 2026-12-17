@@ -1,0 +1,58 @@
+# ViSoBERT reproduction configuration for UIT-ViHSD (Foundation three-class task).
+# Matches Nguyen et al. (EMNLP 2023, Sec. 4.1) and simpletransformers 0.63.11 defaults,
+# run through `repro/visobert/src/visobert`.
+model: visobert
+seed: 42
+deterministic: false
+checkpoint: uitnlp/visobert
+checkpoint_revision: 80164d176be1df83c1c6ded102ae222efa10d6fb
+local_files_only: false
+num_labels: 3
+
+tokenizer:
+  backend: native_sentencepiece_bpe
+  # Guards against transformers>=5 silently converting SentencePiece BPE -> Unigram.
+  verify_bpe: true
+
+preprocessing:
+  policy: raw_text_no_word_segmentation
+  word_segmentation: false
+  keep_emoji: true
+  keep_teencode: true
+  lowercase: false
+
+training:
+  max_length: 128  # Paper Sec. 4.1 (architectural max is 512; pretrained at 128)
+  per_device_train_batch_size: 40  # Use 20 + grad_accum=2 or 8 + grad_accum=5 on smaller GPUs
+  per_device_eval_batch_size: 64
+  gradient_accumulation_steps: 1
+  num_train_epochs: 10
+  optimizer: AdamW
+  learning_rate: 2.0e-5
+  adam_epsilon: 1.0e-8
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  weight_decay: 0.0  # simpletransformers 0.63.11 default
+  warmup_ratio: 0.06  # simpletransformers 0.63.11 default
+  warmup_steps: 0
+  max_grad_norm: 1.0
+  metric_for_best_model: macro_f1
+  use_test_for_checkpoint_selection: false
+  early_stopping_patience: 0  # 0 runs all 10 epochs and keeps best dev checkpoint
+  log_every_steps: 50
+
+hardware:
+  device: auto  # auto | cuda | cpu
+  precision: fp32  # fp32 | fp16 | bf16 (fp16/bf16 apply on CUDA only)
+  num_workers: 0
+
+data:
+  source: uitnlp/vihsd
+  official_repository: https://github.com/sonlam1102/vihsd
+  local_dir: data/vihsd
+  manifest_path: data/data_manifest.json
+  empty_text_policy: keep_empty  # keep_empty | drop_train_only (dev/test never filtered)
+  label_id_mapping:
+    0: CLEAN
+    1: OFFENSIVE
+    2: HATE

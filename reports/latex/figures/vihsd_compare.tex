@@ -1,0 +1,21 @@
+% Macro-F1 (\%) trên test ViHSD (6.680 bình luận).
+\begin{tikzpicture}
+  \begin{axis}[ieee axis, width=0.86\linewidth, height=8cm,
+    xmin=60, xmax=71.5, xlabel={Macro-F1 trên test ViHSD (\%)},
+    xmajorgrids=true, ymajorgrids=false,
+    symbolic y coords={t5s2,t5s1,t5m3,t5m2,t5m1,vi3,vi2,vi1,svm},
+    ytick={t5s2,t5s1,t5m3,t5m2,t5m1,vi3,vi2,vi1,svm}, enlarge y limits=0.08,
+    yticklabels={{ViHateT5 đơn nhiệm, độc lập}, {ViHateT5 đơn nhiệm, nhóm}, {ViHateT5 đa nhiệm, độc lập}, {ViHateT5 đa nhiệm, nhóm}, {ViHateT5 đa nhiệm, bài báo}, {ViSoBERT, độc lập}, {ViSoBERT, nhóm}, {ViSoBERT, bài báo}, {TF-IDF + SVM}},
+    point meta=explicit symbolic, only marks,
+    nodes near coords, nodes near coords style={font=\scriptsize, anchor=south, yshift=1.5pt},
+    legend style={at={(0.02,0.02)}, anchor=south west},
+  ]
+    \addplot[mark=square*, mark size=2.2pt, vtMid] coordinates {(68.77,vi1) [68{,}77] (68.67,t5m1) [68{,}67]};
+    \addplot[mark=*, mark size=2.2pt, vtBlue] coordinates {(67.66,vi2) [67{,}66] (68.67,t5m2) [68{,}67] (67.98,t5s1) [67{,}98]};
+    \addplot[mark=triangle*, mark size=2.8pt, vtNavy,
+      error bars/x dir=both, error bars/x explicit, error bars/error bar style={line width=0.7pt, vtNavy}]
+      coordinates {(68.29,vi3) +- (0.42,0) [68{,}29 $\pm$ 0{,}42] (68.96,t5m3) +- (0,0) [68{,}96] (66.53,t5s2) +- (0.20,0) [66{,}53 $\pm$ 0{,}20]};
+    \addplot[mark=diamond*, mark size=2.8pt, vtGray] coordinates {(62.00,svm) [62{,}00]};
+    \legend{Bài báo, Bản nhóm, Bản độc lập, Baseline}
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Macro-F1 (\%) trên dev theo epoch.
+\begin{tikzpicture}
+  \begin{groupplot}[
+    group style={group size=2 by 1, horizontal sep=12mm},
+    ieee line, width=0.52\linewidth, height=6.2cm, xlabel={Epoch},
+    legend style={at={(0.97,0.03)}, anchor=south east},
+  ]
+  \nextgroupplot[title={(a) ViSoBERT}, title style={font=\footnotesize}, ylabel={Macro-F1 dev (\%)},
+    xmin=0.7, xmax=10.3, xtick={1,...,10}, ymin=62, ymax=73]
+    \addplot[l1] coordinates {(1,65.14) (2,70.19) (3,70.67) (4,71.49) (5,70.80) (6,70.45) (7,71.18) (8,70.96) (9,70.97) (10,70.58)};
+    \addplot[l2] coordinates {(1,66.35) (2,68.57) (3,71.43) (4,69.48) (5,68.90) (6,71.17) (7,71.34) (8,71.26) (9,71.43) (10,70.89)};
+    \addplot[l3] coordinates {(1,69.70) (2,69.43) (3,69.39) (4,69.15) (5,70.68) (6,70.19) (7,70.20) (8,70.53) (9,70.09) (10,70.73)};
+    \addplot[l4] coordinates {(1,68.63) (2,70.46) (3,71.90) (4,70.83) (5,70.20) (6,70.39) (7,71.19) (8,70.22) (9,70.72) (10,70.83)};
+    \legend{Nhóm s42, Độc lập s42, Độc lập s123, Độc lập s2024}
+  \nextgroupplot[title={(b) ViHateT5 đơn nhiệm}, title style={font=\footnotesize},
+    xmin=0.8, xmax=4.2, xtick={1,...,4}, ymin=54, ymax=73]
+    \addplot[l1] coordinates {(1,66.03) (2,70.70) (3,69.62) (4,69.27)};
+    \addplot[l2] coordinates {(1,60.26) (2,56.96) (3,68.37) (4,67.84)};
+    \addplot[l3] coordinates {(1,60.03) (2,66.69) (3,67.74) (4,70.01)};
+    \addplot[l4] coordinates {(1,67.70) (2,67.85) (3,69.00) (4,69.59)};
+    \legend{Nhóm s42, Độc lập s42, Độc lập s123, Độc lập s2024}
+  \end{groupplot}
+\end{tikzpicture}

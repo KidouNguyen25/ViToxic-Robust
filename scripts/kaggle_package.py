@@ -15,6 +15,7 @@ PACKAGE_FILES = [
     "vitoxic_robust/tokenizer.py",
     "vitoxic_robust/data/__init__.py",
     "vitoxic_robust/data/rdn.py",
+    "vitoxic_robust/data/diacritics.py",
     "vitoxic_robust/models/__init__.py",
     "vitoxic_robust/models/dualsense.py",
     "vitoxic_robust/pipelines/__init__.py",

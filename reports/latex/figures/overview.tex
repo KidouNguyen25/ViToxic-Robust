@@ -1,0 +1,15 @@
+\begin{tikzpicture}[node distance=5mm]
+  \node[vt io, text width=4.0cm, minimum height=13mm] (papers) {Ba công trình:\\ViHOS, ViSoBERT, ViHateT5};
+  \node[vt box, right=of papers, text width=4.4cm, minimum height=13mm] (repro) {Tái lập: kiểm toán dữ liệu,\\huấn luyện, đối chiếu số liệu};
+  \node[vt box, right=of repro, text width=4.0cm, minimum height=13mm] (lesson) {Bài học: tokenizer,\\độ đo, phương sai seed};
+  \node[vt box, text width=3.0cm, minimum height=16mm, anchor=north west] (protocol) at ($(papers.south west)+(0,-11mm)$) {Giao thức NLP-00:\\sự kiện, bằng chứng,\\HATE suy diễn};
+  \node[vt box, right=of protocol, text width=3.0cm, minimum height=16mm] (data) {Dữ liệu 10.000 mẫu:\\nhãn bạc và\\dữ liệu tổng hợp};
+  \node[vt core, right=of data, text width=3.0cm, minimum height=16mm] (model) {ViToxic-DualSense:\\FS và PT\\(ViSoBERT)};
+  \node[vt io, right=of model, text width=3.0cm, minimum height=16mm] (eval) {Đánh giá: Macro-F1,\\HATE, lát cắt\\không dấu};
+  \draw[vt arr] (papers) -- (repro);
+  \draw[vt arr] (repro) -- (lesson);
+  \draw[vt arr] (lesson.south) -- ++(0,-5.5mm) -| (protocol.north);
+  \draw[vt arr] (protocol) -- (data);
+  \draw[vt arr] (data) -- (model);
+  \draw[vt arr] (model) -- (eval);
+\end{tikzpicture}

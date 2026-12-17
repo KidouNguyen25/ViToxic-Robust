@@ -1,0 +1,15 @@
+% All Char-F1 trên dev theo epoch, trung bình 3 seed của bản độc lập.
+\begin{tikzpicture}
+  \begin{axis}[ieee line, width=\linewidth, height=7cm,
+    xlabel={Epoch}, ylabel={All Char-F1 (dev)},
+    xmin=0.7, xmax=10.3, xtick={1,...,10}, ymin=0.58, ymax=0.85,
+    legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3, /tikz/every even column/.append style={column sep=8pt}}]
+    \addplot[l1] coordinates {(1,0.7617) (2,0.8084) (3,0.8142) (4,0.8137) (5,0.8191) (6,0.8229) (7,0.8240) (8,0.8220) (9,0.8239) (10,0.8277)};
+    \addplot[l2] coordinates {(1,0.7690) (2,0.7917) (3,0.8011) (4,0.8022) (5,0.8042) (6,0.8079) (7,0.8072) (8,0.8072) (9,0.8081) (10,0.8079)};
+    \addplot[l3] coordinates {(1,0.7618) (2,0.7957) (3,0.7977) (4,0.7932) (5,0.8042) (6,0.8020) (7,0.8054) (8,0.8029) (9,0.8029) (10,0.8044)};
+    \addplot[l4] coordinates {(1,0.7594) (2,0.7850) (3,0.7889) (4,0.7855) (5,0.7931) (6,0.7901) (7,0.7931) (8,0.7870) (9,0.7906) (10,0.7930)};
+    \addplot[l5] coordinates {(1,0.6074) (2,0.6839) (3,0.7136) (4,0.7377) (5,0.7438) (6,0.7530) (7,0.7621) (8,0.7640) (9,0.7665) (10,0.7677)};
+    \addplot[l6] coordinates {(1,0.6161) (2,0.6906) (3,0.7183) (4,0.7438) (5,0.7503) (6,0.7559) (7,0.7615) (8,0.7607) (9,0.7579) (10,0.7557)};
+    \legend{XLM-R large, XLM-R base, PhoBERT large, PhoBERT base, BiLSTM-CRF (âm tiết), BiLSTM-CRF (từ)}
+  \end{axis}
+\end{tikzpicture}

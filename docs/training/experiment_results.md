@@ -83,3 +83,36 @@ Findings:
 - Both pretrained runs selected one of the last epochs (8 and 7 of 8), so training may not have converged; a longer schedule was not tried.
 - The tokenizer finding that made this possible: loading ViSoBERT through `AutoTokenizer` (transformers 5.27) produced different pieces from the original SentencePiece BPE model on 587 of 600 sample rows. The pipeline therefore uses `sentencepiece` directly with the fairseq-style id mapping (`<s>`=0, `<pad>`=1, `</s>`=2, `<unk>`=3, other pieces = spm id + 1).
 - Caveats: one seed per configuration; labels are rule-derived silver labels and unreviewed synthetic labels; the ViSoBERT license is not stated on its model card and must be confirmed with its owner before any redistribution of weights or derived checkpoints; ViSoBERT was evaluated on ViHSD by its authors, so indirect exposure to the ViHSD test text through pretraining cannot be excluded. These are pipeline results, not benchmark numbers.
+
+Note: these runs used the first version of the 10k set. The set was rebuilt afterwards with accent-stripped keyword matching for comments without diacritics (labeler `silver-rules-0.3`, dataset SHA-256 `23d8afaa…5895c`). New runs are not comparable with the numbers above until the baselines are rerun on the rebuilt data.
+
+### 2026-12-14, rebuilt data: global scoring and accent-stripping slice (Colab T4)
+
+Data: the rebuilt 10k set (labeler `silver-rules-0.3`, SHA-256 `23d8afaa…5895c`; train 6,818 / dev 1,069 / test 2,113), so these runs are not comparable with the earlier tables. Code: global scorer and diacritics slice added to `train_dualsense.py` (commit not yet made). Seed 42, one run per configuration, outputs in `runs/colab_v3/` (ignored by Git).
+
+Global scoring (`*_global`) scores the 16 valid (behavior, target state, basis) structures as local log-probabilities plus a learned weight vector over structure features, and trains with the OneIE-style loss `L_local + s(best structure) - s(gold structure)`. "Local" is the independent argmax of the same model.
+
+Behavior macro-F1, real / synthetic:
+
+| Run | Epoch | Dev real | Test real | Dev synthetic | Test synthetic | Test real, local decode |
+|---|---|---|---|---|---|---|
+| from-scratch | 8 | 0.565 | 0.536 | 0.842 | 0.673 | 0.536 |
+| from-scratch + global | 14 | 0.547 | 0.544 | 0.845 | 0.738 | 0.543 |
+| ViSoBERT | 7 | 0.672 | 0.699 | 0.974 | 0.942 | 0.699 |
+| ViSoBERT + global | 3 | 0.669 | 0.644 | 0.967 | 0.942 | 0.647 |
+
+Accent-stripping slice: macro-F1 on the dev or test comments that contain at least one Vietnamese diacritic (dev 1,008 / test 1,965 rows, real and synthetic scored separately), once as written and once with all diacritics removed. The slice is for measurement only and was not used for selection.
+
+| Run | Test real, original | Test real, stripped | Test synthetic, original | Test synthetic, stripped |
+|---|---|---|---|---|
+| from-scratch | 0.533 | 0.359 | 0.674 | 0.435 |
+| from-scratch + global | 0.542 | 0.376 | 0.733 | 0.452 |
+| ViSoBERT | 0.694 | 0.541 | 0.946 | 0.764 |
+| ViSoBERT + global | 0.639 | 0.534 | 0.945 | 0.673 |
+
+Findings:
+
+- Global scoring did not help in this setup. Real test macro-F1 moved by +0.008 (from-scratch) and -0.055 (ViSoBERT). The global and local decodes of the same model differ by at most 0.003 on real data, so the structure weights barely change predictions. The ViSoBERT run with global scoring peaked at epoch 3. With one seed per run, none of these gaps can be separated from noise, but there is no sign of a gain.
+- Removing diacritics costs 0.15 to 0.17 macro-F1 on real test comments for every model, and 0.18 to 0.27 on synthetic ones. The pretrained encoder lifts both versions but loses about as much when the accents go: ViSoBERT on stripped text (0.541) is close to the from-scratch model on accented text (0.533).
+- HATE supports are 13 (dev) and 42 (test) real rows, so HATE precision and recall are too noisy to compare.
+- These are smoke results on silver and synthetic labels, not benchmark numbers.

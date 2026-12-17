@@ -1,0 +1,35 @@
+model_name: dualsense-fs-reg
+seed: 42
+data:
+  path: data/dataset_10k/dataset_10k.jsonl
+  max_tokens: 128
+  max_chars: 512
+tokenizer:
+  model_type: bpe
+  vocab_size: 8000
+model:
+  char_vocab_size: 512
+  d_model: 256
+  n_layers: 2
+  n_heads: 4
+  ffn_dim: 1024
+  dropout: 0.3
+  pooling: meanmax
+training:
+  epochs: 15
+  batch_size: 64
+  lr: 0.0005
+  weight_decay: 0.05
+  warmup_ratio: 0.06
+  grad_clip: 1.0
+  behavior_class_weight: inverse_sqrt
+  loss_weights:
+    behavior: 1.0
+    target_state: 0.5
+    target_basis: 0.5
+    trigger: 1.0
+    context: 0.5
+    target: 0.5
+    basis: 0.5
+  max_span_tokens: 32
+  label_smoothing: 0.1

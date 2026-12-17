@@ -1,0 +1,21 @@
+% Macro-F1 trên các bình luận test có dấu, nguyên bản và sau khi bỏ toàn bộ dấu.
+\begin{tikzpicture}
+  \begin{groupplot}[
+    group style={group size=2 by 1, horizontal sep=10mm},
+    ieee bar, width=0.53\linewidth, height=6.2cm, /pgf/bar width=9pt, enlarge x limits=0.18,
+    ymin=0, ymax=1.15, ytick={0,0.2,0.4,0.6,0.8,1.0},
+    symbolic x coords={fs,fsg,pt,ptg},
+    xticklabels={FS, FS\\+global, ViSo-\\BERT, ViSoBERT\\+global},
+    nodes near coords, nodes near coords style={font=\scriptsize, rotate=90, anchor=west},
+    point meta=y, nodes near coords={\pgfmathprintnumber[fixed, precision=3, zerofill]{\pgfplotspointmeta}},
+  ]
+  \nextgroupplot[title={(a) Test thật ($n=1.729$)}, title style={font=\footnotesize}, ylabel={Macro-F1},
+    legend style={at={(0.02,0.98)}, anchor=north west}]
+    \addplot[s2] coordinates {(fs,0.533) (fsg,0.542) (pt,0.694) (ptg,0.639)};
+    \addplot[s4] coordinates {(fs,0.359) (fsg,0.376) (pt,0.541) (ptg,0.534)};
+    \legend{Có dấu, Bỏ dấu}
+  \nextgroupplot[title={(b) Test tổng hợp ($n=236$)}, title style={font=\footnotesize}]
+    \addplot[s2] coordinates {(fs,0.674) (fsg,0.733) (pt,0.946) (ptg,0.945)};
+    \addplot[s4] coordinates {(fs,0.435) (fsg,0.452) (pt,0.764) (ptg,0.673)};
+  \end{groupplot}
+\end{tikzpicture}

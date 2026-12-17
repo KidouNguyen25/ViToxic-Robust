@@ -1,0 +1,763 @@
+\documentclass[12pt,a4paper,twoside]{report}
+\usepackage{fontspec}
+\setmainfont{Tinos-Regular.ttf}[Path=./fonts/,BoldFont=Tinos-Bold.ttf,ItalicFont=Tinos-Regular.ttf,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Tinos-Bold.ttf,BoldItalicFeatures={FakeSlant=0.2}]
+\usepackage[a4paper,twoside,inner=3cm,outer=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{changepage}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage[titles]{tocloft}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage[superscript,nomove]{cite}
+\usepackage{fancyhdr}
+
+\input{figures/style.tex}
+
+\setstretch{1.25}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+\emergencystretch=1.5em
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{16}{20}\selectfont}
+  {CHƯƠNG \thechapter:}
+  {0.4em}
+  {\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\centering\bfseries\fontsize{16}{20}\selectfont}
+  {}
+  {0pt}
+  {\MakeUppercase}
+\titlespacing{\chapter}{0pt}{-15pt}{18pt}
+\titlespacing{name=\chapter,numberless}{0pt}{-15pt}{16pt}
+\titleformat{\section}{\bfseries\fontsize{14}{18}\selectfont}{\thesection}{0.6em}{}
+\titlespacing{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titleformat{\subsection}{\bfseries\itshape\fontsize{13}{17}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\titleformat{\subsubsection}{\itshape\normalsize}{\thesubsubsection}{0.6em}{}
+\titlespacing{\subsubsection}{0pt}{8pt plus 1pt minus 1pt}{3pt}
+
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{Chương }
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{5.8em}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\renewcommand{\cfttabpresnum}{Bảng }
+\setlength{\cfttabnumwidth}{5.2em}
+\setlength{\cftbeforetabskip}{2pt}
+\renewcommand{\cftfigpresnum}{Hình }
+\setlength{\cftfignumwidth}{5.2em}
+\setlength{\cftbeforefigskip}{2pt}
+\newcommand*{\noaddvspace}{\renewcommand*{\addvspace}[1]{}}
+\addtocontents{lof}{\protect\noaddvspace}
+\addtocontents{lot}{\protect\noaddvspace}
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\GVHD}{TS. Vương Thị Hải Yến}
+\newcommand{\NhomSV}{%
+  Nguyễn Đức Toàn. MSSV: 24020327 \\
+  Nguyễn Thành Trung. MSSV: 24020354 \\
+  Nguyễn Xuân Tùng. MSSV: 24020336 \\
+  Hoàng Bá Quyền. MSSV: 24020291}
+
+\begin{document}
+
+% ---------- Bia ----------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{singlespacing}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=2.6pt] ([shift={(1.4cm,1.4cm)}]current page.south west) rectangle ([shift={(-1.4cm,-1.4cm)}]current page.north east);
+  \draw[line width=0.8pt] ([shift={(1.58cm,1.58cm)}]current page.south west) rectangle ([shift={(-1.58cm,-1.58cm)}]current page.north east);
+\end{tikzpicture}
+\begin{adjustwidth}{-0.5cm}{0.5cm}
+\centering
+\vspace*{-0.7cm}
+{\fontsize{18}{21}\selectfont TRƯỜNG ĐẠI HỌC CÔNG NGHỆ\\
+ĐẠI HỌC QUỐC GIA HÀ NỘI\par}
+\vspace{1.2cm}
+\includegraphics[width=5.8cm]{logo_uet.png}\par
+\vspace{1.2cm}
+{\fontsize{22}{26}\selectfont\bfseries BÁO CÁO BÀI TẬP LỚN\\
+XỬ LÝ NGÔN NGỮ TỰ NHIÊN (INT3406)\par}
+\vspace{0.7cm}
+{\fontsize{16}{20}\selectfont ViToxic-Robust: nhận diện ngôn ngữ độc hại tiếng Việt theo sự kiện\\
+có bằng chứng và đánh giá độ bền vững trước ngôn ngữ Internet\par}
+\vspace{1.6cm}
+\begin{flushleft}
+\hspace{1.2cm}\begin{tabular}{@{}p{3.6cm}l@{}}
+{\fontsize{14}{17}\selectfont Giảng viên:} & {\fontsize{14}{17}\selectfont\GVHD} \\[8pt]
+{\fontsize{14}{17}\selectfont Nhóm sinh viên:} & {\fontsize{14}{17}\selectfont\begin{tabular}[t]{@{}l@{}}\NhomSV\end{tabular}}
+\end{tabular}
+\end{flushleft}
+\vfill
+{\normalsize HÀ NỘI -- 2026\par}
+\vspace{-0.3cm}
+\end{adjustwidth}
+\end{singlespacing}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------- Muc luc ----------
+\begingroup
+\setlength{\parskip}{0pt}
+\setstretch{1.08}
+\tableofcontents
+\endgroup
+
+% ---------- Danh muc tu viet tat ----------
+\clearpage
+\phantomsection
+\chapter*{DANH MỤC TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.8cm}p{11.5cm}@{}}
+\toprule
+\textbf{Từ viết tắt} & \textbf{Ý nghĩa}\\\midrule
+BIO & Begin--Inside--Outside, cách gán nhãn chuỗi (\texttt{B-T}, \texttt{I-T}, \texttt{O})\\
+BPE & Byte-Pair Encoding, cách tách từ thành các mảnh subword\\
+CRF & Conditional Random Field\\
+FS & From Scratch, bản DualSense học từ đầu\\
+NFC & Normalization Form C, dạng chuẩn Unicode dùng ký tự dựng sẵn\\
+PT & Pretrained, bản DualSense dùng bộ mã hóa tiền huấn luyện\\
+RDN & Reversible Dual-view Normalization, chuẩn hóa truy ngược được về văn bản gốc\\
+RQ & Research Question, câu hỏi nghiên cứu\\\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------- Tom tat ----------
+\clearpage
+\phantomsection
+\chapter*{TÓM TẮT}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Trên mạng xã hội tiếng Việt, các kiểu bình luận độc hại được du nhập, sáng tạo và thay đổi rất nhanh. Vài năm trước, cách né kiểm duyệt phổ biến là teencode, bỏ dấu, chèn ký tự; đến nay các cách khác như nói lái, nói kháy, chơi chữ và các từ ngữ brainrot (thối não) từ Internet lại càng phát triển mạnh. Trong khi đó, các bộ dữ liệu trước đây như ViHSD chỉ gán một nhãn cho cả bình luận, nên không cho biết bình luận thể hiện hành vi gì, nhắm vào ai và từ ngữ nào khiến nó trở nên độc hại. Trước vấn đề này, nhóm tái lập ba công trình uy tín đã công bố, đồng thời thử nghiệm xây dựng một mô hình đề xuất mang tên ViToxic-DualSense.
+
+Ba công trình được tái lập gồm ViHOS (tìm vùng từ thù ghét, xúc phạm), ViSoBERT và ViHateT5 (phân loại trên ViHSD). Mỗi công trình do một thành viên phụ trách nghiên cứu. Trên ViHSD, ViSoBERT cho kết quả sát với bài báo, ViHateT5 đa nhiệm đạt đúng kết quả đã công bố, còn bản đơn nhiệm do nhóm tinh chỉnh thấp hơn bản đa nhiệm đôi chút. Trên ViHOS, XLM-R large và PhoBERT base bám sát bài báo, riêng PhoBERT large thấp hơn, còn BiLSTM-CRF lại cao hơn nhiều.
+
+ViToxic-DualSense được xây dựng theo ý tưởng dự đoán từng \emph{sự kiện độc hại} trong bình luận, gồm hành vi, bằng chứng (trigger, context), đối tượng và cơ sở nhắm tới, rồi từ đó mới gán nhãn HATE. Trên dữ liệu thật, việc thay bộ mã hóa subword huấn luyện từ đầu bằng ViSoBERT giúp kết quả cải thiện rõ. Tuy vậy, văn bản không dấu vẫn là điểm yếu lớn, kết quả giảm mạnh khi bỏ dấu. Nhóm cũng phát hiện với cách gộp mặc định, nhánh ký tự không tác động đến các đầu phân loại mức bình luận. Khi chuyển sang cách gộp \texttt{meanmax}, bản huấn luyện từ đầu được cải thiện, còn bản ViSoBERT thì không.
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+\chapter{Giới thiệu và cơ sở lý thuyết}
+\section{Bối cảnh và bài toán}
+Bình luận độc hại tiếng Việt trên mạng ít khi viết đúng chính tả. Người viết dùng teencode, bỏ dấu, chèn ký tự vào giữa từ, hoặc mượn tiếng lóng và emoji để lách bộ lọc. Một danh sách từ cấm vì thế rất nhanh lỗi thời, còn mô hình học máy thì phụ thuộc vào cách dữ liệu được gán nhãn.
+
+Vấn đề nằm ở chỗ nhãn hiện có khá thô. ViHSD \cite{vihsd} gán cho cả bình luận một trong ba nhãn CLEAN, OFFENSIVE, HATE. Nhìn vào nhãn đó, người kiểm duyệt biết bình luận có vấn đề nhưng không biết từ nào gây ra, người viết chỉ chửi thề hay đang công kích ai, và nếu công kích thì có phải vì vùng miền hay giới tính của người kia hay không. ViHOS \cite{vihos} đi thêm được một bước khi đánh dấu vùng từ độc hại, nhưng vẫn chưa cho biết ai bị nhắm tới.
+
+Từ đó nhóm đặt bài toán như sau: cho một bình luận tiếng Việt, mô hình phải tìm ra các sự kiện độc hại trong đó, chỉ được bằng chứng ngay trong văn bản, rồi mới kết luận bình luận có phải thù ghét hay không. Trước khi xây mô hình, nhóm tái lập ba công trình đã có để hiểu chúng làm được gì và còn vướng ở đâu. Hình~\ref{fig:overview} tóm tắt các bước đã làm.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/overview.tex}
+\caption{Quy trình của dự án}
+\label{fig:overview}
+\end{figure}
+
+\section{Cơ sở lý thuyết}
+\subsection{Ba cách phát biểu bài toán}
+Cách quen thuộc nhất là phân loại cả câu, như ViHSD. Cách thứ hai là tìm vùng từ gây độc hại, như ViHOS và SemEval-2021 Task~5 \cite{semeval}. Cách thứ ba là trích xuất có cấu trúc, tức là dự đoán cùng lúc hành vi, đối tượng và bằng chứng, gần với bài toán trích xuất sự kiện \cite{oneie}. Ba công trình nhóm tái lập thuộc hai cách đầu, còn mô hình đề xuất đi theo cách thứ ba.
+
+\subsection{Mô hình nền}
+Mốc thấp nhất trong báo cáo là TF-IDF kết hợp SVM tuyến tính, chỉ dựa vào n-gram từ và ký tự. BiLSTM-CRF \cite{bilstmcrf} là mô hình gán nhãn chuỗi cổ điển, được ViHOS dùng cùng embedding PhoW2V \cite{phow2v}.
+
+Trong họ BERT, PhoBERT \cite{phobert} học trên văn bản tiếng Việt chuẩn đã tách từ bằng VnCoreNLP \cite{vncorenlp}, còn XLM-R \cite{xlmr} là mô hình đa ngữ, ở ViHOS được dùng trên âm tiết. ViSoBERT \cite{visobert} giữ kiến trúc của XLM-R nhưng học trên văn bản mạng xã hội tiếng Việt nên quen với emoji và teencode hơn. T5 \cite{t5} thì khác hẳn, tác vụ nào cũng được viết lại thành sinh văn bản. ViHateT5 \cite{vihatet5} áp dụng ý tưởng này cho nhiều tác vụ phát hiện thù ghét tiếng Việt cùng lúc.
+
+\subsection{Độ đo}
+Với bài toán phân loại, độ đo chính là Macro-F1. Gọi $P_c$ và $R_c$ là độ chính xác và độ phủ của lớp $c$:
+\begin{equation}
+F1_c = \frac{2P_cR_c}{P_c+R_c},\qquad
+\text{Macro-F1}=\frac{1}{|C|}\sum_{c\in C}F1_c .
+\end{equation}
+Lớp nào cũng có trọng số như nhau, dù nhiều hay ít mẫu. Điểm này cần nhớ khi đọc Chương~\ref{ch:exp}, vì OFFENSIVE chỉ chiếm chưa tới 8\% mỗi phần của ViHSD nhưng quyết định một phần ba điểm số.
+
+Với bài toán tìm vùng, ViHOS tính F1 ở mức ký tự cho từng bình luận rồi lấy trung bình. Gọi $S^p_i$ và $S^g_i$ là tập vị trí ký tự mô hình đoán và tập đúng của bình luận $i$:
+\begin{equation}
+F1_i = \frac{2\,|S^p_i \cap S^g_i|}{|S^p_i| + |S^g_i|},\qquad
+\text{Char-F1}=\frac{1}{N}\sum_{i=1}^{N}F1_i ,
+\label{eq:charf1}
+\end{equation}
+trong đó $F1_i = 1$ nếu cả hai tập cùng rỗng và $F1_i = 0$ nếu chỉ một tập rỗng. Kết quả được xem theo ba nhóm: Single (bình luận có đúng một vùng độc hại), Multi (từ hai vùng trở lên) và All (toàn bộ test, gồm cả câu sạch).
+
+\section{Mục tiêu nghiên cứu}
+\label{sec:goals}
+Nhóm đặt ra ba mục tiêu:
+\begin{enumerate}[leftmargin=1.2cm,itemsep=2pt,parsep=0pt,topsep=2pt]
+  \item Tái lập ViHOS, ViSoBERT và ViHateT5, xem số công bố có lặp lại được không, nếu lệch thì lệch vì đâu.
+  \item Dựng một bộ dữ liệu tiếng Việt có nhãn ở mức sự kiện, đủ để huấn luyện thử.
+  \item Xây mô hình ViToxic-DualSense và kiểm tra hướng dự đoán sự kiện có khả thi hay không.
+\end{enumerate}
+Hai mục tiêu sau gắn với năm câu hỏi nghiên cứu trong giao thức NLP-00 của dự án:
+\begin{itemize}[label={},leftmargin=1.2cm,itemsep=2pt,parsep=0pt,topsep=2pt]
+  \item \textbf{RQ1.} Cần lược đồ gán nhãn nào để biểu diễn nhiều hành vi độc hại cùng bằng chứng của chúng?
+  \item \textbf{RQ2.} Phân loại ở mức sự kiện và tìm hai vùng văn bản ảnh hưởng thế nào đến khả năng nhận diện và giải thích?
+  \item \textbf{RQ3.} Kết hợp ký tự với subword có giúp mô hình bền hơn trước ngôn ngữ Internet luôn thay đổi?
+  \item \textbf{RQ4.} Huấn luyện từ đầu theo giai đoạn và curriculum ảnh hưởng đến hiệu năng ra sao?
+  \item \textbf{RQ5.} Mô hình giữ được hiệu năng đến đâu khi văn hóa và ngôn ngữ thay đổi theo thời gian?
+\end{itemize}
+Báo cáo chỉ ghi những gì đã chạy và đo được đến ngày 16/12/2026. Câu hỏi nào chưa trả lời được sẽ được nói rõ ở Chương~\ref{ch:concl}.
+
+% =====================================================================
+\chapter{Dữ liệu và xử lý dữ liệu}
+\section{Các tập dữ liệu tiếng Việt hiện có}
+\subsection{ViHSD}
+ViHSD \cite{vihsd} là tập bình luận mạng xã hội gán ba nhãn, đã chia sẵn train, dev và test. Khi kiểm tra lại, nhóm thấy hai điều đáng lưu ý. Nhãn lệch rất mạnh, CLEAN chiếm hơn 80\% ở cả ba phần (Bảng~\ref{tab:vihsd}). Ngoài ra có khá nhiều câu trùng giữa các phần: sau chuẩn hóa, 787 câu xuất hiện ở cả train lẫn test, 319 câu ở cả train lẫn dev. Nhóm vẫn giữ nguyên phần chia chính thức để so được với bài báo, và xét riêng các câu trùng này khi phân tích kết quả ở Mục~\ref{sec:viso}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Phân bố nhãn của ViHSD}
+\label{tab:vihsd}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Phần & Số câu & CLEAN & OFFENSIVE & HATE\\\midrule
+train & 24.048 & 19.886 (82,69\%) & 1.606 (6,68\%) & 2.556 (10,63\%)\\
+dev & 2.672 & 2.190 (81,96\%) & 212 (7,93\%) & 270 (10,10\%)\\
+test & 6.680 & 5.548 (83,05\%) & 444 (6,65\%) & 688 (10,30\%)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ViHOS}
+ViHOS \cite{vihos} lấy từ ViHSD 5.528 bình luận HATE hoặc OFFENSIVE rồi thêm 5.528 bình luận CLEAN, tổng cộng 11.056 bình luận với khoảng 26.000 vùng được gán tay ở mức ký tự. Hơn một nửa mỗi phần là câu sạch, không có vùng nào (Bảng~\ref{tab:vihos-split}). Tỷ lệ này ảnh hưởng nhiều đến cách đọc điểm All ở Chương~\ref{ch:exp}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Phân bố ViHOS theo số vùng độc hại trong mỗi bình luận}
+\label{tab:vihos-split}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Phần & Số câu & Sạch (không vùng) & Single (1 vùng) & Multi ($\geq 2$ vùng)\\\midrule
+train & 8.844 & 4.552 (51,47\%) & 1.970 (22,27\%) & 2.322 (26,26\%)\\
+dev & 1.106 & 569 (51,45\%) & 229 (20,71\%) & 308 (27,85\%)\\
+test & 1.106 & 575 (51,99\%) & 235 (21,25\%) & 296 (26,76\%)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Xử lý dữ liệu}
+Cả hai tập trên đều không có nhãn mức sự kiện mà ViToxic-DualSense cần, nên nhóm tự dựng một bộ 10.000 mẫu để huấn luyện thử (Hình~\ref{fig:data-pipe}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\linewidth}{!}{\input{figures/data_pipeline.tex}}
+\caption{Quy trình dựng bộ dữ liệu 10.000 mẫu}
+\label{fig:data-pipe}
+\end{figure}
+
+\subsection{Thử lược đồ trên 100 bình luận}
+Trước khi làm bộ lớn, nhóm thử lược đồ gán nhãn trên 100 bình luận với ba bộ gán nhãn độc lập. Các khái niệm hành vi, đối tượng và cơ sở nhắm tới được giải thích ở Mục~\ref{sec:idea}. Cần nói rõ là cả ba đều là mô hình ngôn ngữ, không phải người. Hệ số đồng thuận Krippendorff $\alpha$ đạt 0,867 cho hành vi, 0,815 cho trạng thái đối tượng, 0,784 cho cơ sở nhắm tới và thấp nhất là 0,651 cho HATE. Vẫn còn 24 bình luận có ít nhất một chỗ bất đồng. Kết quả này cho thấy hướng dẫn gán nhãn đủ rõ để làm tiếp, nhưng chưa nói được người thật có đồng thuận đến mức đó hay không.
+
+\subsection{Gán nhãn bạc cho dữ liệu thật}
+Dữ liệu thật là phần chung của ViHSD và ViHOS. ViHSD cho nhãn mức câu, ViHOS cho vùng độc hại, và nhóm viết luật để suy ra nhãn sự kiện từ hai nguồn này. Nhãn do luật tạo ra nên chỉ gọi là nhãn bạc:
+\begin{itemize}[leftmargin=1.2cm,itemsep=2pt,parsep=0pt,topsep=2pt]
+  \item câu CLEAN không có vùng ViHOS là NORMAL, còn lại mỗi câu có một sự kiện với trigger là các vùng ViHOS gộp lại;
+  \item câu khớp từ điển đe dọa, nguyền rủa là HARM; câu chỉ có từ tục và không nhắc tới ai là PROFANITY; các câu khác là ATTACK;
+  \item cơ sở danh tính chỉ được gán khi nhãn gốc là HATE \emph{và} trong câu có từ chỉ danh tính.
+\end{itemize}
+
+Bộ luật đầu tiên bỏ sót bình luận viết không dấu, vì từ khóa có dấu không khớp với chúng: trong các câu độc hại không dấu chỉ 0,4\% được gán HARM, so với 3,0\% ở câu có dấu. Bản hiện tại so khớp thêm dạng không dấu khi cả bình luận không có dấu nào, và tỷ lệ này tăng lên 2,4\%.
+
+\subsection{Dữ liệu tổng hợp}
+Nhóm có tìm bộ dữ liệu độc hại tiếng Việt mới hơn nhưng không thấy bộ nào có nguồn gốc rõ ràng. Vì vậy nhóm dùng mô hình ngôn ngữ viết thêm 2.000 bình luận, chia thành 8 lô theo chủ đề như thể thao, học đường, vùng miền, tin tội phạm hay tranh cãi trên mạng. Tên riêng trong đó đều hư cấu. Sáu lô vào train, một lô vào dev, một lô vào test, nên các câu viết cùng lô không bao giờ nằm ở hai phần khác nhau.
+
+Một lượt gán nhãn mù đồng thuận tới 99,5\% về hành vi. Con số này cao vì câu được viết khá điển hình và hai lượt dùng cùng họ mô hình, chứ không chứng minh được nhãn đúng hay câu giống thực tế. Do đó điểm trên dữ liệu thật và dữ liệu tổng hợp luôn được báo riêng.
+
+\subsection{Bộ dữ liệu cuối và những điểm còn yếu}
+Bảng~\ref{tab:data-beh} là thành phần của bộ dữ liệu cuối. Trong phần thật, 400 câu NORMAL của dev và 900 câu NORMAL của test được lấy thêm từ dev và test chính thức của ViHSD; lý do phải thêm sẽ được kể ở Mục~\ref{sec:ds-setup}. NORMAL vì thế chiếm khoảng 48\% dev và test thật, thấp hơn nhiều so với mức hơn 80\% trong ViHSD, nên điểm trên bộ này không so được với điểm benchmark của ViHSD.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Số bình luận theo hành vi, nguồn và phần chia}
+\label{tab:data-beh}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Nguồn, phần & NORMAL & PROFANITY & ATTACK & HARM & Tổng\\\midrule
+Thật, train & 3.113 & 188 & 1.955 & 62 & 5.318\\
+Thật, dev & 400 & 37 & 367 & 15 & 819\\
+Thật, test & 900 & 93 & 838 & 33 & 1.864\\
+Tổng hợp, train & 527 & 240 & 593 & 140 & 1.500\\
+Tổng hợp, dev & 85 & 40 & 100 & 25 & 250\\
+Tổng hợp, test & 84 & 40 & 99 & 26 & 249\\\bottomrule
+\end{tabular}
+\end{table}
+
+Nhãn vẫn còn nhiễu. Nhóm đọc tay 60 hàng và thấy trigger thường hợp lý nhưng hành vi và đối tượng hay sai. Có 650 hàng kém chắc chắn đã được đánh dấu để người rà soát sau, và những hàng không bị đánh dấu cũng chưa được coi là đã kiểm chứng. Về quyền sử dụng, ViHSD và ViHOS ghi giấy phép MIT trên trang dữ liệu nhưng điều khoản của nền tảng gốc chưa xác minh được, nên nhóm không phát hành lại bộ này.
+
+% =====================================================================
+\chapter[Thực nghiệm, phân tích và đánh giá]{Thực nghiệm, phân tích\protect\\và đánh giá}
+\label{ch:exp}
+\section{Tái lập: nguyên tắc và tổng quan}
+Chương này kể lại quá trình làm theo thứ tự: tái lập ba công trình, rút kinh nghiệm, rồi xây mô hình đề xuất.
+
+Cả ba công trình được tái lập theo cùng một nguyên tắc. Phần chia chính thức giữ nguyên, không lọc trùng ở dev và test. Checkpoint được chọn theo dev, test chỉ chấm sau khi đã chốt mô hình. Lần chạy nào cũng ghi lại seed, phiên bản thư viện, GPU và độ chính xác số học.
+
+Mỗi công trình được chạy hai lượt. Lượt đầu do thành viên phụ trách thực hiện, trong báo cáo gọi là \emph{bản nhóm}. Lượt sau chạy lại bằng mã viết riêng, phần lớn với ba seed, gọi là \emph{bản độc lập}. Có hai lượt thì mới phân biệt được đâu là lỗi cài đặt, đâu là dao động bình thường giữa các lần chạy. Bảng~\ref{tab:setup} ghi máy và thông số của từng lượt, Bảng~\ref{tab:overview} đặt kết quả cạnh số công bố.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Máy, thông số và seed của các lần tái lập}
+\label{tab:setup}
+\begin{tabular}{@{}L{2.5cm}L{4.1cm}L{3.7cm}L{4.1cm}@{}}
+\toprule
+ & \textbf{ViHOS} & \textbf{ViSoBERT} & \textbf{ViHateT5}\\\midrule
+\multicolumn{4}{@{}l}{\emph{Bản nhóm}}\\
+Máy & Colab, Tesla T4 & Colab, Tesla T4 & Colab; RTX 3050 6 GB\\
+Thông số & AdamW $2\times10^{-5}$, batch 8--16, tối đa 10 epoch & AdamW $2\times10^{-5}$, batch 40, 10 epoch & AdamW $3\times10^{-4}$, batch $16\times2$, 4 epoch\\
+Số học; seed & FP16; 42 & FP16; 42 & BF16, FP32; 42\\
+Thời gian & PhoBERT 518 s, XLM-R 2.042 s & 905 s & 1.015 s\\
+VRAM đỉnh & 5.428 và 7.395 MB & 3.359 MB & 4.985 MB\\\midrule
+\multicolumn{4}{@{}l}{\emph{Bản độc lập}}\\
+Máy & Kaggle, Tesla T4 & Colab, Tesla T4 & Colab; Kaggle, Tesla T4\\
+Khác bản nhóm & batch 8, đủ 10 epoch, không weight decay & Transformers 4.46.3, tokenizer bản chậm & mã huấn luyện viết riêng\\
+Seed & 42, 123, 2024 & 42, 123, 2024 & 42, 123, 2024\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Kết quả tái lập so với số công bố (ViHOS: Char-F1 trên All; ViHSD: Macro-F1)}
+\label{tab:overview}
+\begin{tabular}{@{}L{3.2cm}L{3.5cm}L{3.5cm}L{4.1cm}@{}}
+\toprule
+\textbf{Công trình} & \textbf{Bài báo} & \textbf{Bản nhóm} & \textbf{Bản độc lập}\\\midrule
+ViHOS \cite{vihos} & XLM-R large 0,777; PhoBERT large 0,772 & PhoBERT-v2 0,828; XLM-R base 0,812 & XLM-R large 0,826; PhoBERT base 0,813\\
+ViSoBERT \cite{visobert} & 68,77 & 67,66 & $68{,}29 \pm 0{,}42$\\
+ViHateT5 \cite{vihatet5} & 68,67 (đa nhiệm) & 68,67 (đa nhiệm); 67,98 (đơn nhiệm) & 68,96 (đa nhiệm); $66{,}53 \pm 0{,}20$ (đơn nhiệm)\\\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------- ViHOS ----------
+\section{ViHOS}
+\subsection{Cách làm}
+Bài báo \cite{vihos} coi việc tìm vùng độc hại là gán nhãn chuỗi. Mỗi token nhận nhãn \texttt{B-T} nếu bắt đầu một vùng, \texttt{I-T} nếu nằm bên trong và \texttt{O} nếu nằm ngoài. Nhóm thử hai mô hình chính là PhoBERT, đọc văn bản đã tách từ, và XLM-R, đọc theo âm tiết; BiLSTM-CRF chạy thêm để làm mốc. Bản nhóm dùng \texttt{phobert-base-v2} và XLM-R base. Bản độc lập dùng đúng các checkpoint của bài báo, gồm PhoBERT và XLM-R ở cả hai cỡ base và large. Hình~\ref{fig:vihos-pipe} vẽ đường đi từ dữ liệu đến điểm số.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/vihos_pipeline.tex}
+\caption{Quy trình huấn luyện và chấm điểm ViHOS}
+\label{fig:vihos-pipe}
+\end{figure}
+
+\subsection{Vấn đề và cách giải quyết}
+Vấn đề đầu tiên là ba notebook của tác giả không còn chạy được. Chúng cần TensorFlow 1.15 và Keras 2.2.4, khai báo sai kích thước lớp tuyến tính cho \texttt{phobert-large}, đọc sai tên cột CSV và tính macro-F1 trên cả phần padding. Nhóm viết lại toàn bộ bằng PyTorch và giữ các siêu tham số chính của bài báo.
+
+Vấn đề thứ hai khó hơn. Tệp nhãn BIO không ghi vị trí ký tự, trong khi điểm lại tính theo ký tự, nên phải dò từng token trong văn bản gốc để lấy lại vị trí. Muốn biết bước dò này có làm mất điểm hay không, nhóm đưa chính nhãn đúng đi qua nó. Nếu chỉ dò đơn thuần thì F1 được 0,966, tức là một mô hình hoàn hảo cũng mất hơn 3 điểm phần trăm chỉ vì cách chấm. Nguyên nhân là vùng đúng có tính cả khoảng trắng giữa hai token liền nhau và bỏ dấu câu ở hai đầu. Thêm hai quy tắc này, mức trần ở bản độc lập lên 0,9959 với âm tiết và 0,9875 với từ.
+
+PhoW2V cũng gây rắc rối. Lần chạy đầu của bản nhóm không tải được tệp embedding, BiLSTM-CRF phải khởi tạo ngẫu nhiên và chỉ đạt 0,563 ở Single, 0,640 ở Multi. Khi chạy lại với một bản sao PhoW2V trên Google Drive, phủ 52,17\% từ vựng, hai số này lên 0,654 và 0,671. Bản độc lập không có tệp nên vẫn dùng embedding ngẫu nhiên. Ngoài ra \texttt{phobert-large} trả lỗi 403 vì chưa được cấp quyền, phải xin quyền trên Hugging Face rồi mới chạy tiếp được.
+
+\subsection{Kết quả và mức tăng giảm theo nhóm dữ liệu}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Char-F1 trên test ViHOS. Bản độc lập là trung bình ba seed, độ lệch chuẩn ở Single và Multi không quá 0,019}
+\label{tab:vihos-res}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Single} & \multicolumn{3}{c}{Multi} & \multicolumn{2}{c}{All}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Mô hình & Bài báo & Nhóm & Độc lập & Bài báo & Nhóm & Độc lập & Nhóm & Độc lập\\\midrule
+PhoBERT base (nhóm: v2) & 0,702 & 0,707 & 0,695 & 0,709 & 0,736 & 0,707 & 0,828 & 0,813\\
+PhoBERT large & 0,707 & -- & 0,686 & 0,732 & -- & 0,709 & -- & 0,809\\
+XLM-R base & 0,720 & 0,700 & 0,697 & 0,733 & 0,714 & 0,718 & 0,812 & 0,810\\
+XLM-R large & 0,721 & -- & 0,716 & 0,736 & -- & 0,737 & -- & 0,826\\
+BiLSTM-CRF, âm tiết & 0,433 & 0,654 & 0,555 & 0,507 & 0,671 & 0,623 & 0,776 & 0,762\\
+BiLSTM-CRF, từ & 0,359 & -- & 0,608 & 0,401 & -- & 0,630 & -- & 0,755\\\bottomrule
+\end{tabular}
+\end{table}
+
+So với bài báo, XLM-R large và PhoBERT base lặp lại tốt nhất, lệch không quá 0,007 ở cả Single lẫn Multi (Bảng~\ref{tab:vihos-res}). XLM-R base thấp hơn 0,015 đến 0,024 và PhoBERT large thấp hơn 0,021 đến 0,023, đều vượt quá dao động giữa ba seed. Nhóm chưa tìm được nguyên nhân chắc chắn; với XLM-R base, có thể do scheduler hoặc tokenizer khác với thư viện \texttt{simpletransformers} mà tác giả dùng. Đáng chú ý là PhoBERT large không hơn PhoBERT base như trong bài báo, dù số tham số gần gấp ba.
+
+Nhìn theo nhóm dữ liệu, Multi luôn cao hơn Single. Mức tăng ở PhoBERT và XLM-R là 0,012 đến 0,030, và bài báo cũng có xu hướng này. Bài báo giải thích rằng bình luận có nhiều vùng độc hại thì cho mô hình nhiều bằng chứng hơn.
+
+Câu sạch lại là nhóm dễ nhất. Các Transformer đạt 0,90 đến 0,93 trên câu sạch, trong khi trên câu có vùng độc hại chỉ 0,70 đến 0,73. Câu sạch chiếm hơn nửa test nên kéo All lên 0,81 đến 0,83, cao hơn bài báo ở mọi mô hình. Bài báo không nói câu sạch được chấm thế nào, vì vậy nhóm chỉ dùng Single và Multi để đối chiếu, còn All để so các lần chạy với nhau.
+
+Khi xem từng token, mô hình tìm điểm bắt đầu vùng tốt hơn là kéo hết vùng. Với PhoBERT của bản nhóm, F1 của \texttt{B-T} là 71,30\% còn \texttt{I-T} chỉ 57,87\%, và lỗi nhiều nhất của \texttt{I-T} là bị đoán thành \texttt{O} (373 token), tức là vùng bị cắt sớm.
+
+BiLSTM-CRF là trường hợp lạ. Điểm của nhóm cao hơn bài báo rất nhiều ở cả hai lượt, kể cả khi không có PhoW2V. Nhóm chưa giải thích được nên không coi đây là tái lập thành công.
+
+Theo dõi huấn luyện cũng cho thấy không nên dừng theo loss. Với PhoBERT base ở bản độc lập, loss trên dev tăng từ khoảng 0,35 lên hơn 0,6 ở epoch 10, trong khi Char-F1 trên dev (seed 42) vẫn nhích từ 0,767 lên 0,786.
+
+% ---------- ViSoBERT ----------
+\section{ViSoBERT trên ViHSD}
+\label{sec:viso}
+\subsection{Cách làm}
+Mục đích của phần này là kiểm tra số công bố có lặp lại được không. Bài báo \cite{visobert} đạt accuracy 88,51, Weighted-F1 88,31 và Macro-F1 68,77 trên test ViHSD. Nhóm lấy checkpoint \texttt{uitnlp/visobert}, gắn đầu phân loại ba lớp và tinh chỉnh theo đúng cấu hình bài báo nêu: 10 epoch, batch 40, tối đa 128 token, AdamW với tốc độ học $2\times10^{-5}$. Văn bản được giữ nguyên, không tách từ, còn cả emoji và teencode. Bản nhóm chạy seed 42 trên Tesla T4 hết khoảng 15 phút. Bản độc lập chạy ba seed để xem điểm dao động bao nhiêu, vì bài báo không công bố seed.
+
+\subsection{Vấn đề và cách giải quyết}
+Lỗi nguy hiểm nhất nằm ở tokenizer, vì nó không báo gì cả. Với Transformers 5.x, \texttt{AutoTokenizer} đọc tệp BPE của ViSoBERT nhưng lại giải mã theo kiểu Unigram, khiến âm tiết tiếng Việt bị cắt sai. Chương trình vẫn chạy bình thường, chỉ có điểm là thấp đi. Checkpoint còn thiếu \texttt{tokenizer\_config.json} nên độ dài câu không bị giới hạn, trong khi train có bình luận dài tới 7.250 token, vượt xa mức 512 của mô hình. Bản nhóm bỏ \texttt{AutoTokenizer}, gọi thẳng SentencePiece, tự ánh xạ lại ID và chặn độ dài ở 128. Bản độc lập chọn cách khác là ghim Transformers 4.46.3 rồi dùng tokenizer bản chậm.
+
+Vấn đề thứ hai là quá khớp. Nhóm theo mặc định của thư viện tác giả dùng nên không có weight decay, và ở bản nhóm loss trên dev thấp nhất ngay từ epoch 1 (0,328) rồi tăng lên 0,799 ở epoch 10 (Hình~\ref{fig:viso-loss}). Nhóm giữ nguyên cấu hình để còn so được với bài báo, nhưng chọn epoch theo Macro-F1 trên dev chứ không lấy epoch cuối.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/visobert_loss.tex}
+\caption{Loss huấn luyện và loss trên dev của ViSoBERT (bản nhóm)}
+\label{fig:viso-loss}
+\end{figure}
+
+\subsection{Kết quả và lý do chênh lệch}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{ViSoBERT trên test ViHSD (\%)}
+\label{tab:viso-res}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{F1 từng lớp}\\
+\cmidrule(l){5-7}
+Nguồn & Accuracy & Weighted-F1 & Macro-F1 & CLEAN & OFFENSIVE & HATE\\\midrule
+Bài báo & 88,51 & 88,31 & 68,77 & -- & -- & --\\
+Bản nhóm, seed 42 & 88,52 & 88,01 & 67,66 & 94,50 & 45,13 & 63,36\\
+Bản độc lập, seed 42 & 88,47 & 88,17 & 68,68 & 94,43 & 47,91 & 63,68\\
+Bản độc lập, seed 123 & 88,46 & 88,11 & 68,36 & 94,39 & 46,04 & 64,66\\
+Bản độc lập, seed 2024 & 87,98 & 87,85 & 67,84 & 94,28 & 46,55 & 62,69\\\midrule
+Trung bình bản độc lập & $88{,}30 \pm 0{,}28$ & $88{,}05 \pm 0{,}17$ & $68{,}29 \pm 0{,}42$ & & &\\\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy của bản nhóm gần như trùng bài báo (88,52 so với 88,51). Macro-F1 thì thấp hơn 1,11 điểm ở bản nhóm và 0,48 điểm ở trung bình bản độc lập (Bảng~\ref{tab:viso-res}). Nhóm đánh giá ViSoBERT tái lập được, và phần chênh có thể giải thích như sau.
+
+Lý do rõ nhất là lớp OFFENSIVE. Lớp này chỉ có 444 trong 6.680 câu test nhưng chiếm một phần ba Macro-F1. Tính từ ma trận nhầm lẫn của bản nhóm, chỉ cần khoảng 17 câu OFFENSIVE đang bị đoán thành CLEAN được đoán đúng là Macro-F1 đã tăng hơn 1 điểm, trong khi accuracy chỉ nhích 0,25 điểm.
+
+Kế đến là seed. Ba seed của bản độc lập cho Macro-F1 từ 67,84 đến 68,68, và epoch tốt nhất cũng khác hẳn nhau (3, 9 và 10). Số 68,77 của bài báo cách trung bình này khoảng 1,1 lần độ lệch chuẩn. Tác giả ViHateT5 \cite{vihatet5} khi chạy lại ViSoBERT cũng chỉ được 67,71, rất gần bản nhóm.
+
+Quá khớp cũng góp một phần. Ở bản nhóm, F1 của OFFENSIVE là 57,30 trên dev nhưng chỉ còn 45,13 trên test. Dev chỉ có 212 câu thuộc lớp này, nên epoch được chọn dễ hợp với dev hơn là với test. Phiên bản thư viện và FP16 cũng có thể ảnh hưởng, nhưng nhóm chưa chạy thí nghiệm tách riêng nên không khẳng định.
+
+Câu trùng giữa train và test thì không phải nguyên nhân. Mô hình đoán đúng cả 712 câu test trùng với train và cùng nhãn, nhưng chỉ đúng 12,94\% trên 85 câu trùng mà nhãn lại khác. Hai phía bù trừ nhau, bỏ hết câu trùng thì Macro-F1 là 67,67, gần như không đổi. Chi tiết này cho thấy mô hình học thuộc câu đã gặp, và bản thân ViHSD cũng có nhiễu nhãn.
+
+Phần phân tích lỗi còn cho hai nhận xét có ích về sau. Mô hình rất tự tin kể cả khi sai, 565 trong 767 lỗi (73,7\%) có xác suất từ 0,90 trở lên, nên không thể dựa vào xác suất đầu ra để lọc câu cần người duyệt. Bình luận dài cũng khó hơn hẳn, Macro-F1 giảm từ 74,22 ở câu tối đa 5 từ xuống 60,98 ở câu 16 đến 40 từ.
+
+% ---------- ViHateT5 ----------
+\section{ViHateT5 trên ViHSD}
+\label{sec:t5}
+\subsection{Cách làm}
+ViHateT5 \cite{vihatet5} không có đầu phân loại. Đầu vào là chuỗi \texttt{hate-speech-detection:} nối với bình luận, đầu ra là chữ CLEAN, OFFENSIVE hoặc HATE do mô hình tự sinh. Checkpoint tác giả công bố đã học đa nhiệm trên cả ViHSD, ViCTSD và ViHOS, nên đem so thẳng với ViSoBERT hay PhoBERT chỉ học ViHSD thì không công bằng. Vì vậy nhóm làm hai phần. Phần A chạy lại checkpoint đa nhiệm \texttt{ViHateT5-base-HSD} để kiểm tra số công bố. Phần B lấy \texttt{ViHateT5-base} rồi tự tinh chỉnh đơn nhiệm, chỉ dùng train của ViHSD, với seed 42 và 4 epoch.
+
+\subsection{Vấn đề và cách giải quyết}
+Trở ngại đầu tiên là phần cứng. Chiếc RTX 3050 6 GB của nhóm chạy suy luận được, nhưng tinh chỉnh với batch 8 thì hết VRAM và chậm hẳn. Hạ xuống batch 4 vẫn mất khoảng 26 phút mỗi epoch. Nhóm chuyển phần tinh chỉnh sang Google Colab, còn khoảng 4 phút mỗi epoch, rồi tải checkpoint về máy chấm lại để đối chiếu.
+
+Checkpoint gốc chỉ có trọng số Flax nên phải chuyển sang PyTorch trước khi dùng. T5 cũng dễ mất ổn định ở FP16, vì vậy nhóm chạy bằng BF16 hoặc FP32. Riêng việc đổi giữa hai kiểu số này đã làm 10 trong 6.680 câu test đổi nhãn, còn cùng BF16 trên hai máy thì lệch 3 câu. Từ đó nhóm coi chênh lệch dưới 0,2 điểm là nhiễu tính toán.
+
+\subsection{Đơn nhiệm so với đa nhiệm}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{ViHateT5 trên ViHSD (\%), bản nhóm}
+\label{tab:t5-res}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Macro-F1} & \multicolumn{3}{c}{F1 từng lớp, test} & Độ phủ\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Thiết lập & dev & test & CLEAN & OFFENSIVE & HATE & HATE\\\midrule
+Bài báo, đa nhiệm & -- & 68,67 & -- & -- & -- & --\\
+A: đa nhiệm, RTX 3050, FP32 & 71,16 & 68,67 & 94,74 & 48,45 & 62,81 & 60,76\\
+A: đa nhiệm, Colab, BF16 & 70,93 & 68,84 & 94,74 & 48,65 & 63,14 & 60,76\\
+B: đơn nhiệm, Colab, BF16 & 70,70 & 67,98 & 94,17 & 49,82 & 59,95 & 54,94\\
+B: chấm lại trên RTX 3050, BF16 & 70,74 & 67,93 & 94,17 & 49,57 & 60,05 & 54,94\\\bottomrule
+\end{tabular}
+\end{table}
+
+Phần A ra đúng 68,67 như bài báo (Bảng~\ref{tab:t5-res}). Phần B đạt 67,98, thấp hơn đa nhiệm 0,69 điểm. Phần thua nằm chủ yếu ở lớp HATE: độ phủ giảm từ 60,76 xuống 54,94, số câu HATE bị đoán thành CLEAN tăng từ 196 lên 250. Ngược lại, ở lớp OFFENSIVE bản đơn nhiệm còn nhỉnh hơn 1,37 điểm. Có thể ViCTSD và ViHOS đã giúp bản đa nhiệm nhận ra những câu thù ghét không dùng từ chửi trực tiếp, nhưng nhóm chưa kiểm chứng riêng điều này.
+
+Hai bản đoán giống nhau ở 93,23\% số câu, nên khác biệt thật ra không lớn. Bản đơn nhiệm cũng bão hòa rất nhanh, Macro-F1 trên dev cao nhất ở epoch 2 (70,70) rồi giảm còn 69,27 ở epoch 4 dù loss huấn luyện vẫn giảm.
+
+\subsection{So với các mô hình họ BERT}
+\begin{table}[htbp]
+\centering
+\small
+\caption{ViHateT5 và các mô hình họ BERT trên test ViHSD (\%). Hai dòng đầu lấy từ bài báo ViHateT5, các dòng sau là bản nhóm}
+\label{tab:t5-bert}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Mô hình & Macro-F1 & F1 OFFENSIVE & F1 HATE & Độ phủ HATE & Giây/epoch\\\midrule
+PhoBERT-v2 & 66,60 & -- & -- & -- & --\\
+ViSoBERT & 67,71 & -- & -- & -- & --\\\midrule
+ViSoBERT & 67,66 & 45,13 & 63,36 & 61,19 & 87\\
+ViHateT5 đơn nhiệm & 67,98 & 49,82 & 59,95 & 54,94 & 243\\
+ViHateT5 đa nhiệm & 68,67 & 48,45 & 62,81 & 60,76 & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+Nhóm chưa tự chạy PhoBERT trên ViHSD nên số của PhoBERT lấy từ bài báo ViHateT5. Nếu chỉ xét bản đơn nhiệm cho cùng điều kiện, ViHateT5 đạt 67,98, cao hơn PhoBERT-v2 và ngang ViSoBERT của nhóm (Bảng~\ref{tab:t5-bert}). Khoảng cách với ViSoBERT là 0,32 điểm, nhỏ hơn dao động giữa các seed, nên chưa thể nói mô hình nào hơn.
+
+Ưu điểm của ViHateT5 là một mô hình làm được nhiều tác vụ, chỉ cần đổi tiền tố, và học chung nhiều tập dữ liệu có vẻ có lợi cho lớp HATE. Nó bắt OFFENSIVE tốt hơn ViSoBERT, và trong mọi lần chạy chưa lần nào sinh ra chuỗi ngoài ba nhãn. ViHateT5 và ViSoBERT cũng nhận thẳng văn bản thô, còn PhoBERT vốn học trên văn bản đã tách từ.
+
+Nhược điểm nằm ở độ phủ HATE và chi phí. Bản đơn nhiệm chỉ bắt được 54,94\% câu HATE, kém ViSoBERT hơn 6 điểm, mà với kiểm duyệt thì bỏ sót câu thù ghét là lỗi nặng. Mỗi epoch mất khoảng 243 giây so với 87 giây của ViSoBERT, dù thiết lập hai bên không hoàn toàn giống nhau. Vì sinh ra chữ, mô hình không có sẵn xác suất cho từng lớp, muốn đặt ngưỡng phải làm thêm một bước. ViSoBERT gọn hơn và quen với ngôn ngữ mạng xã hội; đây cũng là bộ mã hóa nhóm dùng lại trong mô hình đề xuất.
+
+\section{Đúc kết kinh nghiệm}
+Làm xong ba công trình, nhóm rút ra mấy điều và dùng lại khi xây mô hình riêng.
+
+Điều đầu tiên là phải cẩn thận với những lỗi không báo. Tokenizer cắt sai hay bước dò vị trí làm mất điểm đều không khiến chương trình dừng. Cách phòng là ghim phiên bản thư viện và kiểm tra từng bước bằng dữ liệu đã biết đáp án, như khi đo mức trần của ViHOS.
+
+Một seed thì chưa đủ để kết luận. Các mô hình tốt trên ViHSD đều quanh 67 đến 69 điểm, trong khi chỉ đổi seed đã làm ViSoBERT dao động 0,84 điểm. Cách tính điểm cũng phải đọc kỹ trước khi so, vì câu sạch ở ViHOS và lớp OFFENSIVE ở ViHSD đều có thể làm con số tổng thay đổi mà chất lượng mô hình gần như không đổi.
+
+Cuối cùng, hai điểm yếu lặp lại ở mọi mô hình phân loại là OFFENSIVE quá ít mẫu (F1 chỉ 45 đến 50\%) và HATE hay bị đoán thành CLEAN. Với một nhãn chung cho cả câu, rất khó biết mô hình sai vì không thấy từ độc hại hay vì hiểu nhầm đối tượng. Do đó mô hình đề xuất tách riêng chửi thề, công kích, đe dọa, và phải chỉ ra được bằng chứng.
+
+% ---------- DualSense ----------
+\section{Mô hình đề xuất ViToxic-DualSense}
+\subsection{Ý tưởng}
+\label{sec:idea}
+ViToxic-DualSense không gán nhãn HATE ngay mà đi qua từng bước. Mô hình tìm sự kiện độc hại, xác định hành vi, chỉ ra bằng chứng và đối tượng, rồi HATE được suy ra từ những thông tin đó.
+
+Hành vi có ba loại. PROFANITY là chửi thề không kèm công kích, ATTACK là công kích, xúc phạm hoặc hạ thấp, HARM là đe dọa, kích động hoặc nguyền rủa. Bình luận không có sự kiện nào là NORMAL. Nếu có nhiều sự kiện, hành vi chung lấy theo sự kiện nặng nhất, xếp từ HARM, ATTACK đến PROFANITY.
+
+Bằng chứng gồm hai vùng. Trigger là đoạn ngắn nhất trực tiếp gây độc hại, còn context là đoạn vừa đủ để hiểu hành vi và đối tượng. Đối tượng có thể được nêu rõ (EXPLICIT), không nêu nhưng suy ra được (IMPLICIT), không có ai (NO\_TARGET), hoặc không đủ bằng chứng để kết luận (UNKNOWN). Cơ sở nhắm tới cho biết người đó có bị công kích vì danh tính hay không. Chỉ nhắc tên một nhóm xã hội thì chưa bị coi là công kích theo danh tính.
+
+Một liên kết $\ell$ giữa đối tượng và cơ sở được coi là thù ghét khi:
+\begin{equation}
+\begin{split}
+\text{HATE}(\ell) \iff{} & b \in \{\text{ATTACK}, \text{HARM}\}\\
+& {}\wedge \text{basis}(\ell) = \text{IDENTITY\_BASED} \wedge E_{\text{id}}(\ell),
+\end{split}
+\end{equation}
+với $b$ là hành vi và $E_{\text{id}}$ là bằng chứng cho thấy đối tượng bị tấn công vì danh tính. Như vậy một câu chửi tục không tự động thành thù ghét. Nó chỉ thành thù ghét khi công kích hoặc đe dọa ai đó vì họ là ai, và văn bản có bằng chứng cho điều này.
+
+\subsection{Kiến trúc}
+Mô hình đọc bình luận qua hai nhánh (Hình~\ref{fig:arch}). Nhánh ký tự dùng hai lớp tích chập để bắt các kiểu viết biến dạng, nhánh subword nắm nghĩa của câu. Hai vectơ của mỗi token được nối lại rồi đưa vào các đầu dự đoán: hành vi, trạng thái đối tượng, cơ sở nhắm tới và bốn đầu tìm vùng bằng chứng.
+
+Nhóm làm hai biến thể. Bản FS học từ đầu với Transformer 4 lớp, khoảng 6,16 triệu tham số. Bản PT thay nhánh subword bằng ViSoBERT, tổng cộng khoảng 98,1 triệu tham số. Đặt hai bản cạnh nhau thì biết được tiền huấn luyện đóng góp bao nhiêu.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.86\linewidth}{!}{\input{figures/dualsense_arch.tex}}
+\caption{Kiến trúc ViToxic-DualSense}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Giữ vị trí trên văn bản gốc}
+Bằng chứng chỉ có ích khi trỏ đúng vào chữ người dùng đã viết. Vì vậy văn bản gốc được giữ nguyên, còn mô hình đọc một bản chuẩn hóa song song (RDN), trong đó khoảng trắng thừa được gộp lại, dấu đưa về dạng NFC và ký tự ẩn bị bỏ. Teencode, emoji và lỗi chính tả vẫn để nguyên. Mỗi token nhớ vị trí ký tự gốc của nó (Hình~\ref{fig:rdn}), nên vùng nào mô hình đoán ra cũng quy về được văn bản ban đầu.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/rdn_flow.tex}
+\caption{Căn chỉnh từ subword về văn bản gốc qua RDN (\_ đánh dấu đầu từ)}
+\label{fig:rdn}
+\end{figure}
+
+Bài học về tokenizer được dùng lại ngay ở đây. Nhóm nạp ViSoBERT qua \texttt{AutoTokenizer} rồi thử trên 600 câu thì 587 câu bị cắt khác với mô hình SentencePiece gốc. Vì thế pipeline gọi thẳng SentencePiece, giống cách làm ở Mục~\ref{sec:viso}.
+
+\subsection{Cách huấn luyện}
+Mỗi bình luận được học theo sự kiện nặng nhất của nó. Phần nào chưa biết chắc, ví dụ đối tượng UNKNOWN, thì bị che đi để mô hình không phải học một nhãn đoán mò. Hàm mất mát là tổng có trọng số của các phần còn lại:
+\begin{equation}
+\mathcal{L} = \sum_{k} \lambda_k \mathcal{L}_k ,
+\end{equation}
+với $\lambda$ bằng 1 cho hành vi và trigger, 0,5 cho các tác vụ khác. Hành vi dùng cross-entropy có trọng số lớp để PROFANITY và HARM không bị các lớp lớn lấn át.
+
+Nhóm thử thêm một bộ chấm điểm toàn cục theo ý tưởng của OneIE \cite{oneie}. Các đầu dự đoán làm việc độc lập nên có thể cho ra tổ hợp mâu thuẫn. Bộ chấm này chỉ xét 16 tổ hợp hợp lệ của hành vi, trạng thái đối tượng và cơ sở. Điểm của tổ hợp $y$ là
+\begin{equation}
+s(y) = \log p(y_b) + \log p(y_s) + \log \sigma(z_{y_a}) + \mathbf{u}^{\top}\mathbf{f}(y),
+\end{equation}
+trong đó ba số hạng đầu là điểm của từng đầu dự đoán (bỏ số hạng không áp dụng), $\mathbf{f}(y)$ là vectơ 23 đặc trưng đồng xuất hiện và $\mathbf{u}$ là trọng số học được. Tổ hợp có điểm cao nhất được chọn.
+
+\section{Thiết lập huấn luyện và baseline của mô hình đề xuất}
+\subsection{Baseline TF-IDF + SVM}
+\label{sec:svm}
+Để có một mốc thấp trên ViHSD, nhóm chạy SVM tuyến tính với đặc trưng TF-IDF của n-gram từ (1--2) và n-gram ký tự (2--5). Cả huấn luyện lẫn chấm điểm chỉ mất 26 giây trên CPU. Macro-F1 đạt 62,00, thấp hơn các mô hình của bản nhóm ở Mục~\ref{sec:viso} và~\ref{sec:t5} khoảng 6 đến 7 điểm. Accuracy 86,71 nhìn qua khá cao, nhưng mô hình chỉ tìm được 29,50\% câu OFFENSIVE. Baseline này giải bài toán ba lớp của ViHSD nên không so trực tiếp được với DualSense, vốn dự đoán bốn loại hành vi trên một bộ dữ liệu khác.
+
+\subsection{Thiết lập và những lần chạy đầu}
+\label{sec:ds-setup}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Thông số huấn luyện ViToxic-DualSense}
+\label{tab:hparam}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hạng mục & FS & PT (ViSoBERT)\\\midrule
+Nhánh subword & Transformer 4 lớp, $d=256$ & ViSoBERT, chiếu $768\rightarrow256$\\
+Tokenizer & BPE 8.000, học trên train & BPE của ViSoBERT\\
+Tốc độ học & $5\times10^{-4}$ & $3\times10^{-5}$ (ViSoBERT), $5\times10^{-4}$ (phần mới)\\
+Epoch; batch & 15; 64 & 8; 32\\
+Số tham số & 6.164.241 & 98.096.657\\
+Thời gian trên Tesla T4 & khoảng 95 s & khoảng 350 s\\\midrule
+Chung & \multicolumn{2}{l}{AdamW \cite{adamw}, weight decay 0,01, warmup 6\%, FP16, tối đa 128 token}\\
+Seed & \multicolumn{2}{l}{42 cho lượt chính; 42, 123, 2024 cho lượt lặp lại}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Lần chạy đầu trên Kaggle cho thấy pipeline đã thông, nhưng cũng lộ ra một lỗi của dữ liệu. Toàn bộ câu NORMAL thật đều rơi vào train, vì các bình luận CLEAN nằm trong ViHOS đều thuộc train của ViHSD. Dev và test thật chỉ còn câu độc hại, nên mô hình có đoán nhầm câu sạch thành độc hại thì cũng không ai biết. Nhóm thêm 400 câu sạch vào dev, 900 câu vào test rồi chạy lại, và lúc đó mới thấy 209 trong 900 câu sạch bị đoán thành ATTACK.
+
+Loss huấn luyện của FS về gần 0 trong khi điểm trên dev đứng yên, dấu hiệu rõ của quá khớp, nên bước tiếp theo là thử ViSoBERT làm bộ mã hóa. Hàng đợi GPU của Kaggle lần đó hơn bốn tiếng vẫn chưa tới lượt, nhóm phải chuyển nguyên gói mã và dữ liệu sang Colab. Cấu hình FS chạy lại trên Colab cho đúng các số đã có trên Kaggle, nên việc đổi máy không ảnh hưởng đến kết quả.
+
+Sau đó bộ luật gán nhãn được sửa cho bình luận không dấu, và mọi cấu hình phải chạy lại từ đầu. Các số dưới đây đều lấy từ bản dữ liệu cuối, với epoch được chọn theo Macro-F1 trên dev.
+
+\subsection{Kết quả}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Kết quả DualSense (seed 42). Từ cột Accuracy trở đi tính trên test thật, trong ngoặc là số mẫu}
+\label{tab:ds-main}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Macro-F1} & & & \multicolumn{5}{c}{F1 từng lớp}\\
+\cmidrule(lr){2-3}\cmidrule(l){6-10}
+ & thật & tổng & Accu- & F1 & NORM. & PROF. & ATTACK & HARM & HATE\\
+Cấu hình & & hợp & racy & trigger & (900) & (93) & (838) & (33) & (42)\\\midrule
+FS & 0,536 & 0,673 & 0,692 & 0,519 & 0,741 & 0,400 & 0,677 & 0,328 & 0,38\\
+FS + toàn cục & 0,544 & 0,738 & 0,705 & 0,538 & 0,754 & 0,407 & 0,694 & 0,321 & 0,34\\
+PT & 0,699 & 0,942 & 0,826 & 0,677 & 0,856 & 0,604 & 0,828 & 0,509 & 0,61\\
+PT + toàn cục & 0,644 & 0,942 & 0,808 & 0,666 & 0,840 & 0,520 & 0,815 & 0,400 & 0,58\\\bottomrule
+\end{tabular}
+\end{table}
+
+Thay bộ mã hóa học từ đầu bằng ViSoBERT là thay đổi có tác dụng rõ nhất. Macro-F1 trên test thật tăng từ 0,536 lên 0,699 và lớp nào cũng tăng (Bảng~\ref{tab:ds-main}). FS để lọt 31\% câu ATTACK thành NORMAL, với ViSoBERT còn 10\% (Hình~\ref{fig:ds-cm}). HARM và PROFANITY vẫn khó nhất, một phần vì test thật chỉ có 33 và 93 câu. HATE chỉ có 42 câu dương nên cột này dao động mạnh, chỉ nên xem để tham khảo.
+
+Điểm trên dữ liệu tổng hợp cao hơn hẳn, tới 0,942 với ViSoBERT. Con số này không có nghĩa là mô hình đã tốt, vì câu tổng hợp được viết điển hình nên dễ đoán hơn câu thật.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ds_cm.tex}
+\caption{Ma trận nhầm lẫn hành vi trên test thật: FS và ViSoBERT}
+\label{fig:ds-cm}
+\end{figure}
+
+\subsection{Kiểm tra lại nhánh ký tự}
+\label{sec:pool}
+Khi đọc lại mã, nhóm phát hiện nhánh ký tự thật ra không ảnh hưởng gì đến hành vi. Các đầu mức bình luận chỉ nhìn token [CLS], mà token này không ứng với ký tự nào nên phần ký tự của nó bằng 0. Nhóm thử thay chuỗi ký tự đầu vào và điểm hành vi vẫn giữ nguyên. Nghĩa là ở các lần chạy trước, nhánh này chỉ có tác dụng với phần tìm vùng.
+
+Nhóm sửa bằng cách gộp \texttt{meanmax}: ngoài [CLS], đầu phân loại nhận thêm trung bình và cực đại của các token. Các cấu hình được huấn luyện lại với ba seed. Để biết phần nào là công của ký tự, nhóm chạy thêm một bản \texttt{meanmax} nhưng tắt ký tự (Bảng~\ref{tab:pool}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Cách gộp và nhánh ký tự, trung bình $\pm$ độ lệch chuẩn qua ba seed}
+\label{tab:pool}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multirow{2}{*}{Cấu hình} & \multicolumn{2}{c}{Test thật} & Test tổng hợp & Test thật, bỏ dấu\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(l){5-5}
+ & Macro-F1 & F1 HATE & Macro-F1 & Macro-F1\\\midrule
+FS, \texttt{cls} & $0{,}532 \pm 0{,}010$ & $0{,}322 \pm 0{,}060$ & $0{,}734 \pm 0{,}053$ & $0{,}379 \pm 0{,}018$\\
+FS, \texttt{meanmax} & $0{,}593 \pm 0{,}025$ & $0{,}499 \pm 0{,}068$ & $0{,}830 \pm 0{,}017$ & $0{,}418 \pm 0{,}016$\\
+FS, \texttt{meanmax}, tắt ký tự & $0{,}566 \pm 0{,}014$ & $0{,}370 \pm 0{,}053$ & $0{,}772 \pm 0{,}021$ & $0{,}394 \pm 0{,}006$\\
+\addlinespace
+PT, \texttt{cls} & $0{,}703 \pm 0{,}003$ & $0{,}600 \pm 0{,}016$ & $0{,}938 \pm 0{,}003$ & $0{,}551 \pm 0{,}011$\\
+PT, \texttt{meanmax} & $0{,}680 \pm 0{,}011$ & $0{,}605 \pm 0{,}014$ & $0{,}939 \pm 0{,}004$ & $0{,}550 \pm 0{,}008$\\
+PT, \texttt{meanmax}, tắt ký tự & $0{,}672 \pm 0{,}019$ & $0{,}645 \pm 0{,}020$ & $0{,}931 \pm 0{,}007$ & $0{,}553 \pm 0{,}021$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Với FS, \texttt{meanmax} nâng Macro-F1 từ 0,532 lên 0,593 và cả ba seed đều tăng. Tuy vậy bản tắt ký tự cũng đã đạt 0,566, tức là hơn nửa mức tăng đến từ cách gộp, còn ký tự góp thêm 0,027. Ký tự có ích rõ hơn ở F1 của HATE (thêm 0,129) và trên dữ liệu tổng hợp (thêm khoảng 0,06), nơi có nhiều teencode và algospeak (cách viết để né kiểm duyệt).
+
+Với ViSoBERT thì ngược lại. \texttt{meanmax} làm Macro-F1 giảm từ 0,703 xuống 0,680, seed nào cũng giảm, và nhóm chưa rõ vì sao.
+
+Chấm điểm toàn cục không giúp được gì đáng kể. Tính trung bình ba seed, nó chỉ làm Macro-F1 thay đổi từ $-0{,}008$ đến $+0{,}011$ tùy cấu hình. Ở lượt đầu, ViSoBERT từng tụt 0,055 khi thêm bộ chấm này (Bảng~\ref{tab:ds-main}), nhưng chạy lại đúng seed đó thì mức giảm không lặp lại. Nếu chỉ dừng ở một lần chạy, nhóm đã kết luận sai.
+
+\subsection{Văn bản không dấu}
+Viết không dấu rất hay gặp trên mạng, nên nhóm lấy các câu test có dấu, bỏ hết dấu rồi chấm lại (Hình~\ref{fig:diac}).
+
+\begin{figure}[H]
+\centering
+\input{figures/ds_diacritics.tex}
+\caption{Macro-F1 trước và sau khi bỏ dấu tiếng Việt}
+\label{fig:diac}
+\end{figure}
+
+Mọi mô hình đều giảm mạnh, 0,10 đến 0,17 trên dữ liệu thật và 0,18 đến 0,28 trên dữ liệu tổng hợp. ViSoBERT đọc câu không dấu chỉ được 0,541, ngang với FS đọc câu có dấu (0,533). Nhóm đã viết sẵn cấu hình huấn luyện có 30\% mẫu bị bỏ dấu ngẫu nhiên, nhưng chưa kịp chạy trên GPU nên chưa biết có khắc phục được hay không.
+
+% =====================================================================
+\chapter{Kết luận}
+\label{ch:concl}
+\section{Tổng kết}
+Đối chiếu với ba mục tiêu ở Mục~\ref{sec:goals}, nhóm đã làm được phần lớn nhưng chưa trọn. Với mục tiêu tái lập, ViSoBERT và ViHateT5 đa nhiệm cho kết quả khớp hoặc rất sát số công bố, XLM-R large và PhoBERT base trên ViHOS cũng vậy. PhoBERT large thấp hơn bài báo và BiLSTM-CRF cao hơn hẳn, cả hai chưa giải thích được. Với mục tiêu dữ liệu, nhóm có một bộ 10.000 mẫu kèm nhãn sự kiện, đủ để huấn luyện thử nhưng chưa đủ tin cậy để làm benchmark.
+
+Với mục tiêu thứ ba, ViToxic-DualSense đã chạy trọn từ văn bản thô đến nhãn HATE kèm vùng bằng chứng. ViSoBERT làm bộ mã hóa cho kết quả tốt hơn hẳn học từ đầu, còn văn bản không dấu vẫn là điểm yếu lớn. Nhánh ký tự có ích cho bản học từ đầu sau khi sửa cách gộp, nhưng không giúp bản dùng ViSoBERT. Bảng~\ref{tab:rq-status} ghi mức độ trả lời từng câu hỏi nghiên cứu.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mức độ trả lời các câu hỏi nghiên cứu}
+\label{tab:rq-status}
+\begin{tabular}{@{}lL{14.6cm}@{}}
+\toprule
+ & Hiện trạng\\\midrule
+RQ1 & Đã có lược đồ sự kiện, ba bộ gán nhãn bằng mô hình đồng thuận 0,867 về hành vi; chưa kiểm chứng với người\\
+RQ2 & Đã huấn luyện được phần tìm trigger (F1 0,52--0,68); chưa so sánh có và không có vùng bằng chứng\\
+RQ3 & Trả lời một phần: ký tự giúp bản FS ($+0{,}027$ trên test thật), không giúp bản ViSoBERT\\
+RQ4 & Mới so được học từ đầu với tiền huấn luyện; chưa thử huấn luyện theo giai đoạn và curriculum\\
+RQ5 & Chưa làm vì chưa có dữ liệu theo thời gian\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hạn chế và hướng phát triển}
+Hạn chế lớn nhất là nhãn. Dữ liệu thật dùng nhãn bạc do luật sinh ra, dữ liệu tổng hợp chưa có người rà soát, nên mọi số của DualSense mới cho biết pipeline chạy được đến đâu, chưa phải kết quả benchmark. Số mẫu HARM và HATE cũng còn nhỏ, và mô hình mới học sự kiện nặng nhất trong câu chứ chưa xử lý được bình luận có nhiều sự kiện.
+
+Phần tái lập cũng còn chỗ hở. Bản nhóm chỉ chạy một seed, và ViHateT5 đơn nhiệm chênh 1,45 điểm giữa hai lượt chạy mà chưa rõ nguyên nhân. Ngoài ra, tác giả ViSoBERT từng đánh giá mô hình trên ViHSD, nên không loại trừ khả năng ViSoBERT đã gặp gián tiếp một số câu test khi tiền huấn luyện.
+
+Nếu làm tiếp, việc đầu tiên là cho người rà soát 650 hàng đã đánh dấu, rồi gán nhãn một tập nhỏ với hai người độc lập và một người phân xử. Sau đó nhóm sẽ chạy cấu hình bỏ dấu ngẫu nhiên với ít nhất ba seed, tìm xem vì sao \texttt{meanmax} làm ViSoBERT giảm điểm, và so DualSense với PhoBERT, ViSoBERT, ViHateT5 trên cùng dữ liệu, cùng cách chấm. Muốn trả lời trọn RQ3 và RQ5 thì cần thêm tập kiểm tra riêng cho các kiểu viết biến dạng và tập theo thời gian.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibitem{vihsd} S.~T. Luu, K.~V. Nguyen, N.~L.-T. Nguyen. \emph{A Large-Scale Dataset for Hate Speech Detection on Vietnamese Social Media Texts}. Proceedings of IEA/AIE 2021, LNAI 12798, Springer, pp.~415--426, 2021.
+\bibitem{vihos} P.~G. Hoang, C.~D. Luu, K.~Q. Tran, K.~V. Nguyen, N.~L.-T. Nguyen. \emph{ViHOS: Hate Speech Spans Detection for Vietnamese}. Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2023), pp.~652--669, 2023.
+\bibitem{semeval} J. Pavlopoulos, J. Sorensen, L. Laugier, I. Androutsopoulos. \emph{SemEval-2021 Task 5: Toxic Spans Detection}. Proceedings of the 15th International Workshop on Semantic Evaluation (SemEval-2021), 2021.
+\bibitem{oneie} Y. Lin, H. Ji, F. Huang, L. Wu. \emph{A Joint Neural Model for Information Extraction with Global Features}. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), pp.~7999--8009, 2020.
+\bibitem{bilstmcrf} Z. Huang, W. Xu, K. Yu. \emph{Bidirectional LSTM-CRF Models for Sequence Tagging}. arXiv:1508.01991, 2015.
+\bibitem{phow2v} A.~T. Nguyen, M.~H. Dao, D.~Q. Nguyen. \emph{A Pilot Study of Text-to-SQL Semantic Parsing for Vietnamese}. Findings of the Association for Computational Linguistics: EMNLP 2020, 2020.
+\bibitem{phobert} D.~Q. Nguyen, A.~T. Nguyen. \emph{PhoBERT: Pre-trained language models for Vietnamese}. Findings of the Association for Computational Linguistics: EMNLP 2020, pp.~1037--1042, 2020.
+\bibitem{vncorenlp} T. Vu, D.~Q. Nguyen, D.~Q. Nguyen, M. Dras, M. Johnson. \emph{VnCoreNLP: A Vietnamese Natural Language Processing Toolkit}. Proceedings of NAACL 2018: Demonstrations, 2018.
+\bibitem{xlmr} A. Conneau, K. Khandelwal, N. Goyal, V. Chaudhary, G. Wenzek, F. Guzmán, E. Grave, M. Ott, L. Zettlemoyer, V. Stoyanov. \emph{Unsupervised Cross-lingual Representation Learning at Scale}. Proceedings of ACL 2020, pp.~8440--8451, 2020.
+\bibitem{visobert} Q.-N. Nguyen, T.~C. Phan, D.-V. Nguyen, K.~V. Nguyen. \emph{ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing}. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023), pp.~5191--5207, 2023.
+\bibitem{t5} C. Raffel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W. Li, P.~J. Liu. \emph{Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer}. Journal of Machine Learning Research, 21(140):1--67, 2020.
+\bibitem{vihatet5} L.~T. Nguyen. \emph{ViHateT5: Enhancing Hate Speech Detection in Vietnamese with a Unified Text-to-Text Transformer Model}. Findings of the Association for Computational Linguistics: ACL 2024, 2024.
+\bibitem{adamw} I. Loshchilov, F. Hutter. \emph{Decoupled Weight Decay Regularization}. International Conference on Learning Representations (ICLR), 2019.
+\end{thebibliography}
+
+\end{document}

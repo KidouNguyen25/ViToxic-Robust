@@ -1,0 +1,53 @@
+\begin{tikzpicture}
+  \node[vt io, text width=6cm] (raw) at (8,0) {Văn bản gốc (giữ bất biến)};
+  % Nhánh ký tự
+  \node[vt title] at (1.5,-0.75) {Nhánh ký tự};
+  \node[vt box, text width=6.4cm] (chars) at (3.6,-1.55) {Ký tự thô ($\leq 512$), băm mã điểm vào 512 ô};
+  \node[vt box, text width=6.4cm] (cemb) at (3.6,-2.85) {Embedding ký tự, $d=256$};
+  \node[vt core, text width=2.7cm] (k3) at (1.95,-4.25) {Conv1D $k{=}3$\\GELU};
+  \node[vt core, text width=2.7cm] (k5) at (5.25,-4.25) {Conv1D $k{=}5$\\GELU};
+  \node[vt box, text width=6.4cm] (cproj) at (3.6,-5.65) {Nối, tuyến tính $512\rightarrow256$, LayerNorm};
+  \node[vt box, text width=6.4cm] (pool) at (3.6,-7.15) {Trung bình vectơ ký tự trong vùng\\ký tự gốc của từng token};
+  % Nhánh subword
+  \node[vt title] at (14.5,-0.75) {Nhánh subword};
+  \node[vt box, text width=6.4cm] (rdn) at (12.4,-1.55) {RDN: NFC theo cụm, gộp khoảng trắng,\\bỏ ký tự độ rộng 0};
+  \node[vt box, text width=6.4cm] (spm) at (12.4,-3.1) {SentencePiece, $\leq 128$ token\\(FS: BPE 8.000; PT: BPE của ViSoBERT)};
+  \node[vt core, text width=6.4cm, minimum height=22mm] (enc) at (12.4,-5.35) {\textbf{FS:} embedding và vị trí,\\Transformer 4 lớp, 4 đầu, FFN 1.024\\[3pt]\textbf{PT:} ViSoBERT, tuyến tính\\$768\rightarrow256$, LayerNorm};
+  % Hợp nhất
+  \node[vt core, text width=11cm] (fuse) at (8,-8.65) {Hợp nhất: $[h^{sub}_t;\,h^{char}_t]$, tuyến tính $512\rightarrow256$, GELU, LayerNorm, dropout};
+  \node[vt io, text width=5cm] (h) at (8,-10.05) {Biểu diễn token $h_t \in \mathbb{R}^{256}$};
+  % Đầu dự đoán
+  \node[vt box, text width=6.4cm] (cls) at (3.6,-11.45) {Mức bình luận: $h_{[\mathrm{CLS}]}$ (mặc định)\\hoặc $[h_{[\mathrm{CLS}]};\,\mathrm{mean};\,\mathrm{max}]$};
+  \node[vt head, text width=1.8cm] (hb) at (1.35,-13.0) {Behavior\\4 lớp};
+  \node[vt head, text width=1.8cm] (hs) at (3.6,-13.0) {Target state\\3 lớp};
+  \node[vt head, text width=1.8cm] (ha) at (5.85,-13.0) {Target basis\\2 sigmoid};
+  \node[vt head, text width=6.4cm, minimum height=12mm] (spans) at (12.4,-11.45) {4 đầu vùng trên mọi $h_t$:\\trigger, context, target, basis\\(logit bắt đầu và kết thúc)};
+  \node[vt io, text width=6.4cm] (spanout) at (12.4,-13.0) {Vùng bằng chứng, ánh xạ về\\vị trí ký tự gốc qua offset};
+  \node[vt box, dashed, text width=6.4cm] (global) at (3.6,-14.5) {GlobalScorer (tùy chọn): chấm 16 cấu trúc\\hợp lệ (hành vi, trạng thái, cơ sở)};
+  \node[vt io, text width=6.4cm] (hate) at (12.4,-14.5) {HATE = IDENTITY\_BASED và hành vi\\thuộc \{ATTACK, HARM\}};
+  % Mũi tên
+  \draw[vt arr] (raw.west) -| (chars.north);
+  \draw[vt arr] (raw.east) -| (rdn.north);
+  \draw[vt arr] (chars) -- (cemb);
+  \draw[vt arr] (cemb.south) -- ++(0,-2.5mm) -| (k3.north);
+  \draw[vt arr] (cemb.south) -- ++(0,-2.5mm) -| (k5.north);
+  \draw[vt arr] (k3.south) -- (k3.south |- cproj.north);
+  \draw[vt arr] (k5.south) -- (k5.south |- cproj.north);
+  \draw[vt arr] (cproj) -- (pool);
+  \draw[vt arr] (rdn) -- (spm);
+  \draw[vt arr] (spm) -- (enc);
+  \draw[vt dash] (spm.west) -- ++(-7mm,0) |- node[pos=0.25, left, vt note] {offset} (pool.east);
+  \draw[vt arr] (pool.south) -- (pool.south |- fuse.north);
+  \draw[vt arr] (enc.south) -- (enc.south |- fuse.north);
+  \draw[vt arr] (fuse) -- (h);
+  \draw[vt arr] (h.west) -| (cls.north);
+  \draw[vt arr] (h.east) -| (spans.north);
+  \draw[vt arr] (cls.south) -- ++(0,-2.5mm) -| (hb.north);
+  \draw[vt arr] (cls.south) -- ++(0,-2.5mm) -| (hs.north);
+  \draw[vt arr] (cls.south) -- ++(0,-2.5mm) -| (ha.north);
+  \draw[vt arr] (spans) -- (spanout);
+  \draw[vt dash] (hb.south) -- (hb.south |- global.north);
+  \draw[vt dash] (hs.south) -- (hs.south |- global.north);
+  \draw[vt dash] (ha.south) -- (ha.south |- global.north);
+  \draw[vt arr] (global.east) -- (hate.west);
+\end{tikzpicture}

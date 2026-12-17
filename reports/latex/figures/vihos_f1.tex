@@ -1,0 +1,21 @@
+% Paper: Table 5; bản nhóm: seed 42; bản độc lập: trung bình ± độ lệch chuẩn 3 seed.
+\begin{tikzpicture}
+  \begin{groupplot}[
+    group style={group size=1 by 2, vertical sep=12mm},
+    ieee bar, width=\linewidth, height=5.2cm, /pgf/bar width=7pt,
+    ymin=0, ymax=0.88, ytick={0,0.2,0.4,0.6,0.8},
+    symbolic x coords={bs,bw,xb,xl,pb,pl},
+    xticklabels={BiLSTM-CRF\\(âm tiết), BiLSTM-CRF\\(từ), XLM-R\\base, XLM-R\\large, PhoBERT\\base, PhoBERT\\large},
+  ]
+  \nextgroupplot[ylabel={F1 (Single span)},
+    legend style={at={(0.5,1.06)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=8pt}}]
+    \addplot+[s4] coordinates {(bs,0.4329) (bw,0.3594) (xb,0.7203) (xl,0.7214) (pb,0.7016) (pl,0.7067)};
+    \addplot+[s2] coordinates {(bs,0.6537) (xb,0.7003) (pb,0.7066)};
+    \addplot+[s1, vt err] coordinates {(bs,0.5549) +- (0,0.0144) (bw,0.6080) +- (0,0.0184) (xb,0.6966) +- (0,0.0086) (xl,0.7163) +- (0,0.0045) (pb,0.6949) +- (0,0.0112) (pl,0.6855) +- (0,0.0094)};
+    \legend{Bài báo, Bản nhóm (seed 42), Bản độc lập (3 seed)}
+  \nextgroupplot[ylabel={F1 (Multiple spans)}]
+    \addplot+[s4] coordinates {(bs,0.5068) (bw,0.4013) (xb,0.7327) (xl,0.7357) (pb,0.7092) (pl,0.7321)};
+    \addplot+[s2] coordinates {(bs,0.6714) (xb,0.7144) (pb,0.7362)};
+    \addplot+[s1, vt err] coordinates {(bs,0.6230) +- (0,0.0187) (bw,0.6297) +- (0,0.0150) (xb,0.7177) +- (0,0.0017) (xl,0.7372) +- (0,0.0040) (pb,0.7074) +- (0,0.0011) (pl,0.7093) +- (0,0.0053)};
+  \end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% F1 từng lớp trên test thật (NORMAL 900, PROFANITY 93, ATTACK 838, HARM 33).
+\begin{tikzpicture}
+  \begin{axis}[ieee bar, width=\linewidth, height=6.4cm, /pgf/bar width=10pt,
+    ymin=0, ymax=1.0, ytick={0,0.2,0.4,0.6,0.8,1.0}, ylabel={F1 trên test thật},
+    symbolic x coords={n,p,a,h},
+    xticklabels={NORMAL\\(900), PROFANITY\\(93), ATTACK\\(838), HARM\\(33)},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=8pt}}]
+    \addplot[s4] coordinates {(n,0.741) (p,0.400) (a,0.677) (h,0.328)};
+    \addplot[s3] coordinates {(n,0.754) (p,0.407) (a,0.694) (h,0.321)};
+    \addplot[s2] coordinates {(n,0.856) (p,0.604) (a,0.828) (h,0.509)};
+    \addplot[s1] coordinates {(n,0.840) (p,0.520) (a,0.815) (h,0.400)};
+    \legend{FS, FS + global, ViSoBERT, ViSoBERT + global}
+  \end{axis}
+\end{tikzpicture}

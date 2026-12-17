@@ -1,0 +1,28 @@
+\begin{tikzpicture}[node distance=4mm]
+  \begin{scope}
+    \node[vt title, text width=4.4cm] (t1) {(a) ViHOS\\gán nhãn chuỗi};
+    \node[vt io, below=2mm of t1, text width=4.4cm] (a1) {Bình luận đã tách\\từ hoặc âm tiết};
+    \node[vt core, below=of a1, text width=4.4cm, minimum height=12mm] (a2) {PhoBERT, XLM-R\\hoặc BiLSTM-CRF};
+    \node[vt box, below=of a2, text width=4.4cm, minimum height=12mm] (a3) {Lớp tuyến tính (CRF):\\3 nhãn cho mỗi token};
+    \node[vt io, below=of a3, text width=4.4cm] (a4) {O / B-T / I-T\\$\rightarrow$ span ký tự};
+  \end{scope}
+  \begin{scope}[xshift=5.4cm]
+    \node[vt title, text width=4.4cm] (t2) {(b) ViSoBERT\\phân loại câu};
+    \node[vt io, below=2mm of t2, text width=4.4cm] (b1) {Bình luận thô,\\tối đa 128 token};
+    \node[vt core, below=of b1, text width=4.4cm, minimum height=12mm] (b2) {Bộ mã hóa ViSoBERT\\(kiến trúc XLM-R)};
+    \node[vt box, below=of b2, text width=4.4cm, minimum height=12mm] (b3) {Vectơ \texttt{<s>} $\rightarrow$\\768 $\rightarrow$ 768 $\rightarrow$ 3};
+    \node[vt io, below=of b3, text width=4.4cm] (b4) {CLEAN / OFFENSIVE\\/ HATE};
+  \end{scope}
+  \begin{scope}[xshift=10.8cm]
+    \node[vt title, text width=4.4cm] (t3) {(c) ViHateT5\\văn bản sang văn bản};
+    \node[vt io, below=2mm of t3, text width=4.4cm] (c1) {\texttt{hate-speech-detection:}\\+ bình luận};
+    \node[vt core, below=of c1, text width=4.4cm, minimum height=12mm] (c2) {Bộ mã hóa T5};
+    \node[vt box, below=of c2, text width=4.4cm, minimum height=12mm] (c3) {Bộ giải mã T5\\(greedy, $\leq 16$ token)};
+    \node[vt io, below=of c3, text width=4.4cm] (c4) {Chuỗi ``CLEAN'',\\``OFFENSIVE'', ``HATE''};
+  \end{scope}
+  \foreach \p in {a,b,c}{
+    \draw[vt arr] (\p1) -- (\p2);
+    \draw[vt arr] (\p2) -- (\p3);
+    \draw[vt arr] (\p3) -- (\p4);
+  }
+\end{tikzpicture}

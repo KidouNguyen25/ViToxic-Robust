@@ -1,0 +1,65 @@
+% Bảng màu và kiểu chung cho mọi hình (biểu đồ pgfplots, sơ đồ TikZ).
+\definecolor{vtNavy}{HTML}{0B2E4F}
+\definecolor{vtBlue}{HTML}{00629B}
+\definecolor{vtMid}{HTML}{5B95C1}
+\definecolor{vtLight}{HTML}{A8C8E1}
+\definecolor{vtPale}{HTML}{E8F1F8}
+\definecolor{vtGray}{HTML}{6D6E71}
+\definecolor{vtRule}{HTML}{C9CCD1}
+
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+% Số trên trục: dấu phẩy thập phân, dùng phông văn bản.
+\pgfkeys{/pgf/number format/.cd, use comma, assume math mode=true, fixed}
+
+\tikzset{
+  vt box/.style={draw=vtBlue, line width=0.6pt, fill=vtPale, align=flush center, font=\footnotesize, minimum height=9mm, inner sep=4pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+  vt io/.style={vt box, fill=white, draw=vtNavy},
+  vt core/.style={vt box, fill=vtLight, draw=vtNavy},
+  vt head/.style={vt box, fill=white, draw=vtBlue, minimum height=7mm},
+  vt arr/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.6pt, draw=vtNavy},
+  vt dash/.style={vt arr, dashed, draw=vtGray},
+  vt note/.style={font=\scriptsize, text=vtGray, align=center},
+  vt title/.style={font=\footnotesize\bfseries, text=vtNavy, align=center},
+}
+
+\pgfplotsset{
+  ieee axis/.style={
+    font=\footnotesize,
+    axis line style={line width=0.5pt, draw=black},
+    tick style={line width=0.4pt, draw=black},
+    tick align=inside,
+    major tick length=2.5pt,
+    xtick pos=bottom,
+    ytick pos=left,
+    ymajorgrids=true,
+    grid style={line width=0.3pt, dashed, draw=vtRule},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    legend style={font=\scriptsize, draw=black, line width=0.4pt, fill=white},
+    legend cell align=left,
+  },
+  ieee bar/.style={
+    ieee axis, ybar=1pt, area legend, enlarge x limits=0.12, xtick=data,
+    x tick label style={font=\scriptsize, align=center},
+  },
+  ieee line/.style={ieee axis, xmajorgrids=false, mark options={solid}},
+  vt err/.style={
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={line width=0.5pt, black},
+    error bars/error mark options={rotate=90, mark size=1.6pt, line width=0.5pt, black},
+  },
+  s1/.style={fill=vtNavy, draw=vtNavy},
+  s2/.style={fill=vtBlue, draw=vtBlue},
+  s3/.style={fill=vtMid, draw=vtMid},
+  s4/.style={fill=vtLight, draw=vtBlue},
+  s5/.style={fill=white, draw=vtNavy},
+  l1/.style={vtNavy, line width=0.9pt, mark=*, mark size=1.5pt},
+  l2/.style={vtBlue, line width=0.9pt, mark=square*, mark size=1.4pt},
+  l3/.style={vtMid, line width=0.9pt, mark=triangle*, mark size=1.8pt},
+  l4/.style={vtNavy, line width=0.9pt, dashed, mark=diamond*, mark size=1.8pt},
+  l5/.style={vtBlue, line width=0.9pt, dashed, mark=o, mark size=1.5pt},
+  l6/.style={vtGray, line width=0.9pt, dotted, mark=x, mark size=2pt},
+}

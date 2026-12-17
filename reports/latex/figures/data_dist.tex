@@ -1,0 +1,15 @@
+% Phân bố hành vi mức bình luận (\%), theo nguồn và split.
+\begin{tikzpicture}
+  \begin{axis}[ieee axis, ybar stacked, area legend, width=0.92\linewidth, height=6.4cm, /pgf/bar width=16pt,
+    ymin=0, ymax=100, ylabel={Tỷ lệ (\%)}, enlarge x limits=0.1,
+    symbolic x coords={rtr,rdv,rte,str,sdv,ste}, xtick=data,
+    xticklabels={thật train\\(5.318), thật dev\\(819), thật test\\(1.864), tổng hợp train\\(1.500), tổng hợp dev\\(250), tổng hợp test\\(249)},
+    x tick label style={font=\scriptsize, align=center},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=8pt}}]
+    \addplot[s4] coordinates {(rtr,58.5) (rdv,48.8) (rte,48.3) (str,35.1) (sdv,34.0) (ste,33.7)};
+    \addplot[s3] coordinates {(rtr,3.5) (rdv,4.5) (rte,5.0) (str,16.0) (sdv,16.0) (ste,16.1)};
+    \addplot[s2] coordinates {(rtr,36.8) (rdv,44.8) (rte,45.0) (str,39.5) (sdv,40.0) (ste,39.8)};
+    \addplot[s1] coordinates {(rtr,1.2) (rdv,1.8) (rte,1.8) (str,9.3) (sdv,10.0) (ste,10.4)};
+    \legend{NORMAL, PROFANITY, ATTACK, HARM}
+  \end{axis}
+\end{tikzpicture}

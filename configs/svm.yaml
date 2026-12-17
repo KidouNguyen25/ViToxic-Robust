@@ -1,16 +1,32 @@
-# Planned baseline config; not yet consumed by a training command.
-# Do not train on the test split.
 model: tfidf_linear_svm
 seed: 42
 features:
+  lowercase: false
   word_ngram_range: [1, 2]
   char_analyzer: char_wb
   char_ngram_range: [2, 5]
 classifier:
   type: LinearSVC
-  class_weight_options: [null, balanced]  # choose on dev only
+  class_weight_options: [null, balanced]
 data:
   source: uitnlp/vihsd
-  revision: null  # verify from official source
-  split_mapping: null  # verify train/dev/test before use
-  label_id_mapping: null  # verify actual integer IDs before use
+  revision: 88e81b36ca376867640dad9df295e0f7d499ab80
+  text_column: free_text
+  label_column: label_id
+  split_mapping:
+    train: train
+    dev: validation
+    test: test
+  label_id_mapping:
+    0: CLEAN
+    1: OFFENSIVE
+    2: HATE
+  files:
+    train:
+      path: data/raw/vihsd/train.csv
+      rows: 24048
+      sha256: 516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360
+    dev:
+      path: data/raw/vihsd/dev.csv
+      rows: 2672
+      sha256: 1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7

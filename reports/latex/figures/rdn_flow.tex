@@ -1,0 +1,36 @@
+% Ví dụ thật từ tokenizer BPE 8.000 của DualSense-FS.
+\begin{tikzpicture}[x=0.76cm, y=1cm]
+  \node[font=\scriptsize\bfseries, anchor=east] at (-0.15,0) {Gốc};
+  \node[font=\scriptsize\bfseries, anchor=east] at (-0.15,-1.55) {Chuẩn hóa};
+  \node[font=\scriptsize\bfseries, anchor=east] at (-0.15,-3.2) {Subword};
+  \foreach \i/\c in {0/H,1/ô,2/m,3/{},4/{},5/n,6/a,7/y,8/{},9/đ,10/ẹ,11/p,12/{},13/q,14/u,15/á,16/{},17/{}} {
+    \draw[draw=vtBlue, line width=0.5pt, fill=vtPale] (\i,-0.35) rectangle ++(1,0.7);
+    \node[font=\footnotesize] at (\i+0.5,0) {\c};
+    \node[font=\scriptsize, text=vtGray] at (\i+0.5,0.52) {\i};
+  }
+  \foreach \i in {3,4,8,12,16}
+    \draw[vtNavy, line width=0.6pt] (\i+0.28,0.02) -- ++(0,-0.14) -- ++(0.44,0) -- ++(0,0.14);
+  \node[font=\scriptsize] at (17.5,0) {emoji};
+  % Hàng chuẩn hóa: ô ký tự khoảng trắng thứ ba gộp hai ký tự gốc
+  \foreach \i/\c in {0/H,1/ô,2/m,5/n,6/a,7/y,8/{},9/đ,10/ẹ,11/p,12/{},13/q,14/u,15/á,16/{}} {
+    \draw[draw=vtBlue, line width=0.5pt, fill=white] (\i,-1.9) rectangle ++(1,0.7);
+    \node[font=\footnotesize] at (\i+0.5,-1.55) {\c};
+    \draw[vtGray, line width=0.4pt] (\i+0.5,-0.35) -- (\i+0.5,-1.2);
+  }
+  \draw[draw=vtNavy, line width=0.8pt, fill=vtLight] (3,-1.9) rectangle ++(2,0.7);
+  \draw[vtGray, line width=0.4pt] (3.5,-0.35) -- (4,-1.2) -- (4.5,-0.35);
+  \draw[draw=vtBlue, line width=0.5pt, fill=white] (17,-1.9) rectangle ++(1,0.7);
+  \node[font=\scriptsize] at (17.5,-1.55) {emoji};
+  \draw[vtGray, line width=0.4pt] (17.5,-0.35) -- (17.5,-1.2);
+  \foreach \i in {8,12,16}
+    \draw[vtNavy, line width=0.6pt] (\i+0.28,-1.53) -- ++(0,-0.14) -- ++(0.44,0) -- ++(0,0.14);
+  \draw[vtNavy, line width=0.6pt] (3.6,-1.53) -- ++(0,-0.14) -- ++(0.8,0) -- ++(0,0.14);
+  % Token và vùng ký tự gốc
+  \foreach \a/\b/\t/\s in {0/3/{\_Hôm}/{[0,3)},3/8/{\_nay}/{[3,8)},8/12/{\_đẹp}/{[8,12)},12/16/{\_quá}/{[12,16)},16/18/{\_emoji}/{[16,18)}} {
+    \draw[draw=vtNavy, line width=0.6pt, fill=vtPale] (\a+0.06,-3.55) rectangle (\b-0.06,-2.85);
+    \node[font=\footnotesize] at ({(\a+\b)/2},-3.07) {\t};
+    \node[font=\scriptsize, text=vtGray] at ({(\a+\b)/2},-3.4) {\s};
+  }
+  \foreach \x in {1.5,5.5,10,14,17}
+    \draw[vt arr] (\x,-1.95) -- (\x,-2.8);
+\end{tikzpicture}

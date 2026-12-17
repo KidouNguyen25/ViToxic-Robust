@@ -14,6 +14,7 @@ from pathlib import Path
 import torch
 import yaml
 
+from vitoxic_robust.data.diacritics import strip_diacritics
 from vitoxic_robust.models.dualsense import (
     BEHAVIORS,
     IGNORE,
@@ -113,8 +114,18 @@ class Encoded:
         for i in range(0, len(order), size):
             yield order[i : i + size]
 
-    def tensors(self, idx: list[int], char_vocab: int, device: torch.device):
-        items = [self.items[i] for i in idx]
+    def tensors(
+        self,
+        idx: list[int],
+        char_vocab: int,
+        device: torch.device,
+        alt: Encoded | None = None,
+        alt_prob: float = 0.0,
+        rng: random.Random | None = None,
+    ):
+        items = [
+            alt.items[i] if alt is not None and rng.random() < alt_prob else self.items[i] for i in idx
+        ]
         batch = [t.to(device) for t in collate([x["enc"] for x in items], [x["text"] for x in items], char_vocab)]
         labs = [x["labels"] for x in items]
         labels = {
@@ -162,18 +173,20 @@ def evaluate(model: DualSenseFS, data: Encoded, cfg: dict, device: torch.device)
     for idx in data.batches(256, False, rng):
         batch, labels = data.tensors(idx, cfg["model"]["char_vocab_size"], device)
         out = model(*batch)
-        beh = out["behavior"].argmax(-1).tolist()
-        ident = torch.sigmoid(out["target_basis"][:, 1]).tolist()
+        beh_t, ident_t = model.decode(out)
+        beh, ident = beh_t.tolist(), ident_t.tolist()
+        local = out["behavior"].argmax(-1).tolist()
         for k, i in enumerate(idx):
             row = data.rows[i]
             b = BEHAVIORS[beh[k]]
-            hate = "TRUE" if b in ("ATTACK", "HARM") and ident[k] > 0.5 else "FALSE"
+            hate = "TRUE" if ident[k] else "FALSE"
             n_tok = int(batch[3][k].sum())
             s, e = best_span(out["trigger_start"][k, :n_tok], out["trigger_end"][k, :n_tok], cfg["training"]["max_span_tokens"])
             preds.append(
                 {
                     "row": row,
                     "behavior": b,
+                    "local_behavior": BEHAVIORS[local[k]],
                     "hate": hate,
                     "trigger_pred": (s, e),
                     "trigger_gold": tuple(labels["trigger"][k].tolist()),
@@ -185,6 +198,7 @@ def evaluate(model: DualSenseFS, data: Encoded, cfg: dict, device: torch.device)
         gold = [comment_behavior(p["row"]["events"]) for p in ps]
         m = f1_report(gold, [p["behavior"] for p in ps], BEHAVIORS)
         known = [p for p in ps if p["row"]["hate_derived"] in ("TRUE", "FALSE")]
+        m["macro_f1_local_decode"] = f1_report(gold, [p["local_behavior"] for p in ps], BEHAVIORS)["macro_f1"]
         m["hate"] = f1_report([p["row"]["hate_derived"] for p in known], [p["hate"] for p in known], ("TRUE", "FALSE"))["per_class"]["TRUE"]
         overlap = []
         for p in ps:
@@ -208,6 +222,9 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
     data_path = Path(cfg["data"]["path"])
     rows = [json.loads(x) for x in data_path.read_text(encoding="utf-8").splitlines()]
     split = {s: [r for r in rows if r["split"] == s] for s in ("train", "dev", "test")}
+    train_sources = cfg["data"].get("train_sources")
+    if train_sources:
+        split["train"] = [r for r in split["train"] if r["source"] in train_sources]
     if limit:
         split = {s: v[:limit] for s, v in split.items()}
 
@@ -238,6 +255,8 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
         dropout=cfg["model"]["dropout"],
         max_tokens=cfg["data"]["max_tokens"],
         encoder_layer=cfg["model"].get("encoder_layer", -1),
+        global_scoring=cfg["model"].get("global_scoring", False),
+        pooling=cfg["model"].get("pooling", "cls"),
     )
     encoder = load_pretrained_encoder(pre, cfg["model"].get("pretrained_revision")) if pre else None
     model = DualSenseFS(mcfg, encoder).to(device)
@@ -258,6 +277,13 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (steps - s) / max(1, steps - warm))
     )
+    select_source = cfg["training"].get("select_source", "REAL_VIHSD_VIHOS")
+    smoothing = tcfg.get("label_smoothing", 0.0)
+    strip_prob = tcfg.get("strip_diacritics_prob", 0.0)
+    train_alt = None
+    if strip_prob > 0:
+        stripped_rows = [{**r, "text": strip_diacritics(r["text"])} for r in split["train"]]
+        train_alt = Encoded(stripped_rows, tok, cfg["data"]["max_tokens"], cfg["data"]["max_chars"])
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     rng = random.Random(cfg["seed"])
@@ -266,11 +292,17 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
     for epoch in range(1, tcfg["epochs"] + 1):
         total, nb = 0.0, 0
         for idx in enc["train"].batches(tcfg["batch_size"], True, rng):
-            batch, labels = enc["train"].tensors(idx, mcfg.char_vocab_size, device)
+            batch, labels = enc["train"].tensors(idx, mcfg.char_vocab_size, device, train_alt, strip_prob, rng)
             with torch.autocast(device.type, enabled=use_amp):
                 out = model(*batch)
             out = {k: v.float() for k, v in out.items()}
-            loss = masked_loss(out, labels, tcfg["loss_weights"], behavior_class_weight=class_w)["total"]
+            loss = masked_loss(
+                out, labels, tcfg["loss_weights"], behavior_class_weight=class_w, label_smoothing=smoothing
+            )["total"]
+            if model.global_scorer is not None:
+                loss = loss + tcfg.get("global_weight", 1.0) * model.global_scorer.loss(
+                    out, labels, tcfg.get("global_margin", 0.0)
+                )
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -280,7 +312,7 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
             sched.step()
             total, nb = total + loss.item(), nb + 1
         dev_metrics, dev_preds = evaluate(model, enc["dev"], cfg, device)
-        dev_f1 = overall_macro_f1(dev_preds)
+        dev_f1 = selection_macro_f1(dev_preds, select_source)
         entry = {"epoch": epoch, "train_loss": total / max(1, nb), "dev_macro_f1_all": dev_f1,
                  "dev": {s: {"macro_f1": m["macro_f1"], "trigger_token_f1": m["trigger_token_f1"]} for s, m in dev_metrics.items()},
                  "seconds": round(time.time() - t0, 1)}
@@ -291,7 +323,19 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
             torch.save(model.state_dict(), out_dir / "best.pt")
 
     model.load_state_dict(torch.load(out_dir / "best.pt", map_location=device))
-    results = {"selected_epoch": best_epoch, "selection_metric": "dev behavior macro-F1 (all sources)"}
+    results = {
+        "selected_epoch": best_epoch,
+        "selection_metric": f"dev behavior macro-F1 ({select_source or 'all sources'})",
+    }
+    for s in ("dev", "test"):
+        changed = [r for r in split[s] if strip_diacritics(r["text"]) != r["text"]]
+        stripped = [{**r, "text": strip_diacritics(r["text"])} for r in changed]
+        sets = {"original": changed, "stripped": stripped}
+        results[f"{s}_diacritics_slice"] = {"n": len(changed)}
+        for name, subset in sets.items():
+            if subset:
+                data = Encoded(subset, tok, cfg["data"]["max_tokens"], cfg["data"]["max_chars"])
+                results[f"{s}_diacritics_slice"][name] = evaluate(model, data, cfg, device)[0]
     pred_rows = []
     for s in ("dev", "test"):
         metrics, preds = evaluate(model, enc[s], cfg, device)
@@ -324,9 +368,10 @@ def run(cfg: dict, out_dir: Path, limit: int | None = None) -> dict:
     return results
 
 
-def overall_macro_f1(preds: list[dict]) -> float:
-    gold = [comment_behavior(p["row"]["events"]) for p in preds]
-    return f1_report(gold, [p["behavior"] for p in preds], BEHAVIORS)["macro_f1"]
+def selection_macro_f1(preds: list[dict], source: str | None) -> float:
+    chosen = [p for p in preds if source is None or p["row"]["source"] == source]
+    gold = [comment_behavior(p["row"]["events"]) for p in chosen]
+    return f1_report(gold, [p["behavior"] for p in chosen], BEHAVIORS)["macro_f1"]
 
 
 def main() -> None:
